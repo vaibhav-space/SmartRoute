@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 304" width="1280" height="304" role="img" aria-label="SmartRoute — deterministic, constraint-first smart LLM router">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#cbd5e1"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="304" rx="16" fill="url(#bg)" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <g fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round">
+    <path d="M 468 152 C 520 152, 520 47, 572 47" marker-end="url(#ah)"/>
+    <path d="M 468 152 C 520 152, 520 117, 572 117" marker-end="url(#ah)"/>
+    <path d="M 468 152 C 520 152, 520 187, 572 187" marker-end="url(#ah)"/>
+    <path d="M 468 152 C 520 152, 520 257, 572 257" marker-end="url(#ah)"/>
+    <path d="M 884 47 L 936 47" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+    <path d="M 884 187 L 936 187" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+  </g>
+
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="56" y="142" font-size="58" font-weight="800" letter-spacing="-1.5" fill="#0f172a">
+      Smart<tspan fill="#cc2028">Route</tspan>
+    </text>
+    <text x="58" y="182" font-size="20" fill="#475569">
+      <tspan font-weight="700" fill="#0f172a">Deterministic, constraint-first</tspan> smart LLM router.
+    </text>
+    <text x="58" y="212" font-size="14" fill="#64748b">
+      Zero network calls · Sub-millisecond · Local &amp; auditable
+    </text>
+
+    <!-- Column A -->
+    <g transform="translate(578, 21)">
+      <rect width="300" height="52" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="16" y="24" font-size="15" font-weight="700" fill="#0f172a">⚡ Sub-millisecond</text>
+      <text x="16" y="42" font-size="12" fill="#64748b">~0.05 ms warm, zero inference calls</text>
+    </g>
+
+    <g transform="translate(578, 91)">
+      <rect width="300" height="52" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="16" y="24" font-size="15" font-weight="700" fill="#0f172a">🧭 15-Dimension Scorer</text>
+      <text x="16" y="42" font-size="12" fill="#64748b">Deterministic request classification</text>
+    </g>
+
+    <g transform="translate(578, 161)">
+      <rect width="300" height="52" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="16" y="24" font-size="15" font-weight="700" fill="#0f172a">🔒 Fails Closed</text>
+      <text x="16" y="42" font-size="12" fill="#64748b">Hard eligibility filters before ranking</text>
+    </g>
+
+    <g transform="translate(578, 231)">
+      <rect width="300" height="52" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="16" y="24" font-size="15" font-weight="700" fill="#0f172a">🎯 4 Profiles · 4 Tiers</text>
+      <text x="16" y="42" font-size="12" fill="#64748b">eco · auto · premium · agentic</text>
+    </g>
+
+    <!-- Column B -->
+    <g transform="translate(942, 21)">
+      <rect width="290" height="52" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="16" y="24" font-size="15" font-weight="700" fill="#0f172a">🛡️ Fallback Chain</text>
+      <text x="16" y="42" font-size="12" fill="#64748b">Ordered recovery on 5xx / timeout</text>
+    </g>
+
+    <g transform="translate(942, 161)">
+      <rect width="290" height="52" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="16" y="24" font-size="15" font-weight="700" fill="#0f172a">📊 Auditable Decisions</text>
+      <text x="16" y="42" font-size="12" fill="#64748b">Reasons &amp; per-candidate scores</text>
+    </g>
+  </g>
+</svg>
