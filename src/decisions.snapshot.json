@@ -1,0 +1,4356 @@
+[
+ {
+  "prompt": 0,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7685247834990178,
+  "method": "portfolio",
+  "reasoning": "score=-0.10 | short (20 tokens), simple (what is) | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=8",
+  "costEstimate": 0.00011839999999999999,
+  "baselineCost": 0.0065,
+  "savings": 0.9817846153846154,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "nvidia/nemotron-3.5-lightning"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8148591896008275,
+    "quality": 0.86,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 1,
+  "profile": "agentic",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (1 tokens) | agentic (tools) | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "costEstimate": 0.0032001,
+  "baselineCost": 0.032005,
+  "savings": 0.9000124980471801,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-4o-mini",
+   "openai/gpt-5.6-luna",
+   "zai/glm-5.3-flash",
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "google/gemini-3.6-flash",
+   "openai/gpt-5.3-codex",
+   "moonshot/kimi-k3.1-pro",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9615798958629104,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7335132649683443,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 2,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (18 tokens) | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.0009360000000000001,
+  "baselineCost": 0.05769,
+  "savings": 0.9837753510140406,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7302591896008276,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 3,
+  "profile": "auto",
+  "model": "google/gemini-3.6-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.7576796390037049,
+  "method": "portfolio",
+  "reasoning": "score=0.10 | short (28 tokens), code (function, return), creative (write a) | smartroute task=code_edit agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0223396,
+  "baselineCost": 0.08334,
+  "savings": 0.731946244300456,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.5-flash-lite",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7236484461313414,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "code_edit",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 4,
+  "profile": "auto",
+  "model": "deepseek/deepseek-v4-pro",
+  "tier": "REASONING",
+  "confidence": 0.973403006423134,
+  "method": "portfolio",
+  "reasoning": "score=0.10 | short (16 tokens), reasoning (prove, step by step) | smartroute task=reasoning agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=6",
+  "costEstimate": 0.0012016,
+  "baselineCost": 0.00648,
+  "savings": 0.8145679012345679,
+  "agenticScore": 0,
+  "candidates": [
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "deepseek/deepseek-reasoner",
+   "xai/grok-4.3",
+   "qwen/qwen3.7-plus",
+   "openai/gpt-5.4-mini"
+  ],
+  "candidateScores": [
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.9361229362070955,
+    "quality": 0.95,
+    "cost": 1,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6964484461313414,
+    "quality": 0.92,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 5,
+  "profile": "auto",
+  "model": "google/gemini-3.6-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=0.07 | short (36 tokens), code (function, class, return) | ambiguous -> default: MEDIUM | smartroute task=code_edit agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.008630000000000002,
+  "baselineCost": 0.03218,
+  "savings": 0.7318210068365444,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.5-flash-lite",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7236484461313414,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "code_edit",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 6,
+  "profile": "agentic",
+  "model": "anthropic/claude-opus-4.8",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (25 tokens) | agentic (tools) | smartroute task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "costEstimate": 0.020295200000000003,
+  "baselineCost": 0.057725,
+  "savings": 0.6484157644001732,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-opus-4.8",
+   "openai/gpt-4o-mini",
+   "openai/gpt-5.6-luna",
+   "zai/glm-5.3-flash",
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "anthropic/claude-opus-5",
+   "anthropic/claude-sonnet-5",
+   "openai/gpt-4.1",
+   "xai/grok-4.5",
+   "google/gemini-3.6-flash",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "anthropic/claude-sonnet-5.5",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-opus-4.8",
+    "score": 0.8715208856890646,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.45029836698663694,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent_parallel",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 7,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7034956909518112,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (16 tokens), agentic-light (check the) | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.0013440000000000001,
+  "baselineCost": 0.08327999999999999,
+  "savings": 0.9838616714697407,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7302591896008276,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 8,
+  "profile": "auto",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (22 tokens) | upgraded to MEDIUM (structured output) | smartroute task=extraction agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=12",
+  "costEstimate": 0.00019699999999999996,
+  "baselineCost": 0.006509999999999999,
+  "savings": 0.9697388632872503,
+  "agenticScore": 0,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.5-flash-lite",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite",
+   "anthropic/claude-sonnet-5"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8693849059796251,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   }
+  ],
+  "taskType": "extraction",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 9,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (39 tokens), imperative (设计), references (代码) | ambiguous -> default: MEDIUM | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0005432000000000001,
+  "baselineCost": 0.032195,
+  "savings": 0.9831278148780866,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8548591896008275,
+    "quality": 0.86,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7182484461313413,
+    "quality": 0.86,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 10,
+  "profile": "auto",
+  "model": "google/gemini-3.6-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.7510088346069963,
+  "method": "portfolio",
+  "reasoning": "score=-0.09 | short (19 tokens), simple (define), agentic-light (debug, verify) | smartroute task=debug agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.015465300000000003,
+  "baselineCost": 0.057694999999999996,
+  "savings": 0.7319473091255742,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.5-flash-lite",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7236484461313414,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "debug",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 11,
+  "profile": "agentic",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.7373034537835593,
+  "method": "portfolio",
+  "reasoning": "score=0.09 | long (2121 tokens), references (following) | agentic (tools) | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "costEstimate": 0.008532099999999999,
+  "baselineCost": 0.093805,
+  "savings": 0.9090442940141783,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-luna",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-4o-mini",
+   "anthropic/claude-haiku-5.5",
+   "deepseek/deepseek-chat",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9615798958629104,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7335132649683443,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 12,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.708477270409738,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (37 tokens), references (following) | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.00013199999999999998,
+  "baselineCost": 0.006585,
+  "savings": 0.9799544419134396,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7302591896008276,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 13,
+  "profile": "auto",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (13 tokens) | upgraded to MEDIUM (structured output) | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0005406000000000001,
+  "baselineCost": 0.032065,
+  "savings": 0.9831404958677685,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "xai/grok-4.3",
+   "qwen/qwen3.7-plus",
+   "openai/gpt-5.4-mini",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9009870511131305,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8177562159877695,
+    "quality": 0.9,
+    "cost": 0.6704240006936617,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.792961096269525,
+    "quality": 0.9,
+    "cost": 0.33521200034683085,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7719542382062566,
+    "quality": 1,
+    "cost": 0.0022544004161969555,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6865132649683444,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 14,
+  "profile": "auto",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (25 tokens), format (json) | ambiguous -> default: MEDIUM | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0009766,
+  "baselineCost": 0.057725,
+  "savings": 0.9830818536162841,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "xai/grok-4.3",
+   "qwen/qwen3.7-plus",
+   "openai/gpt-5.4-mini",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9009870511131305,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8178024044125949,
+    "quality": 0.9,
+    "cost": 0.6706806030538028,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7929841904819378,
+    "quality": 0.9,
+    "cost": 0.3353403015269014,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7719819512611519,
+    "quality": 1,
+    "cost": 0.002408361832281658,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6865132649683444,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 15,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.06 | short (25 tokens), imperative (build, generate), agentic-light (npm) | ambiguous -> default: MEDIUM | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0013512,
+  "baselineCost": 0.083325,
+  "savings": 0.9837839783978398,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8548591896008275,
+    "quality": 0.86,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7182484461313413,
+    "quality": 0.86,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 16,
+  "profile": "agentic",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (35 tokens), format (schema) | ambiguous -> default: MEDIUM | agentic (tools) | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "costEstimate": 0.0006435,
+  "baselineCost": 0.006574999999999999,
+  "savings": 0.9021292775665399,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-luna",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-4o-mini",
+   "anthropic/claude-haiku-5.5",
+   "deepseek/deepseek-chat",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9615798958629104,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7335132649683443,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 17,
+  "profile": "auto",
+  "model": "google/gemini-3.6-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.06 | short (10 tokens), creative (write a) | ambiguous -> default: MEDIUM | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=6",
+  "costEstimate": 0.008591000000000001,
+  "baselineCost": 0.03205,
+  "savings": 0.7319500780031201,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-5.6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7236484461313414,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 18,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.7302714044131816,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (31 tokens), simple (translate), imperative (deploy), agentic-light (deploy) | upgraded to MEDIUM (structured output) | smartroute task=extraction agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=12",
+  "costEstimate": 0.0009464,
+  "baselineCost": 0.057755,
+  "savings": 0.9836135399532508,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.9069925229341608,
+    "quality": 0.9,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8777080950135091,
+    "quality": 0.9,
+    "cost": 0.9925362353734289,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8049381565649859,
+    "quality": 0.9,
+    "cost": 0.6686570039004189,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7370484461313414,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "extraction",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 19,
+  "profile": "auto",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (29 tokens), constraints (budget, budget) | ambiguous -> default: MEDIUM | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.001395,
+  "baselineCost": 0.083345,
+  "savings": 0.983262343271942,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "xai/grok-4.3",
+   "qwen/qwen3.7-plus",
+   "openai/gpt-5.4-mini",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9009870511131305,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8176602634290356,
+    "quality": 0.9,
+    "cost": 0.669890930922918,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7929131199901581,
+    "quality": 0.9,
+    "cost": 0.33494546546145887,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7718966666710163,
+    "quality": 1,
+    "cost": 0.001934558553750576,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6865132649683444,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 20,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7009865197502964,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (36 tokens), imperative (design) | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=8",
+  "costEstimate": 0.0001312,
+  "baselineCost": 0.006579999999999999,
+  "savings": 0.9800607902735563,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "nvidia/nemotron-3.5-lightning"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8148591896008275,
+    "quality": 0.86,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 21,
+  "profile": "agentic",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=0.08 | long (15923 tokens) | agentic (tools) | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "costEstimate": 0.0047923,
+  "baselineCost": 0.11161499999999999,
+  "savings": 0.9570640146933656,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-luna",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-4o-mini",
+   "anthropic/claude-haiku-5.5",
+   "deepseek/deepseek-chat",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-opus-5.5",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "xai/grok-4.6",
+   "google/gemini-4-neon",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9615798958629104,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7335132649683443,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 0,
+  "profile": "eco",
+  "model": "nvidia/nemotron-3.5-lightning",
+  "tier": "SIMPLE",
+  "confidence": 0.7685247834990178,
+  "method": "portfolio",
+  "reasoning": "score=-0.10 | short (20 tokens), simple (what is) | eco | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=7",
+  "costEstimate": 0.0001604,
+  "baselineCost": 0.0065,
+  "savings": 0.975323076923077,
+  "agenticScore": 0,
+  "candidates": [
+   "nvidia/nemotron-3.5-lightning",
+   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+   "google/gemini-2.5-flash-lite",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-3.1-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "nvidia/nemotron-3.5-lightning",
+    "score": 0.6948000000000001,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.5,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 1,
+  "profile": "eco",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (1 tokens) | eco | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "costEstimate": 0.0005163000000000001,
+  "baselineCost": 0.032005,
+  "savings": 0.9838681456022498,
+  "agenticScore": 0,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-sonnet-5.5",
+   "google/gemini-3.6-flash",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite",
+   "zai/glm-5.3-flash",
+   "openai/gpt-6-luna",
+   "google/gemini-3.1-flash-lite",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8746451037804172,
+    "quality": 0.85,
+    "cost": 1,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8485852137187255,
+    "quality": 1,
+    "cost": 0.6671586075180138,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "openai/gpt-5.3-codex",
+    "score": 0.7817861285806058,
+    "quality": 0.87,
+    "cost": 0.6669849813351855,
+    "speed": 0.39469448574678667,
+    "reliability": 0.8090221308018776
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.6742661725145038,
+    "quality": 0.82,
+    "cost": 0.333622710304714,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6479004004775166,
+    "quality": 1,
+    "cost": 0.00008681309141411742,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6188468936606087,
+    "quality": 0.88,
+    "cost": 0.0002604392742426853,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "openai/gpt-5.6-luna",
+    "score": 0.6078383604101067,
+    "quality": 0.84,
+    "cost": 0,
+    "speed": 0.4543836041010675,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 2,
+  "profile": "eco",
+  "model": "zai/glm-5.3-flash",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (18 tokens) | eco | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
+  "costEstimate": 0.020289600000000005,
+  "baselineCost": 0.05769,
+  "savings": 0.6482995319812792,
+  "agenticScore": 0,
+  "candidates": [
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "zai/glm-5.3-flash",
+    "score": 0.6860015827063688,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4120158270636879,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 3,
+  "profile": "eco",
+  "model": "zai/glm-5.3-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.7576796390037049,
+  "method": "portfolio",
+  "reasoning": "score=0.10 | short (28 tokens), code (function, return), creative (write a) | eco | smartroute task=code_edit agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=7",
+  "costEstimate": 0.0293088,
+  "baselineCost": 0.08334,
+  "savings": 0.6483225341972643,
+  "agenticScore": 0,
+  "candidates": [
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "google/gemini-3.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "zai/glm-5.3-flash",
+    "score": 0.6860015827063688,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4120158270636879,
+    "reliability": 1
+   }
+  ],
+  "taskType": "code_edit",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 4,
+  "profile": "eco",
+  "model": "deepseek/deepseek-v4-pro",
+  "tier": "REASONING",
+  "confidence": 0.973403006423134,
+  "method": "portfolio",
+  "reasoning": "score=0.10 | short (16 tokens), reasoning (prove, step by step) | eco | smartroute task=reasoning agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=5",
+  "costEstimate": 0.0012016,
+  "baselineCost": 0.00648,
+  "savings": 0.8145679012345679,
+  "agenticScore": 0,
+  "candidates": [
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-reasoner",
+   "qwen/qwen3.7-plus",
+   "minimax/minimax-m3",
+   "zai/glm-5.3-flash"
+  ],
+  "candidateScores": [
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7843184802958507,
+    "quality": 0.95,
+    "cost": 0.5,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 5,
+  "profile": "eco",
+  "model": "zai/glm-5.3-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=0.07 | short (36 tokens), code (function, class, return) | ambiguous -> default: MEDIUM | eco | smartroute task=code_edit agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=7",
+  "costEstimate": 0.011292800000000002,
+  "baselineCost": 0.03218,
+  "savings": 0.6490739589807333,
+  "agenticScore": 0,
+  "candidates": [
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "google/gemini-3.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "zai/glm-5.3-flash",
+    "score": 0.6860015827063688,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4120158270636879,
+    "reliability": 1
+   }
+  ],
+  "taskType": "code_edit",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 6,
+  "profile": "eco",
+  "model": "xai/grok-4.5",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (25 tokens) | eco | smartroute task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "costEstimate": 0.0009766,
+  "baselineCost": 0.057725,
+  "savings": 0.9830818536162841,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-opus-4.8",
+   "anthropic/claude-sonnet-5.5",
+   "google/gemini-3.6-flash",
+   "google/gemini-2.5-flash-lite",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-3.1-flash-lite",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.8684672158759008,
+    "quality": 0.82,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8141482408675887,
+    "quality": 0.84,
+    "cost": 0.7522646568591926,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7071184802958507,
+    "quality": 0.78,
+    "cost": 0.4999999999999998,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-opus-4.8",
+    "score": 0.6650298366986638,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.45029836698663694,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6596419888913466,
+    "quality": 0.84,
+    "cost": 0.24773534314080703,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6545138165463726,
+    "quality": 0.8,
+    "cost": 0.24954706862816123,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent_parallel",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 7,
+  "profile": "eco",
+  "model": "zai/glm-5.3-flash",
+  "tier": "SIMPLE",
+  "confidence": 0.7034956909518112,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (16 tokens), agentic-light (check the) | eco | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
+  "costEstimate": 0.0292992,
+  "baselineCost": 0.08327999999999999,
+  "savings": 0.6481844380403459,
+  "agenticScore": 0.2,
+  "candidates": [
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "zai/glm-5.3-flash",
+    "score": 0.6860015827063688,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4120158270636879,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 8,
+  "profile": "eco",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (22 tokens) | upgraded to MEDIUM (structured output) | eco | smartroute task=extraction agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.00019699999999999996,
+  "baselineCost": 0.006509999999999999,
+  "savings": 0.9697388632872503,
+  "agenticScore": 0,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "google/gemini-3.5-flash-lite",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.9220701539380555,
+    "quality": 1,
+    "cost": 0.9527085124677558,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.9148845565726107,
+    "quality": 0.88,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.7921119013494223,
+    "quality": 0.88,
+    "cost": 0.6792777300085985,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6121073039971542,
+    "quality": 0.88,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "extraction",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 9,
+  "profile": "eco",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (39 tokens), imperative (设计), references (代码) | ambiguous -> default: MEDIUM | eco | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=7",
+  "costEstimate": 0.0005432000000000001,
+  "baselineCost": 0.032195,
+  "savings": 0.9831278148780866,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7676845565726108,
+    "quality": 0.86,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 10,
+  "profile": "eco",
+  "model": "zai/glm-5.3-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.7510088346069963,
+  "method": "portfolio",
+  "reasoning": "score=-0.09 | short (19 tokens), simple (define), agentic-light (debug, verify) | eco | smartroute task=debug agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=7",
+  "costEstimate": 0.020290400000000004,
+  "baselineCost": 0.057694999999999996,
+  "savings": 0.6483161452465551,
+  "agenticScore": 0.2,
+  "candidates": [
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "google/gemini-3.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "zai/glm-5.3-flash",
+    "score": 0.6860015827063688,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4120158270636879,
+    "reliability": 1
+   }
+  ],
+  "taskType": "debug",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 11,
+  "profile": "eco",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.7373034537835593,
+  "method": "portfolio",
+  "reasoning": "score=0.09 | long (2121 tokens), references (following) | eco | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "costEstimate": 0.008532099999999999,
+  "baselineCost": 0.093805,
+  "savings": 0.9090442940141783,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "moonshot/kimi-k3.1-pro",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-luna",
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "google/gemini-3.5-flash-lite",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9417808036136817,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8495327497425406,
+    "quality": 0.85,
+    "cost": 0.9103130212932982,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "openai/gpt-5.3-codex",
+    "score": 0.8361803681507829,
+    "quality": 0.87,
+    "cost": 0.8612501226572467,
+    "speed": 0.39469448574678667,
+    "reliability": 0.8090221308018776
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7305643050431767,
+    "quality": 0.82,
+    "cost": 0.5346874693356884,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6770489191477772,
+    "quality": 0.88,
+    "cost": 0.20812481601413024,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6673010756399063,
+    "quality": 1,
+    "cost": 0.06937493867137678,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   },
+   {
+    "model": "openai/gpt-5.6-luna",
+    "score": 0.6078383604101067,
+    "quality": 0.84,
+    "cost": 0,
+    "speed": 0.4543836041010675,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 12,
+  "profile": "eco",
+  "model": "zai/glm-5.3-flash",
+  "tier": "SIMPLE",
+  "confidence": 0.708477270409738,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (37 tokens), references (following) | eco | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
+  "costEstimate": 0.0022824,
+  "baselineCost": 0.006585,
+  "savings": 0.6533940774487472,
+  "agenticScore": 0,
+  "candidates": [
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "zai/glm-5.3-flash",
+    "score": 0.6860015827063688,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4120158270636879,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 13,
+  "profile": "eco",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (13 tokens) | upgraded to MEDIUM (structured output) | eco | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0005406000000000001,
+  "baselineCost": 0.032065,
+  "savings": 0.9831404958677685,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "qwen/qwen3.7-plus",
+   "minimax/minimax-m3",
+   "zai/glm-5.3-flash"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9080672158759008,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8778315889389476,
+    "quality": 0.88,
+    "cost": 0.9966183993757045,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8048328571412402,
+    "quality": 0.9,
+    "cost": 0.6704240006936617,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7201778403929634,
+    "quality": 0.9,
+    "cost": 0.33521200034683085,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6652718694470228,
+    "quality": 1,
+    "cost": 0.0022544004161969555,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6158760928119207,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 14,
+  "profile": "eco",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (25 tokens), format (json) | ambiguous -> default: MEDIUM | eco | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0009766,
+  "baselineCost": 0.057725,
+  "savings": 0.9830818536162841,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "qwen/qwen3.7-plus",
+   "minimax/minimax-m3",
+   "zai/glm-5.3-flash"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9080672158759008,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.877766925144192,
+    "quality": 0.88,
+    "cost": 0.9963874572515775,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8049047058020797,
+    "quality": 0.9,
+    "cost": 0.6706806030538028,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.720213764723383,
+    "quality": 0.9,
+    "cost": 0.3353403015269014,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6653149786435265,
+    "quality": 1,
+    "cost": 0.002408361832281658,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6158760928119207,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 15,
+  "profile": "eco",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.06 | short (25 tokens), imperative (build, generate), agentic-light (npm) | ambiguous -> default: MEDIUM | eco | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=7",
+  "costEstimate": 0.0013512,
+  "baselineCost": 0.083325,
+  "savings": 0.9837839783978398,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7676845565726108,
+    "quality": 0.86,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 16,
+  "profile": "eco",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (35 tokens), format (schema) | ambiguous -> default: MEDIUM | eco | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "costEstimate": 0.0002528999999999999,
+  "baselineCost": 0.006574999999999999,
+  "savings": 0.9615361216730037,
+  "agenticScore": 0,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-sonnet-5.5",
+   "google/gemini-3.6-flash",
+   "openai/gpt-5.6-luna",
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "google/gemini-3.5-flash-lite",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8746451037804172,
+    "quality": 0.85,
+    "cost": 1,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8729222756277848,
+    "quality": 1,
+    "cost": 0.7540766857646541,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "openai/gpt-5.3-codex",
+    "score": 0.7975336392276442,
+    "quality": 0.87,
+    "cost": 0.7232260907888939,
+    "speed": 0.39469448574678667,
+    "reliability": 0.8090221308018776
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.6885820912845387,
+    "quality": 0.82,
+    "cost": 0.38475099162626714,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6521951761085272,
+    "quality": 1,
+    "cost": 0.01542529748788013,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6317312205536401,
+    "quality": 0.88,
+    "cost": 0.04627589246364039,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "openai/gpt-5.6-luna",
+    "score": 0.6078383604101067,
+    "quality": 0.84,
+    "cost": 0,
+    "speed": 0.4543836041010675,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 17,
+  "profile": "eco",
+  "model": "zai/glm-5.3-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.06 | short (10 tokens), creative (write a) | ambiguous -> default: MEDIUM | eco | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.011272,
+  "baselineCost": 0.03205,
+  "savings": 0.6482995319812792,
+  "agenticScore": 0,
+  "candidates": [
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-3.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "zai/glm-5.3-flash",
+    "score": 0.6860015827063688,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4120158270636879,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 18,
+  "profile": "eco",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.7302714044131816,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (31 tokens), simple (translate), imperative (deploy), agentic-light (deploy) | upgraded to MEDIUM (structured output) | eco | smartroute task=extraction agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0009464,
+  "baselineCost": 0.057755,
+  "savings": 0.9836135399532508,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.9220845565726108,
+    "quality": 0.9,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8972219163516438,
+    "quality": 0.9,
+    "cost": 0.9925362353734289,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.7963380980391322,
+    "quality": 0.9,
+    "cost": 0.6686570039004189,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6193073039971543,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "extraction",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 19,
+  "profile": "eco",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (29 tokens), constraints (budget, budget) | ambiguous -> default: MEDIUM | eco | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.001395,
+  "baselineCost": 0.083345,
+  "savings": 0.983262343271942,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "qwen/qwen3.7-plus",
+   "minimax/minimax-m3",
+   "zai/glm-5.3-flash"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9080672158759008,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8779659225211751,
+    "quality": 0.88,
+    "cost": 0.997098162169374,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.804683597605432,
+    "quality": 0.9,
+    "cost": 0.669890930922918,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7201032106250592,
+    "quality": 0.9,
+    "cost": 0.33494546546145887,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6651823137255378,
+    "quality": 1,
+    "cost": 0.001934558553750576,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6158760928119207,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 20,
+  "profile": "eco",
+  "model": "nvidia/nemotron-3.5-lightning",
+  "tier": "SIMPLE",
+  "confidence": 0.7009865197502964,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (36 tokens), imperative (design) | eco | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=7",
+  "costEstimate": 0.00020679999999999999,
+  "baselineCost": 0.006579999999999999,
+  "savings": 0.9685714285714285,
+  "agenticScore": 0,
+  "candidates": [
+   "nvidia/nemotron-3.5-lightning",
+   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+   "google/gemini-2.5-flash-lite",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-3.1-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "nvidia/nemotron-3.5-lightning",
+    "score": 0.6948000000000001,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.5,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 21,
+  "profile": "eco",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=0.08 | long (15923 tokens) | eco | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=30",
+  "costEstimate": 0.0047923,
+  "baselineCost": 0.11161499999999999,
+  "savings": 0.9570640146933656,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.6-flash",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-luna",
+   "moonshot/kimi-k3.1-pro",
+   "zai/glm-5.3-flash",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "google/gemini-3.5-flash-lite",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "anthropic/claude-opus-5.5",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.6",
+   "google/gemini-4-neon",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9417808036136817,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7780812619896947,
+    "quality": 0.88,
+    "cost": 0.5689546118781215,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "openai/gpt-5.3-codex",
+    "score": 0.7777885182818787,
+    "quality": 0.87,
+    "cost": 0.6527078016968744,
+    "speed": 0.39469448574678667,
+    "reliability": 0.8090221308018776
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7518845515296834,
+    "quality": 0.82,
+    "cost": 0.6108312067874979,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7099415686129196,
+    "quality": 1,
+    "cost": 0.22166241357499605,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   },
+   {
+    "model": "openai/gpt-5.6-luna",
+    "score": 0.6212829284486681,
+    "quality": 0.84,
+    "cost": 0.048016314423433126,
+    "speed": 0.4543836041010675,
+    "reliability": 1
+   },
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.5946451037804171,
+    "quality": 0.85,
+    "cost": 0,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 0,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7685247834990178,
+  "method": "portfolio",
+  "reasoning": "score=-0.10 | short (20 tokens), simple (what is) | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=8",
+  "costEstimate": 0.00011839999999999999,
+  "baselineCost": 0.0065,
+  "savings": 0.9817846153846154,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "nvidia/nemotron-3.5-lightning"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8148591896008275,
+    "quality": 0.86,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 1,
+  "profile": "agentic",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (1 tokens) | agentic (tools) | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "costEstimate": 0.0032001,
+  "baselineCost": 0.032005,
+  "savings": 0.9000124980471801,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-4o-mini",
+   "openai/gpt-5.6-luna",
+   "zai/glm-5.3-flash",
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "google/gemini-3.6-flash",
+   "openai/gpt-5.3-codex",
+   "moonshot/kimi-k3.1-pro",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9615798958629104,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7335132649683443,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 2,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (18 tokens) | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.0009360000000000001,
+  "baselineCost": 0.05769,
+  "savings": 0.9837753510140406,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7302591896008276,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 3,
+  "profile": "auto",
+  "model": "google/gemini-3.6-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.7576796390037049,
+  "method": "portfolio",
+  "reasoning": "score=0.10 | short (28 tokens), code (function, return), creative (write a) | smartroute task=code_edit agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0223396,
+  "baselineCost": 0.08334,
+  "savings": 0.731946244300456,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.5-flash-lite",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7236484461313414,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "code_edit",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 4,
+  "profile": "auto",
+  "model": "deepseek/deepseek-v4-pro",
+  "tier": "REASONING",
+  "confidence": 0.973403006423134,
+  "method": "portfolio",
+  "reasoning": "score=0.10 | short (16 tokens), reasoning (prove, step by step) | smartroute task=reasoning agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=6",
+  "costEstimate": 0.0012016,
+  "baselineCost": 0.00648,
+  "savings": 0.8145679012345679,
+  "agenticScore": 0,
+  "candidates": [
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "deepseek/deepseek-reasoner",
+   "xai/grok-4.3",
+   "qwen/qwen3.7-plus",
+   "openai/gpt-5.4-mini"
+  ],
+  "candidateScores": [
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.9361229362070955,
+    "quality": 0.95,
+    "cost": 1,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.6964484461313414,
+    "quality": 0.92,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 5,
+  "profile": "auto",
+  "model": "google/gemini-3.6-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=0.07 | short (36 tokens), code (function, class, return) | ambiguous -> default: MEDIUM | smartroute task=code_edit agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.008630000000000002,
+  "baselineCost": 0.03218,
+  "savings": 0.7318210068365444,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.5-flash-lite",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7236484461313414,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "code_edit",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 6,
+  "profile": "agentic",
+  "model": "anthropic/claude-opus-4.8",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (25 tokens) | agentic (tools) | smartroute task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=28",
+  "costEstimate": 0.020295200000000003,
+  "baselineCost": 0.057725,
+  "savings": 0.6484157644001732,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-opus-4.8",
+   "openai/gpt-4o-mini",
+   "openai/gpt-5.6-luna",
+   "zai/glm-5.3-flash",
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "anthropic/claude-opus-5",
+   "anthropic/claude-sonnet-5",
+   "openai/gpt-4.1",
+   "xai/grok-4.5",
+   "google/gemini-3.6-flash",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "anthropic/claude-sonnet-5.5",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-opus-4.8",
+    "score": 0.8715208856890646,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.45029836698663694,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent_parallel",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 7,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7034956909518112,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (16 tokens), agentic-light (check the) | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.0013440000000000001,
+  "baselineCost": 0.08327999999999999,
+  "savings": 0.9838616714697407,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7302591896008276,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 8,
+  "profile": "auto",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (22 tokens) | upgraded to MEDIUM (structured output) | smartroute task=extraction agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=12",
+  "costEstimate": 0.00019699999999999996,
+  "baselineCost": 0.006509999999999999,
+  "savings": 0.9697388632872503,
+  "agenticScore": 0,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.5-flash-lite",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite",
+   "anthropic/claude-sonnet-5"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8693849059796251,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   }
+  ],
+  "taskType": "extraction",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 9,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (39 tokens), imperative (设计), references (代码) | ambiguous -> default: MEDIUM | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0005432000000000001,
+  "baselineCost": 0.032195,
+  "savings": 0.9831278148780866,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8548591896008275,
+    "quality": 0.86,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7182484461313413,
+    "quality": 0.86,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 10,
+  "profile": "auto",
+  "model": "google/gemini-3.6-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.7510088346069963,
+  "method": "portfolio",
+  "reasoning": "score=-0.09 | short (19 tokens), simple (define), agentic-light (debug, verify) | smartroute task=debug agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.015465300000000003,
+  "baselineCost": 0.057694999999999996,
+  "savings": 0.7319473091255742,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.5-flash-lite",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7236484461313414,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "debug",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 11,
+  "profile": "agentic",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.7373034537835593,
+  "method": "portfolio",
+  "reasoning": "score=0.09 | long (2121 tokens), references (following) | agentic (tools) | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "costEstimate": 0.008532099999999999,
+  "baselineCost": 0.093805,
+  "savings": 0.9090442940141783,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-luna",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-4o-mini",
+   "anthropic/claude-haiku-5.5",
+   "deepseek/deepseek-chat",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9615798958629104,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7335132649683443,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 12,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.708477270409738,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (37 tokens), references (following) | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=4",
+  "costEstimate": 0.00013199999999999998,
+  "baselineCost": 0.006585,
+  "savings": 0.9799544419134396,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.7302591896008276,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 13,
+  "profile": "auto",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (13 tokens) | upgraded to MEDIUM (structured output) | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0005406000000000001,
+  "baselineCost": 0.032065,
+  "savings": 0.9831404958677685,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "xai/grok-4.3",
+   "qwen/qwen3.7-plus",
+   "openai/gpt-5.4-mini",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9009870511131305,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8177562159877695,
+    "quality": 0.9,
+    "cost": 0.6704240006936617,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.792961096269525,
+    "quality": 0.9,
+    "cost": 0.33521200034683085,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7719542382062566,
+    "quality": 1,
+    "cost": 0.0022544004161969555,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6865132649683444,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 14,
+  "profile": "auto",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (25 tokens), format (json) | ambiguous -> default: MEDIUM | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0009766,
+  "baselineCost": 0.057725,
+  "savings": 0.9830818536162841,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "xai/grok-4.3",
+   "qwen/qwen3.7-plus",
+   "openai/gpt-5.4-mini",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9009870511131305,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8178024044125949,
+    "quality": 0.9,
+    "cost": 0.6706806030538028,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7929841904819378,
+    "quality": 0.9,
+    "cost": 0.3353403015269014,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7719819512611519,
+    "quality": 1,
+    "cost": 0.002408361832281658,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6865132649683444,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 15,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.06 | short (25 tokens), imperative (build, generate), agentic-light (npm) | ambiguous -> default: MEDIUM | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.0013512,
+  "baselineCost": 0.083325,
+  "savings": 0.9837839783978398,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8548591896008275,
+    "quality": 0.86,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7182484461313413,
+    "quality": 0.86,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 16,
+  "profile": "agentic",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (35 tokens), format (schema) | ambiguous -> default: MEDIUM | agentic (tools) | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "costEstimate": 0.0006435,
+  "baselineCost": 0.006574999999999999,
+  "savings": 0.9021292775665399,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-luna",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-4o-mini",
+   "anthropic/claude-haiku-5.5",
+   "deepseek/deepseek-chat",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "xai/grok-4.6",
+   "anthropic/claude-opus-5.5",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "google/gemini-4-neon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9615798958629104,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7335132649683443,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 17,
+  "profile": "auto",
+  "model": "google/gemini-3.6-flash",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.06 | short (10 tokens), creative (write a) | ambiguous -> default: MEDIUM | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=6",
+  "costEstimate": 0.008591000000000001,
+  "baselineCost": 0.03205,
+  "savings": 0.7319500780031201,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-5.6-luna"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7236484461313414,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 18,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "MEDIUM",
+  "confidence": 0.7302714044131816,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (31 tokens), simple (translate), imperative (deploy), agentic-light (deploy) | upgraded to MEDIUM (structured output) | smartroute task=extraction agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=12",
+  "costEstimate": 0.0009464,
+  "baselineCost": 0.057755,
+  "savings": 0.9836135399532508,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "minimax/minimax-m3",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.9069925229341608,
+    "quality": 0.9,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8777080950135091,
+    "quality": 0.9,
+    "cost": 0.9925362353734289,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8049381565649859,
+    "quality": 0.9,
+    "cost": 0.6686570039004189,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7370484461313414,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "extraction",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 19,
+  "profile": "auto",
+  "model": "xai/grok-4.5",
+  "tier": "REASONING",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (29 tokens), constraints (budget, budget) | ambiguous -> default: MEDIUM | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=10",
+  "costEstimate": 0.001395,
+  "baselineCost": 0.083345,
+  "savings": 0.983262343271942,
+  "agenticScore": 0,
+  "candidates": [
+   "xai/grok-4.5",
+   "anthropic/claude-sonnet-5",
+   "deepseek/deepseek-v4-pro",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-reasoner",
+   "xai/grok-4.3",
+   "qwen/qwen3.7-plus",
+   "openai/gpt-5.4-mini",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "xai/grok-4.5",
+    "score": 0.9009870511131305,
+    "quality": 0.93,
+    "cost": 1,
+    "speed": 0.41267215875900737,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8176602634290356,
+    "quality": 0.9,
+    "cost": 0.669890930922918,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.7929131199901581,
+    "quality": 0.9,
+    "cost": 0.33494546546145887,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7718966666710163,
+    "quality": 1,
+    "cost": 0.001934558553750576,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.6865132649683444,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 20,
+  "profile": "auto",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7009865197502964,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (36 tokens), imperative (design) | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=8",
+  "costEstimate": 0.0001312,
+  "baselineCost": 0.006579999999999999,
+  "savings": 0.9800607902735563,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3-flash-preview",
+   "deepseek/deepseek-chat",
+   "google/gemini-3.1-flash-lite",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-6-luna",
+   "google/gemini-2.5-flash-lite",
+   "nvidia/nemotron-3.5-lightning"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8148591896008275,
+    "quality": 0.86,
+    "cost": 0.5,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 21,
+  "profile": "agentic",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=0.08 | long (15923 tokens) | agentic (tools) | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "costEstimate": 0.0047923,
+  "baselineCost": 0.11161499999999999,
+  "savings": 0.9570640146933656,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-luna",
+   "google/gemini-3.6-flash",
+   "zai/glm-5.3-flash",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-4o-mini",
+   "anthropic/claude-haiku-5.5",
+   "deepseek/deepseek-chat",
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-opus-5",
+   "openai/gpt-4.1",
+   "openai/gpt-5.3-codex",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-opus-5.5",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6.2-sol",
+   "openai/gpt-5.1",
+   "openai/gpt-6.2-astra",
+   "google/gemini-3.8-flash",
+   "openai/gpt-6-luna",
+   "xai/grok-4.6",
+   "google/gemini-4-neon",
+   "xai/grok-4.7",
+   "google/gemini-4-carbon",
+   "anthropic/claude-fable-5.1",
+   "google/gemini-4-hydrogen"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9615798958629104,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.7335132649683443,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 0,
+  "profile": "premium",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7685247834990178,
+  "method": "portfolio",
+  "reasoning": "score=-0.10 | short (20 tokens), simple (what is) | premium | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=5",
+  "costEstimate": 0.00011839999999999999,
+  "baselineCost": 0.0065,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-haiku-5.5",
+   "zai/glm-5.3",
+   "deepseek/deepseek-chat"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8736507339435664,
+    "quality": 0.86,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.8079843823982924,
+    "quality": 0.86,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 1,
+  "profile": "premium",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (1 tokens) | premium | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "costEstimate": 0.0032001,
+  "baselineCost": 0.032005,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-haiku-5.5",
+   "zai/glm-5.3",
+   "google/gemini-3.5-flash-lite",
+   "deepseek/deepseek-chat",
+   "anthropic/claude-opus-5",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "openai/gpt-5.3-codex",
+   "moonshot/kimi-k3.1-pro",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-fable-5.1",
+   "anthropic/claude-opus-5.5",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-3.8-flash",
+   "google/gemini-4-argon",
+   "google/gemini-4-carbon",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-neon",
+   "openai/gpt-5.1",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6-luna",
+   "openai/gpt-6.2-astra",
+   "openai/gpt-6.2-sol",
+   "xai/grok-4.6",
+   "xai/grok-4.7"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.967068482168209,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.8687256556871523,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 2,
+  "profile": "premium",
+  "model": "google/gemini-3.6-flash",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (18 tokens) | premium | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
+  "costEstimate": 0.015463800000000002,
+  "baselineCost": 0.05769,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7435843823982926,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 3,
+  "profile": "premium",
+  "model": "openai/gpt-5.3-codex",
+  "tier": "MEDIUM",
+  "confidence": 0.7576796390037049,
+  "method": "portfolio",
+  "reasoning": "score=0.10 | short (28 tokens), code (function, return), creative (write a) | premium | smartroute task=code_edit agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=9",
+  "costEstimate": 0.008362,
+  "baselineCost": 0.08334,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "openai/gpt-5.3-codex",
+   "anthropic/claude-sonnet-5",
+   "moonshot/kimi-k3.1-pro",
+   "zai/glm-5.3",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-terra"
+  ],
+  "candidateScores": [
+   {
+    "model": "openai/gpt-5.3-codex",
+    "score": 0.9122229969929199,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.39469448574678667,
+    "reliability": 0.8090221308018776
+   }
+  ],
+  "taskType": "code_edit",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 4,
+  "profile": "premium",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "REASONING",
+  "confidence": 0.973403006423134,
+  "method": "portfolio",
+  "reasoning": "score=0.10 | short (16 tokens), reasoning (prove, step by step) | premium | smartroute task=reasoning agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=8",
+  "costEstimate": 0.0006416,
+  "baselineCost": 0.00648,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "xai/grok-4.7",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-sonnet-5.5",
+   "anthropic/claude-opus-5.5",
+   "anthropic/claude-opus-5",
+   "xai/grok-4.3",
+   "openai/gpt-5.4-mini"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.9554684821682089,
+    "quality": 0.98,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "xai/grok-4.7",
+    "score": 0.8794666666666665,
+    "quality": 0.94,
+    "cost": 0.4700000000000001,
+    "speed": 0.5,
+    "reliability": 1
+   },
+   {
+    "model": "deepseek/deepseek-v4-pro",
+    "score": 0.8763910881775103,
+    "quality": 0.95,
+    "cost": 0.5,
+    "speed": 0.42318480295850613,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.8704589890204856,
+    "quality": 0.98,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 5,
+  "profile": "premium",
+  "model": "openai/gpt-5.3-codex",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=0.07 | short (36 tokens), code (function, class, return) | ambiguous -> default: MEDIUM | premium | smartroute task=code_edit agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=9",
+  "costEstimate": 0.003254,
+  "baselineCost": 0.03218,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "openai/gpt-5.3-codex",
+   "anthropic/claude-sonnet-5",
+   "moonshot/kimi-k3.1-pro",
+   "zai/glm-5.3",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-terra"
+  ],
+  "candidateScores": [
+   {
+    "model": "openai/gpt-5.3-codex",
+    "score": 0.9122229969929199,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.39469448574678667,
+    "reliability": 0.8090221308018776
+   }
+  ],
+  "taskType": "code_edit",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 6,
+  "profile": "premium",
+  "model": "anthropic/claude-opus-4.8",
+  "tier": "SIMPLE",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (25 tokens) | premium | smartroute task=tool_agent_parallel agentRisk=high deepWebResearch=false terminalCode=false terminalSafety=false candidates=29",
+  "costEstimate": 0.020295200000000003,
+  "baselineCost": 0.057725,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-opus-4.8",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-haiku-5.5",
+   "zai/glm-5.3",
+   "google/gemini-3.5-flash-lite",
+   "deepseek/deepseek-chat",
+   "anthropic/claude-opus-5",
+   "anthropic/claude-sonnet-5",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "xai/grok-4.5",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-fable-5.1",
+   "anthropic/claude-opus-5.5",
+   "anthropic/claude-sonnet-5.5",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-3.8-flash",
+   "google/gemini-4-argon",
+   "google/gemini-4-carbon",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-neon",
+   "openai/gpt-5.1",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6-luna",
+   "openai/gpt-6.2-astra",
+   "openai/gpt-6.2-sol",
+   "xai/grok-4.6",
+   "xai/grok-4.7"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-opus-4.8",
+    "score": 0.9270179020191982,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.45029836698663694,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent_parallel",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 7,
+  "profile": "premium",
+  "model": "google/gemini-3.6-flash",
+  "tier": "SIMPLE",
+  "confidence": 0.7034956909518112,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (16 tokens), agentic-light (check the) | premium | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
+  "costEstimate": 0.0223216,
+  "baselineCost": 0.08327999999999999,
+  "savings": 0,
+  "agenticScore": 0.2,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7435843823982926,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 8,
+  "profile": "premium",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (22 tokens) | upgraded to MEDIUM (structured output) | premium | smartroute task=extraction agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=9",
+  "costEstimate": 0.00019699999999999996,
+  "baselineCost": 0.006509999999999999,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "openai/gpt-5.3-codex",
+   "anthropic/claude-sonnet-5",
+   "zai/glm-5.3",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-terra"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.9251870622682503,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   }
+  ],
+  "taskType": "extraction",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 9,
+  "profile": "premium",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (39 tokens), imperative (设计), references (代码) | ambiguous -> default: MEDIUM | premium | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=9",
+  "costEstimate": 0.0006797000000000001,
+  "baselineCost": 0.032195,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "google/gemini-3.6-flash",
+   "openai/gpt-5.3-codex",
+   "anthropic/claude-sonnet-5",
+   "zai/glm-5.3",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-terra"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8839870622682502,
+    "quality": 0.86,
+    "cost": 1,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7879843823982924,
+    "quality": 0.86,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 10,
+  "profile": "premium",
+  "model": "openai/gpt-5.3-codex",
+  "tier": "MEDIUM",
+  "confidence": 0.7510088346069963,
+  "method": "portfolio",
+  "reasoning": "score=-0.09 | short (19 tokens), simple (define), agentic-light (debug, verify) | premium | smartroute task=debug agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=9",
+  "costEstimate": 0.0057885,
+  "baselineCost": 0.057694999999999996,
+  "savings": 0,
+  "agenticScore": 0.2,
+  "candidates": [
+   "openai/gpt-5.3-codex",
+   "anthropic/claude-sonnet-5",
+   "moonshot/kimi-k3.1-pro",
+   "zai/glm-5.3",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-terra"
+  ],
+  "candidateScores": [
+   {
+    "model": "openai/gpt-5.3-codex",
+    "score": 0.9122229969929199,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.39469448574678667,
+    "reliability": 0.8090221308018776
+   }
+  ],
+  "taskType": "debug",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 11,
+  "profile": "premium",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.7373034537835593,
+  "method": "portfolio",
+  "reasoning": "score=0.09 | long (2121 tokens), references (following) | premium | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=27",
+  "costEstimate": 0.008532099999999999,
+  "baselineCost": 0.093805,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.3-codex",
+   "moonshot/kimi-k3.1-pro",
+   "zai/glm-5.3",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "openai/gpt-5.6-terra",
+   "anthropic/claude-opus-5",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-fable-5.1",
+   "anthropic/claude-opus-5.5",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "google/gemini-4-carbon",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-neon",
+   "openai/gpt-5.1",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6-luna",
+   "openai/gpt-6.2-astra",
+   "openai/gpt-6.2-sol",
+   "xai/grok-4.6"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.967068482168209,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.8687256556871523,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 12,
+  "profile": "premium",
+  "model": "google/gemini-3.6-flash",
+  "tier": "SIMPLE",
+  "confidence": 0.708477270409738,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (37 tokens), references (following) | premium | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=3",
+  "costEstimate": 0.0017707000000000003,
+  "baselineCost": 0.006585,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7435843823982926,
+    "quality": 0.68,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 13,
+  "profile": "premium",
+  "model": "google/gemini-3.6-flash",
+  "tier": "REASONING",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (13 tokens) | upgraded to MEDIUM (structured output) | premium | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=11",
+  "costEstimate": 0.008595500000000002,
+  "baselineCost": 0.032065,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "anthropic/claude-opus-5.5",
+   "anthropic/claude-opus-5",
+   "xai/grok-4.7",
+   "deepseek/deepseek-v4-pro",
+   "xai/grok-4.3",
+   "openai/gpt-5.4-mini",
+   "xai/grok-4.5",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.9291843823982926,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 14,
+  "profile": "premium",
+  "model": "google/gemini-3.6-flash",
+  "tier": "REASONING",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (25 tokens), format (json) | ambiguous -> default: MEDIUM | premium | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=11",
+  "costEstimate": 0.015474300000000002,
+  "baselineCost": 0.057725,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "anthropic/claude-opus-5.5",
+   "anthropic/claude-opus-5",
+   "xai/grok-4.7",
+   "deepseek/deepseek-v4-pro",
+   "xai/grok-4.3",
+   "openai/gpt-5.4-mini",
+   "xai/grok-4.5",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.9291843823982926,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 15,
+  "profile": "premium",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.06 | short (25 tokens), imperative (build, generate), agentic-light (npm) | ambiguous -> default: MEDIUM | premium | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=9",
+  "costEstimate": 0.0014387,
+  "baselineCost": 0.083325,
+  "savings": 0,
+  "agenticScore": 0.2,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "google/gemini-3.6-flash",
+   "openai/gpt-5.3-codex",
+   "anthropic/claude-sonnet-5",
+   "zai/glm-5.3",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.6-terra"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.8839870622682502,
+    "quality": 0.86,
+    "cost": 1,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.7879843823982924,
+    "quality": 0.86,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 16,
+  "profile": "premium",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (35 tokens), format (schema) | ambiguous -> default: MEDIUM | premium | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=27",
+  "costEstimate": 0.0006435,
+  "baselineCost": 0.006574999999999999,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.3-codex",
+   "moonshot/kimi-k3.1-pro",
+   "zai/glm-5.3",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "openai/gpt-5.6-terra",
+   "anthropic/claude-opus-5",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-fable-5.1",
+   "anthropic/claude-opus-5.5",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "google/gemini-4-carbon",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-neon",
+   "openai/gpt-5.1",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6-luna",
+   "openai/gpt-6.2-astra",
+   "openai/gpt-6.2-sol",
+   "xai/grok-4.6"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.967068482168209,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.8687256556871523,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 17,
+  "profile": "premium",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.06 | short (10 tokens), creative (write a) | ambiguous -> default: MEDIUM | premium | smartroute task=vision agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=7",
+  "costEstimate": 0.000555,
+  "baselineCost": 0.03205,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5.5",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "openai/gpt-5.6-terra"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.9071870622682501,
+    "quality": 0.9,
+    "cost": 1,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.8107256556871523,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "vision",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 18,
+  "profile": "premium",
+  "model": "moonshot/kimi-k3.1-pro",
+  "tier": "MEDIUM",
+  "confidence": 0.7302714044131816,
+  "method": "portfolio",
+  "reasoning": "score=-0.08 | short (31 tokens), simple (translate), imperative (deploy), agentic-light (deploy) | upgraded to MEDIUM (structured output) | premium | smartroute task=extraction agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=9",
+  "costEstimate": 0.0010549000000000001,
+  "baselineCost": 0.057755,
+  "savings": 0,
+  "agenticScore": 0.2,
+  "candidates": [
+   "moonshot/kimi-k3.1-pro",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.3-codex",
+   "zai/glm-5.3",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "openai/gpt-5.6-terra"
+  ],
+  "candidateScores": [
+   {
+    "model": "moonshot/kimi-k3.1-pro",
+    "score": 0.9005203956015834,
+    "quality": 0.9,
+    "cost": 1,
+    "speed": 0.41978437113750317,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.8830415884853222,
+    "quality": 0.9,
+    "cost": 0.6746638289639161,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.8180909639338766,
+    "quality": 0.9,
+    "cost": 0.002998935861468488,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.8107256556871523,
+    "quality": 0.9,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "extraction",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 19,
+  "profile": "premium",
+  "model": "google/gemini-3.6-flash",
+  "tier": "REASONING",
+  "confidence": 0.5,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (29 tokens), constraints (budget, budget) | ambiguous -> default: MEDIUM | premium | smartroute task=reasoning_math agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=11",
+  "costEstimate": 0.0223411,
+  "baselineCost": 0.083345,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.6-flash",
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "anthropic/claude-opus-5.5",
+   "anthropic/claude-opus-5",
+   "xai/grok-4.7",
+   "deepseek/deepseek-v4-pro",
+   "xai/grok-4.3",
+   "openai/gpt-5.4-mini",
+   "xai/grok-4.5",
+   "moonshot/kimi-k3.1-pro"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.9291843823982926,
+    "quality": 1,
+    "cost": 0.5,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "reasoning_math",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 20,
+  "profile": "premium",
+  "model": "google/gemini-3.5-flash-lite",
+  "tier": "SIMPLE",
+  "confidence": 0.7009865197502964,
+  "method": "portfolio",
+  "reasoning": "score=-0.07 | short (36 tokens), imperative (design) | premium | smartroute task=chat agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=5",
+  "costEstimate": 0.0001312,
+  "baselineCost": 0.006579999999999999,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.6-flash",
+   "anthropic/claude-haiku-5.5",
+   "zai/glm-5.3",
+   "deepseek/deepseek-chat"
+  ],
+  "candidateScores": [
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "score": 0.8736507339435664,
+    "quality": 0.86,
+    "cost": 1,
+    "speed": 0.5808455657261068,
+    "reliability": 1
+   },
+   {
+    "model": "google/gemini-3.6-flash",
+    "score": 0.8079843823982924,
+    "quality": 0.86,
+    "cost": 0,
+    "speed": 0.4864063733048749,
+    "reliability": 1
+   }
+  ],
+  "taskType": "chat",
+  "routerVersion": "smartroute-portfolio"
+ },
+ {
+  "prompt": 21,
+  "profile": "premium",
+  "model": "anthropic/claude-sonnet-5",
+  "tier": "MEDIUM",
+  "confidence": 0.7231218051243898,
+  "method": "portfolio",
+  "reasoning": "score=0.08 | long (15923 tokens) | premium | smartroute task=tool_agent agentRisk=standard deepWebResearch=false terminalCode=false terminalSafety=false candidates=27",
+  "costEstimate": 0.0047923,
+  "baselineCost": 0.11161499999999999,
+  "savings": 0,
+  "agenticScore": 0,
+  "candidates": [
+   "anthropic/claude-sonnet-5",
+   "anthropic/claude-sonnet-5.5",
+   "openai/gpt-5.3-codex",
+   "moonshot/kimi-k3.1-pro",
+   "zai/glm-5.3",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.8-flash",
+   "xai/grok-4.7",
+   "openai/gpt-5.6-terra",
+   "anthropic/claude-opus-5",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-4.1",
+   "openai/gpt-4o-mini",
+   "deepseek/deepseek-v4-pro",
+   "anthropic/claude-fable-5.1",
+   "anthropic/claude-opus-5.5",
+   "deepseek/deepseek-v4.1-flash",
+   "google/gemini-4-argon",
+   "google/gemini-4-carbon",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-neon",
+   "openai/gpt-5.1",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-6-luna",
+   "openai/gpt-6.2-astra",
+   "openai/gpt-6.2-sol",
+   "xai/grok-4.6"
+  ],
+  "candidateScores": [
+   {
+    "model": "anthropic/claude-sonnet-5",
+    "score": 0.967068482168209,
+    "quality": 1,
+    "cost": 1,
+    "speed": 0.4511413694701485,
+    "reliability": 1
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "score": 0.8687256556871523,
+    "quality": 1,
+    "cost": 0,
+    "speed": 0.47876092811920623,
+    "reliability": 1
+   }
+  ],
+  "taskType": "tool_agent",
+  "routerVersion": "smartroute-portfolio"
+ }
+]
