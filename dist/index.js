@@ -1,3 +1,720 @@
+// src/model-capabilities.ts
+var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
+  "anthropic/claude-fable-5": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-fable-5.1": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-fable-5.2": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-haiku-4.5": {
+    // override: The public catalog's `categories` omit "vision" for this Anthropic model even though the gateway accepts image input for it (the prior hand-maintained snapshot had it, and Anthropic's model card lists it). Without this the vision filter would silently drop it — reported against the catalog; remove once the categories carry vision.
+    contextWindow: 2e5,
+    maxOutputTokens: 64e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-haiku-5.5": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-opus-4.5": {
+    contextWindow: 2e5,
+    maxOutputTokens: 64e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-opus-4.7": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-opus-4.8": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-opus-5": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-opus-5.5": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-sonnet-4.5": {
+    contextWindow: 2e5,
+    maxOutputTokens: 64e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-sonnet-4.6": {
+    // override: The public catalog's `categories` omit "vision" for this Anthropic model even though the gateway accepts image input for it (the prior hand-maintained snapshot had it, and Anthropic's model card lists it). Without this the vision filter would silently drop it — reported against the catalog; remove once the categories carry vision.
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-sonnet-5": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "anthropic/claude-sonnet-5.5": {
+    contextWindow: 1e6,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "deepseek/deepseek-chat": {
+    // override: The 2026-11-08 catalog began tagging deepseek/deepseek-chat "vision" (it was text-only through 2026-10-20), and DeepSeek still ships image input as a separate experimental id (deepseek/deepseek-v4-flash-vision-exp). No image probe has confirmed the tag. Routing an image turn to a model that silently drops the image returns a confident 200 the caller cannot branch on, so this fails closed until a correctly sized image probe passes; then remove this entry.
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "deepseek/deepseek-reasoner": {
+    // override: The 2026-11-08 catalog began tagging deepseek/deepseek-reasoner "vision" (it was text-only through 2026-10-20), and DeepSeek still ships image input as a separate experimental id (deepseek/deepseek-v4-flash-vision-exp). No image probe has confirmed the tag. Routing an image turn to a model that silently drops the image returns a confident 200 the caller cannot branch on, so this fails closed until a correctly sized image probe passes; then remove this entry.
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "deepseek/deepseek-v4-flash-vision-exp": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: false,
+    supportsVision: true
+  },
+  "deepseek/deepseek-v4-pro": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "deepseek/deepseek-v4.1-flash": {
+    // override: The 2026-11-08 catalog began tagging deepseek/deepseek-v4.1-flash "vision" (it was text-only through 2026-10-20), and DeepSeek still ships image input as a separate experimental id (deepseek/deepseek-v4-flash-vision-exp). No image probe has confirmed the tag. Routing an image turn to a model that silently drops the image returns a confident 200 the caller cannot branch on, so this fails closed until a correctly sized image probe passes; then remove this entry.
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "google/gemini-2.5-flash-lite": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "google/gemini-3-flash-preview": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "google/gemini-3.1-flash-lite": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "google/gemini-3.1-pro": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "google/gemini-3.5-flash-lite": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "google/gemini-3.6-flash": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "google/gemini-3.8-flash": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "google/gemini-4-argon": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "google/gemini-4-carbon": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "google/gemini-4-hydrogen": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "google/gemini-4-neon": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "minimax/minimax-m2.7": {
+    contextWindow: 204800,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "minimax/minimax-m3": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "mistral/mistral-large-4": {
+    contextWindow: 524288,
+    maxOutputTokens: 262144,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "moonshot/kimi-k3.1-pro": {
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "moonshot/kimi-k3.1-pro-fast": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1048576,
+    maxOutputTokens: 65536,
+    supportsTools: false,
+    supportsVision: true
+  },
+  "nvidia/minimax-m3.1-flash": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1048576,
+    maxOutputTokens: 16384,
+    supportsTools: false,
+    supportsVision: false
+  },
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+    // override: The catalog tags this model "vision", but probes do not hold up reliably for image inputs, so image turns must not be routed here.
+    contextWindow: 256e3,
+    maxOutputTokens: 16384,
+    supportsTools: false,
+    supportsVision: false
+  },
+  "nvidia/nemotron-3-super-120b": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 131072,
+    maxOutputTokens: 16384,
+    supportsTools: false,
+    supportsVision: true
+  },
+  "nvidia/nemotron-3-ultra-550b": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1e6,
+    maxOutputTokens: 16384,
+    supportsTools: false,
+    supportsVision: false
+  },
+  "nvidia/nemotron-3.5-bolt": {
+    contextWindow: 131072,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "nvidia/nemotron-3.5-lightning": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1e6,
+    maxOutputTokens: 16384,
+    supportsTools: false,
+    supportsVision: false
+  },
+  "openai/chat-latest": {
+    contextWindow: 128e3,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-4.1": {
+    contextWindow: 128e3,
+    maxOutputTokens: 32768,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-4.1-mini": {
+    contextWindow: 128e3,
+    maxOutputTokens: 32768,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "openai/gpt-4o": {
+    contextWindow: 128e3,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-4o-mini": {
+    contextWindow: 128e3,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "openai/gpt-5.1": {
+    contextWindow: 4e5,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.2": {
+    contextWindow: 4e5,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.2-pro": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 4e5,
+    maxOutputTokens: 128e3,
+    supportsTools: false,
+    supportsVision: true
+  },
+  "openai/gpt-5.3-codex": {
+    // supportsTools: verified via agent calibration trajectories; hosts observing upstream 500s should pass RouterOptions.unavailableModels.
+    contextWindow: 4e5,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "openai/gpt-5.4": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.4-mini": {
+    contextWindow: 4e5,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.4-nano": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "openai/gpt-5.4-pro": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: false,
+    supportsVision: true
+  },
+  "openai/gpt-5.5": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.5-pro": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: false,
+    supportsVision: true
+  },
+  "openai/gpt-5.6-luna": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.6-luna-pro": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.6-sol": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.6-sol-pro": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.6-terra": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-5.6-terra-pro": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-6-astra": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-6-luna": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-6-sol": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-6.1-sol": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-6.1-terra": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-6.2-astra": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "openai/gpt-6.2-sol": {
+    contextWindow: 105e4,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "poolside/laguna-s-2.1": {
+    // supportsTools: gateway unavailable at probe time — fails closed
+    contextWindow: 1048576,
+    maxOutputTokens: 131072,
+    supportsTools: false,
+    supportsVision: false
+  },
+  "poolside/laguna-xs-2.1": {
+    contextWindow: 131072,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "qwen/qwen3.7-flash": {
+    contextWindow: 1e6,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "qwen/qwen3.7-max": {
+    contextWindow: 1e6,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "qwen/qwen3.7-plus": {
+    contextWindow: 1e6,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "qwen/qwen3.8-flash": {
+    contextWindow: 1e6,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "qwen/qwen3.8-max": {
+    contextWindow: 1e6,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "stepfun/step-5-preview": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1048576,
+    maxOutputTokens: 32768,
+    supportsTools: false,
+    supportsVision: true
+  },
+  "tencent/hy4-preview": {
+    contextWindow: 1048576,
+    maxOutputTokens: 64e3,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "thinkingmachines/inkling-2-small": {
+    // supportsTools: not probed — fails closed
+    contextWindow: 1048576,
+    maxOutputTokens: 32768,
+    supportsTools: false,
+    supportsVision: true
+  },
+  "xai/grok-4.3": {
+    contextWindow: 1e6,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "xai/grok-4.5": {
+    contextWindow: 5e5,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "xai/grok-4.6": {
+    contextWindow: 5e5,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "xai/grok-4.7": {
+    contextWindow: 5e5,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: true
+  },
+  "xai/grok-build-0.1": {
+    contextWindow: 256e3,
+    maxOutputTokens: 16384,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "zai/glm-5": {
+    contextWindow: 2e5,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "zai/glm-5-turbo": {
+    contextWindow: 2e5,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "zai/glm-5.1": {
+    contextWindow: 2e5,
+    maxOutputTokens: 128e3,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "zai/glm-5.2": {
+    contextWindow: 1e6,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "zai/glm-5.3": {
+    contextWindow: 1e6,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: false
+  },
+  "zai/glm-5.3-flash": {
+    contextWindow: 1e6,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: true
+  }
+});
+
+// src/selector.ts
+var BASELINE_MODEL_ID = "anthropic/claude-opus-4.7";
+var BASELINE_INPUT_PRICE = 5;
+var BASELINE_OUTPUT_PRICE = 25;
+function usablePricing(pricing) {
+  if (!pricing) return void 0;
+  const ok = (value) => value === void 0 || Number.isFinite(value) && value >= 0;
+  if (pricing.flatPrice !== void 0) return ok(pricing.flatPrice) ? pricing : void 0;
+  return ok(pricing.inputPrice) && ok(pricing.outputPrice) ? pricing : void 0;
+}
+function rawCost(pricing, estimatedInputTokens, maxOutputTokens) {
+  if (pricing?.flatPrice !== void 0) return pricing.flatPrice;
+  const inputPrice = pricing?.inputPrice ?? 0;
+  const outputPrice = pricing?.outputPrice ?? 0;
+  return estimatedInputTokens / 1e6 * inputPrice + maxOutputTokens / 1e6 * outputPrice;
+}
+function baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens) {
+  const opusPricing = usablePricing(modelPricing.get(BASELINE_MODEL_ID));
+  const inputPrice = opusPricing?.inputPrice ?? BASELINE_INPUT_PRICE;
+  const outputPrice = opusPricing?.outputPrice ?? BASELINE_OUTPUT_PRICE;
+  return estimatedInputTokens / 1e6 * inputPrice + maxOutputTokens / 1e6 * outputPrice;
+}
+function savingsFor(costEstimate, baselineCost, pricing, routingProfile) {
+  if (routingProfile === "premium" || pricing === void 0 || !(baselineCost > 0)) return 0;
+  return Math.max(0, (baselineCost - costEstimate) / baselineCost);
+}
+function selectModel(tier, confidence, method, reasoning, tierConfigs, modelPricing, estimatedInputTokens, maxOutputTokens, routingProfile, agenticScore) {
+  const tierConfig = tierConfigs[tier];
+  const model = tierConfig.primary;
+  const pricing = usablePricing(modelPricing.get(model));
+  const costEstimate = rawCost(pricing, estimatedInputTokens, maxOutputTokens);
+  const baselineCost = baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens);
+  const savings = savingsFor(costEstimate, baselineCost, pricing, routingProfile);
+  return {
+    model,
+    tier,
+    confidence,
+    method,
+    reasoning,
+    costEstimate,
+    baselineCost,
+    savings,
+    ...agenticScore !== void 0 && { agenticScore }
+  };
+}
+function getFallbackChain(tier, tierConfigs) {
+  const config = tierConfigs[tier];
+  return [config.primary, ...config.fallback];
+}
+function calculateModelCost(model, modelPricing, estimatedInputTokens, maxOutputTokens, routingProfile, feeOptions) {
+  const pricing = usablePricing(modelPricing.get(model));
+  const marginPercent = Math.max(0, feeOptions?.marginPercent ?? 0);
+  const minChargeUsd = Math.max(0, feeOptions?.minChargeUsd ?? 0);
+  const costEstimate = Math.max(
+    rawCost(pricing, estimatedInputTokens, maxOutputTokens) * (1 + marginPercent / 100),
+    minChargeUsd
+  );
+  const baselineCost = baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens);
+  const savings = savingsFor(costEstimate, baselineCost, pricing, routingProfile);
+  return { costEstimate, baselineCost, savings };
+}
+function keepOrFailOpen(models, keep) {
+  const filtered = models.filter(keep);
+  return filtered.length > 0 ? filtered : models;
+}
+function filterByToolCalling(models, hasTools, supportsToolCalling) {
+  return hasTools ? keepOrFailOpen(models, supportsToolCalling) : models;
+}
+function filterByVision(models, hasVision, supportsVision) {
+  return hasVision ? keepOrFailOpen(models, supportsVision) : models;
+}
+function filterByExcludeList(models, excludeList) {
+  if (excludeList.size === 0) return models;
+  return keepOrFailOpen(models, (m) => !excludeList.has(m));
+}
+function getFallbackChainFiltered(tier, tierConfigs, estimatedTotalTokens, getContextWindow) {
+  const fullChain = getFallbackChain(tier, tierConfigs);
+  const filtered = fullChain.filter((modelId) => {
+    const contextWindow = getContextWindow(modelId);
+    if (contextWindow === void 0) {
+      return true;
+    }
+    return contextWindow >= estimatedTotalTokens * 1.1;
+  });
+  if (filtered.length === 0) {
+    return fullChain;
+  }
+  return filtered;
+}
+function filterCandidatesByCapacity(models, estimatedInputTokens, requestedOutputTokens, getCapabilities) {
+  const filtered = models.filter((modelId) => {
+    const capabilities = getCapabilities(modelId);
+    if (!capabilities) return true;
+    return capabilities.contextWindow >= (estimatedInputTokens + requestedOutputTokens) * 1.1 && capabilities.maxOutput >= requestedOutputTokens;
+  });
+  return filtered;
+}
+
+// src/eligibility.ts
+var NoEligibleModelError = class extends Error {
+  constructor(rejected) {
+    super("No eligible model for this request");
+    this.rejected = rejected;
+    this.name = "NoEligibleModelError";
+  }
+  rejected;
+  code = "no_eligible_model";
+};
+function eligibleChain(ids, options, input, output, unavailable = []) {
+  if (!Number.isSafeInteger(output) || output < 1) throw new RangeError("Invalid output limit");
+  const cap = options.maxEstimatedCostUsd;
+  if (cap !== void 0 && (!Number.isFinite(cap) || cap < 0))
+    throw new RangeError("Invalid cost limit");
+  const rejected = /* @__PURE__ */ Object.create(null);
+  function reject(id) {
+    if (unavailable.includes(id)) return "unavailable";
+    if (options.allowedModels && !options.allowedModels.includes(id)) return "outside_catalog";
+    const m = options.modelCapabilities?.[id] ?? DEFAULT_MODEL_CAPABILITIES[id];
+    if (!m || !Number.isFinite(m.contextWindow) || !Number.isFinite(m.maxOutputTokens)) return "unknown";
+    if (options.requiresTools && m.supportsTools !== true) return "tools";
+    if (options.hasVision && m.supportsVision !== true) return "vision";
+    if (options.requiresStructuredOutput && m.supportsStructuredOutput !== true) return "schema";
+    if (m.maxOutputTokens < output) return "output";
+    if (m.contextWindow < (input + output) * 1.1) return "context";
+    if (cap !== void 0) {
+      const p = usablePricing(options.modelPricing.get(id));
+      const cost = p && (p.flatPrice ?? (input * p.inputPrice + output * p.outputPrice) / 1e6);
+      if (cost === void 0 || !Number.isFinite(cost)) return "unknown_price";
+      if (cost > cap) return "budget";
+    }
+  }
+  const models = ids.filter((id) => {
+    const reason = reject(id);
+    if (reason) rejected[id] = reason;
+    return !reason;
+  });
+  if (!models.length) throw new NoEligibleModelError(rejected);
+  return models;
+}
+
+// src/tool-intent.ts
+function inferToolRequirement(prompt, _systemPrompt, toolChoice) {
+  if (toolChoice === "none") return false;
+  if (toolChoice === "required") return true;
+  if (typeof toolChoice === "object" && toolChoice !== null && toolChoice.type === "function") {
+    return true;
+  }
+  const text = prompt;
+  const explicitTool = /\b(?:use|call|invoke)\s+(?:the\s+)?[\w.-]+\s+(?:tool|function|api)\b|\btool[_ -]?call\b|使用.{0,20}(?:工具|函数|接口)|调用.{0,20}(?:工具|函数|接口)/i;
+  const codeEnvironment = /\b(?:run|execute)\s+(?:the\s+)?(?:tests?|command|script|build|linter)|\b(?:edit|modify|patch|create|write|save|delete|rename|move|inspect|read)\b.{0,60}\b(?:file|repository|repo|codebase|directory|folder)\b|\b(?:terminal|shell|bash|zsh|pytest|npm test|pnpm test|git\s+(?:status|diff|commit)|docker)\b|(?:运行|执行).{0,20}(?:测试|命令|脚本|构建)|(?:修改|编辑|修复|创建|读取|检查|保存).{0,30}(?:文件|仓库|代码库|目录)/i;
+  const webAction = /\b(?:browse|search|look up|fetch|open)\b.{0,80}\b(?:web|website|url|online|documentation|docs|news|weather|price)\b|(?:浏览|搜索|查询|打开).{0,30}(?:网页|网站|链接|文档|新闻|天气|价格)/i;
+  const statefulAction = /\b(?:refund|cancel|book|reserve|purchase|buy|return|exchange|transfer|update|change)\b.{0,80}\b(?:order|booking|reservation|account|address|payment|subscription|ticket|flight|item)\b|(?:退款|取消|预订|购买|退货|换货|转账|更新|修改).{0,30}(?:订单|预订|账户|地址|付款|订阅|票|航班|商品)/i;
+  return explicitTool.test(text) || codeEnvironment.test(text) || webAction.test(text) || statefulAction.test(text);
+}
+
 // src/rules.ts
 var UNSEGMENTED_SCRIPT = /[؀-ۿ　-ヿ㐀-䶿一-鿿가-힯豈-﫿＀-￯]/;
 var WORD_CHAR = /[\p{L}\p{N}]/u;
@@ -299,104 +1016,6 @@ function calibrateConfidence(distance, steepness) {
   return 1 / (1 + Math.exp(-steepness * distance));
 }
 
-// src/selector.ts
-var BASELINE_MODEL_ID = "anthropic/claude-opus-4.7";
-var BASELINE_INPUT_PRICE = 5;
-var BASELINE_OUTPUT_PRICE = 25;
-function usablePricing(pricing) {
-  if (!pricing) return void 0;
-  const ok = (value) => value === void 0 || Number.isFinite(value) && value >= 0;
-  if (pricing.flatPrice !== void 0) return ok(pricing.flatPrice) ? pricing : void 0;
-  return ok(pricing.inputPrice) && ok(pricing.outputPrice) ? pricing : void 0;
-}
-function rawCost(pricing, estimatedInputTokens, maxOutputTokens) {
-  if (pricing?.flatPrice !== void 0) return pricing.flatPrice;
-  const inputPrice = pricing?.inputPrice ?? 0;
-  const outputPrice = pricing?.outputPrice ?? 0;
-  return estimatedInputTokens / 1e6 * inputPrice + maxOutputTokens / 1e6 * outputPrice;
-}
-function baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens) {
-  const opusPricing = usablePricing(modelPricing.get(BASELINE_MODEL_ID));
-  const inputPrice = opusPricing?.inputPrice ?? BASELINE_INPUT_PRICE;
-  const outputPrice = opusPricing?.outputPrice ?? BASELINE_OUTPUT_PRICE;
-  return estimatedInputTokens / 1e6 * inputPrice + maxOutputTokens / 1e6 * outputPrice;
-}
-function savingsFor(costEstimate, baselineCost, pricing, routingProfile) {
-  if (routingProfile === "premium" || pricing === void 0 || !(baselineCost > 0)) return 0;
-  return Math.max(0, (baselineCost - costEstimate) / baselineCost);
-}
-function selectModel(tier, confidence, method, reasoning, tierConfigs, modelPricing, estimatedInputTokens, maxOutputTokens, routingProfile, agenticScore) {
-  const tierConfig = tierConfigs[tier];
-  const model = tierConfig.primary;
-  const pricing = usablePricing(modelPricing.get(model));
-  const costEstimate = rawCost(pricing, estimatedInputTokens, maxOutputTokens);
-  const baselineCost = baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens);
-  const savings = savingsFor(costEstimate, baselineCost, pricing, routingProfile);
-  return {
-    model,
-    tier,
-    confidence,
-    method,
-    reasoning,
-    costEstimate,
-    baselineCost,
-    savings,
-    ...agenticScore !== void 0 && { agenticScore }
-  };
-}
-function getFallbackChain(tier, tierConfigs) {
-  const config = tierConfigs[tier];
-  return [config.primary, ...config.fallback];
-}
-function calculateModelCost(model, modelPricing, estimatedInputTokens, maxOutputTokens, routingProfile, feeOptions) {
-  const pricing = usablePricing(modelPricing.get(model));
-  const marginPercent = Math.max(0, feeOptions?.marginPercent ?? 0);
-  const minChargeUsd = Math.max(0, feeOptions?.minChargeUsd ?? 0);
-  const costEstimate = Math.max(
-    rawCost(pricing, estimatedInputTokens, maxOutputTokens) * (1 + marginPercent / 100),
-    minChargeUsd
-  );
-  const baselineCost = baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens);
-  const savings = savingsFor(costEstimate, baselineCost, pricing, routingProfile);
-  return { costEstimate, baselineCost, savings };
-}
-function keepOrFailOpen(models, keep) {
-  const filtered = models.filter(keep);
-  return filtered.length > 0 ? filtered : models;
-}
-function filterByToolCalling(models, hasTools, supportsToolCalling) {
-  return hasTools ? keepOrFailOpen(models, supportsToolCalling) : models;
-}
-function filterByVision(models, hasVision, supportsVision) {
-  return hasVision ? keepOrFailOpen(models, supportsVision) : models;
-}
-function filterByExcludeList(models, excludeList) {
-  if (excludeList.size === 0) return models;
-  return keepOrFailOpen(models, (m) => !excludeList.has(m));
-}
-function getFallbackChainFiltered(tier, tierConfigs, estimatedTotalTokens, getContextWindow) {
-  const fullChain = getFallbackChain(tier, tierConfigs);
-  const filtered = fullChain.filter((modelId) => {
-    const contextWindow = getContextWindow(modelId);
-    if (contextWindow === void 0) {
-      return true;
-    }
-    return contextWindow >= estimatedTotalTokens * 1.1;
-  });
-  if (filtered.length === 0) {
-    return fullChain;
-  }
-  return filtered;
-}
-function filterCandidatesByCapacity(models, estimatedInputTokens, requestedOutputTokens, getCapabilities) {
-  const filtered = models.filter((modelId) => {
-    const capabilities = getCapabilities(modelId);
-    if (!capabilities) return true;
-    return capabilities.contextWindow >= (estimatedInputTokens + requestedOutputTokens) * 1.1 && capabilities.maxOutput >= requestedOutputTokens;
-  });
-  return filtered;
-}
-
 // src/tokens.ts
 var CJK_CHARS = /[　-ヿ㐀-䶿一-鿿가-힯豈-﫿＀-￯]/g;
 function estimateTokens(text) {
@@ -465,7 +1084,47 @@ function applyUnavailableModels(tierConfigs, unavailableModels) {
 }
 var RulesStrategy = class {
   name = "rules";
-  route(prompt, systemPrompt, maxOutputTokens, options) {
+  route(prompt, system, output, options) {
+    const base = this.classify(prompt, system, output, options);
+    const tiers = base.tierConfigs;
+    const tier = tiers[base.tier];
+    const input = estimateTokens(`${system ?? ""} ${prompt}`);
+    const limit = scanLimit(options.config.classifier.promptTruncationChars);
+    const requiresTools = options.requiresTools ?? (options.hasTools && inferToolRequirement(
+      sampleForScan(prompt, limit),
+      system ? sampleForScan(system, limit) : void 0
+    ));
+    const candidates = eligibleChain(
+      [tier.primary, ...tier.fallback],
+      { ...options, requiresTools },
+      input,
+      output,
+      resolveUnavailableModels(options)
+    );
+    const tierConfigs = {
+      ...tiers,
+      [base.tier]: { primary: candidates[0], fallback: candidates.slice(1) }
+    };
+    return {
+      ...base,
+      ...selectModel(
+        base.tier,
+        base.confidence,
+        base.method,
+        base.reasoning,
+        tierConfigs,
+        options.modelPricing,
+        input,
+        output,
+        options.routingProfile,
+        base.agenticScore
+      ),
+      tierConfigs,
+      candidates
+    };
+  }
+  /** Intermediate classification for portfolio ranking. Never dispatch its raw tier directly. */
+  classify(prompt, systemPrompt, maxOutputTokens, options) {
     const { config, modelPricing } = options;
     const fullText = `${systemPrompt ?? ""} ${prompt}`;
     const estimatedTokens = estimateTokens(fullText);
@@ -2056,568 +2715,6 @@ var DEFAULT_ROUTING_CONFIG = {
   }
 };
 
-// src/model-capabilities.ts
-var DEFAULT_MODEL_CAPABILITIES = Object.freeze({
-  "anthropic/claude-fable-5": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-fable-5.1": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-fable-5.2": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-haiku-4.5": {
-    // override: The public catalog's `categories` omit "vision" for this Anthropic model even though the gateway accepts image input for it (the prior hand-maintained snapshot had it, and Anthropic's model card lists it). Without this the vision filter would silently drop it — reported against the catalog; remove once the categories carry vision.
-    contextWindow: 2e5,
-    maxOutputTokens: 64e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-haiku-5.5": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-opus-4.5": {
-    contextWindow: 2e5,
-    maxOutputTokens: 64e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-opus-4.7": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-opus-4.8": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-opus-5": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-opus-5.5": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-sonnet-4.5": {
-    contextWindow: 2e5,
-    maxOutputTokens: 64e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-sonnet-4.6": {
-    // override: The public catalog's `categories` omit "vision" for this Anthropic model even though the gateway accepts image input for it (the prior hand-maintained snapshot had it, and Anthropic's model card lists it). Without this the vision filter would silently drop it — reported against the catalog; remove once the categories carry vision.
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-sonnet-5": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "anthropic/claude-sonnet-5.5": {
-    contextWindow: 1e6,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "deepseek/deepseek-chat": {
-    // override: The 2026-11-08 catalog began tagging deepseek/deepseek-chat "vision" (it was text-only through 2026-10-20), and DeepSeek still ships image input as a separate experimental id (deepseek/deepseek-v4-flash-vision-exp). No image probe has confirmed the tag. Routing an image turn to a model that silently drops the image returns a confident 200 the caller cannot branch on, so this fails closed until a correctly sized image probe passes; then remove this entry.
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "deepseek/deepseek-reasoner": {
-    // override: The 2026-11-08 catalog began tagging deepseek/deepseek-reasoner "vision" (it was text-only through 2026-10-20), and DeepSeek still ships image input as a separate experimental id (deepseek/deepseek-v4-flash-vision-exp). No image probe has confirmed the tag. Routing an image turn to a model that silently drops the image returns a confident 200 the caller cannot branch on, so this fails closed until a correctly sized image probe passes; then remove this entry.
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "deepseek/deepseek-v4-flash-vision-exp": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: false,
-    supportsVision: true
-  },
-  "deepseek/deepseek-v4-pro": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "deepseek/deepseek-v4.1-flash": {
-    // override: The 2026-11-08 catalog began tagging deepseek/deepseek-v4.1-flash "vision" (it was text-only through 2026-10-20), and DeepSeek still ships image input as a separate experimental id (deepseek/deepseek-v4-flash-vision-exp). No image probe has confirmed the tag. Routing an image turn to a model that silently drops the image returns a confident 200 the caller cannot branch on, so this fails closed until a correctly sized image probe passes; then remove this entry.
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "google/gemini-2.5-flash-lite": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "google/gemini-3-flash-preview": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "google/gemini-3.1-flash-lite": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "google/gemini-3.1-pro": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "google/gemini-3.5-flash-lite": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "google/gemini-3.6-flash": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "google/gemini-3.8-flash": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "google/gemini-4-argon": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "google/gemini-4-carbon": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "google/gemini-4-hydrogen": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "google/gemini-4-neon": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "minimax/minimax-m2.7": {
-    contextWindow: 204800,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "minimax/minimax-m3": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "mistral/mistral-large-4": {
-    contextWindow: 524288,
-    maxOutputTokens: 262144,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "moonshot/kimi-k3.1-pro": {
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "moonshot/kimi-k3.1-pro-fast": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 1048576,
-    maxOutputTokens: 65536,
-    supportsTools: false,
-    supportsVision: true
-  },
-  "nvidia/minimax-m3.1-flash": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 1048576,
-    maxOutputTokens: 16384,
-    supportsTools: false,
-    supportsVision: false
-  },
-  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
-    // override: The catalog tags this model "vision", but probes do not hold up reliably for image inputs, so image turns must not be routed here.
-    contextWindow: 256e3,
-    maxOutputTokens: 16384,
-    supportsTools: false,
-    supportsVision: false
-  },
-  "nvidia/nemotron-3-super-120b": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 131072,
-    maxOutputTokens: 16384,
-    supportsTools: false,
-    supportsVision: true
-  },
-  "nvidia/nemotron-3-ultra-550b": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 1e6,
-    maxOutputTokens: 16384,
-    supportsTools: false,
-    supportsVision: false
-  },
-  "nvidia/nemotron-3.5-bolt": {
-    contextWindow: 131072,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "nvidia/nemotron-3.5-lightning": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 1e6,
-    maxOutputTokens: 16384,
-    supportsTools: false,
-    supportsVision: false
-  },
-  "openai/chat-latest": {
-    contextWindow: 128e3,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-4.1": {
-    contextWindow: 128e3,
-    maxOutputTokens: 32768,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-4.1-mini": {
-    contextWindow: 128e3,
-    maxOutputTokens: 32768,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "openai/gpt-4o": {
-    contextWindow: 128e3,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-4o-mini": {
-    contextWindow: 128e3,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "openai/gpt-5.1": {
-    contextWindow: 4e5,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.2": {
-    contextWindow: 4e5,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.2-pro": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 4e5,
-    maxOutputTokens: 128e3,
-    supportsTools: false,
-    supportsVision: true
-  },
-  "openai/gpt-5.3-codex": {
-    // supportsTools: verified via agent calibration trajectories; hosts observing upstream 500s should pass RouterOptions.unavailableModels.
-    contextWindow: 4e5,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "openai/gpt-5.4": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.4-mini": {
-    contextWindow: 4e5,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.4-nano": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "openai/gpt-5.4-pro": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: false,
-    supportsVision: true
-  },
-  "openai/gpt-5.5": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.5-pro": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: false,
-    supportsVision: true
-  },
-  "openai/gpt-5.6-luna": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.6-luna-pro": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.6-sol": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.6-sol-pro": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.6-terra": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-5.6-terra-pro": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-6-astra": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-6-luna": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-6-sol": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-6.1-sol": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-6.1-terra": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-6.2-astra": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "openai/gpt-6.2-sol": {
-    contextWindow: 105e4,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "poolside/laguna-s-2.1": {
-    // supportsTools: gateway unavailable at probe time — fails closed
-    contextWindow: 1048576,
-    maxOutputTokens: 131072,
-    supportsTools: false,
-    supportsVision: false
-  },
-  "poolside/laguna-xs-2.1": {
-    contextWindow: 131072,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "qwen/qwen3.7-flash": {
-    contextWindow: 1e6,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "qwen/qwen3.7-max": {
-    contextWindow: 1e6,
-    maxOutputTokens: 65536,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "qwen/qwen3.7-plus": {
-    contextWindow: 1e6,
-    maxOutputTokens: 131072,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "qwen/qwen3.8-flash": {
-    contextWindow: 1e6,
-    maxOutputTokens: 131072,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "qwen/qwen3.8-max": {
-    contextWindow: 1e6,
-    maxOutputTokens: 131072,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "stepfun/step-5-preview": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 1048576,
-    maxOutputTokens: 32768,
-    supportsTools: false,
-    supportsVision: true
-  },
-  "tencent/hy4-preview": {
-    contextWindow: 1048576,
-    maxOutputTokens: 64e3,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "thinkingmachines/inkling-2-small": {
-    // supportsTools: not probed — fails closed
-    contextWindow: 1048576,
-    maxOutputTokens: 32768,
-    supportsTools: false,
-    supportsVision: true
-  },
-  "xai/grok-4.3": {
-    contextWindow: 1e6,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "xai/grok-4.5": {
-    contextWindow: 5e5,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "xai/grok-4.6": {
-    contextWindow: 5e5,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "xai/grok-4.7": {
-    contextWindow: 5e5,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: true
-  },
-  "xai/grok-build-0.1": {
-    contextWindow: 256e3,
-    maxOutputTokens: 16384,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "zai/glm-5": {
-    contextWindow: 2e5,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "zai/glm-5-turbo": {
-    contextWindow: 2e5,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "zai/glm-5.1": {
-    contextWindow: 2e5,
-    maxOutputTokens: 128e3,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "zai/glm-5.2": {
-    contextWindow: 1e6,
-    maxOutputTokens: 131072,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "zai/glm-5.3": {
-    contextWindow: 1e6,
-    maxOutputTokens: 131072,
-    supportsTools: true,
-    supportsVision: false
-  },
-  "zai/glm-5.3-flash": {
-    contextWindow: 1e6,
-    maxOutputTokens: 131072,
-    supportsTools: true,
-    supportsVision: true
-  }
-});
-
 // src/spiral.ts
 var DEFAULT_THRESHOLDS = {
   errStreak: 3,
@@ -3471,21 +3568,6 @@ var HISTORICAL_MODEL_PROFILES = Object.freeze({
   }
 });
 
-// src/tool-intent.ts
-function inferToolRequirement(prompt, _systemPrompt, toolChoice) {
-  if (toolChoice === "none") return false;
-  if (toolChoice === "required") return true;
-  if (typeof toolChoice === "object" && toolChoice !== null && toolChoice.type === "function") {
-    return true;
-  }
-  const text = prompt;
-  const explicitTool = /\b(?:use|call|invoke)\s+(?:the\s+)?[\w.-]+\s+(?:tool|function|api)\b|\btool[_ -]?call\b|使用.{0,20}(?:工具|函数|接口)|调用.{0,20}(?:工具|函数|接口)/i;
-  const codeEnvironment = /\b(?:run|execute)\s+(?:the\s+)?(?:tests?|command|script|build|linter)|\b(?:edit|modify|patch|create|write|save|delete|rename|move|inspect|read)\b.{0,60}\b(?:file|repository|repo|codebase|directory|folder)\b|\b(?:terminal|shell|bash|zsh|pytest|npm test|pnpm test|git\s+(?:status|diff|commit)|docker)\b|(?:运行|执行).{0,20}(?:测试|命令|脚本|构建)|(?:修改|编辑|修复|创建|读取|检查|保存).{0,30}(?:文件|仓库|代码库|目录)/i;
-  const webAction = /\b(?:browse|search|look up|fetch|open)\b.{0,80}\b(?:web|website|url|online|documentation|docs|news|weather|price)\b|(?:浏览|搜索|查询|打开).{0,30}(?:网页|网站|链接|文档|新闻|天气|价格)/i;
-  const statefulAction = /\b(?:refund|cancel|book|reserve|purchase|buy|return|exchange|transfer|update|change)\b.{0,80}\b(?:order|booking|reservation|account|address|payment|subscription|ticket|flight|item)\b|(?:退款|取消|预订|购买|退货|换货|转账|更新|修改).{0,30}(?:订单|预订|账户|地址|付款|订阅|票|航班|商品)/i;
-  return explicitTool.test(text) || codeEnvironment.test(text) || webAction.test(text) || statefulAction.test(text);
-}
-
 // src/portfolio.ts
 var DEFAULT_PORTFOLIO_WEIGHTS = DEFAULT_ROUTING_CONFIG.portfolio;
 function likelyNeedsParallelToolCalls(prompt, needsTools, toolCount, toolNames) {
@@ -4086,15 +4168,6 @@ var VERIFIED_TOOL_FALLBACKS = [
   "xai/grok-4.6",
   "xai/grok-4.7"
 ];
-function isEligible(modelId, features, maxOutputTokens, options) {
-  const model = options.modelCapabilities?.[modelId] ?? DEFAULT_MODEL_CAPABILITIES[modelId];
-  if (!model) return true;
-  if (features.needsTools && !model.supportsTools) return false;
-  if (features.needsVision && !model.supportsVision) return false;
-  if (features.needsStructuredOutput && !model.supportsTools) return false;
-  if (model.maxOutputTokens < maxOutputTokens) return false;
-  return model.contextWindow >= (features.estimatedInputTokens + maxOutputTokens) * 1.1;
-}
 function estimatedCost(modelId, options, inputTokens, outputTokens) {
   const price2 = usablePricing(options.modelPricing.get(modelId));
   if (!price2) return Number.POSITIVE_INFINITY;
@@ -4128,12 +4201,12 @@ var PortfolioStrategy = class {
   rules = new RulesStrategy();
   route(prompt, systemPrompt, maxOutputTokens, options) {
     const features = classifyTask(prompt, systemPrompt, options);
-    const base = this.rules.route(prompt, systemPrompt, maxOutputTokens, {
+    const base = this.rules.classify(prompt, systemPrompt, maxOutputTokens, {
       ...options,
       requiresTools: features.needsTools
     });
     const tierConfigs = base.tierConfigs;
-    if (!tierConfigs) return base;
+    if (!tierConfigs) throw new Error("Missing tier configuration");
     let targetTier = (features.taskType === "reasoning_mcq" || features.taskType === "reasoning_math") && (base.tier === "SIMPLE" || base.tier === "MEDIUM") ? "REASONING" : (features.taskType === "debug" || features.taskType === "code_edit") && features.codeArtifact && base.tier === "SIMPLE" ? "MEDIUM" : base.tier;
     const spiral = options.spiralHistory ? detectAgentSpiral(options.spiralHistory) : void 0;
     if (spiral?.spiralling && (targetTier === "SIMPLE" || targetTier === "MEDIUM")) {
@@ -4153,14 +4226,14 @@ var PortfolioStrategy = class {
         ...evidenceCandidates(features.taskType),
         ...verifiedToolFallbacks
       ])
-    ].filter(
-      (model2) => typeof model2 === "string" && model2.length > 0 && !unavailable.has(model2)
+    ];
+    const eligibleCandidates = eligibleChain(
+      chain,
+      { ...options, requiresTools: features.needsTools },
+      features.estimatedInputTokens,
+      maxOutputTokens,
+      [...unavailable]
     );
-    const eligible = new Set(
-      chain.filter((model2) => isEligible(model2, features, maxOutputTokens, options))
-    );
-    const eligibleCandidates = eligible.size > 0 ? [...eligible] : chain;
-    if (eligibleCandidates.length === 0) return base;
     const profileName = options.routingProfile === "eco" ? "eco" : options.routingProfile === "premium" ? "premium" : "auto";
     const portfolio = options.config.portfolio ?? DEFAULT_PORTFOLIO_WEIGHTS;
     const band = affinityBand(features);
@@ -4194,7 +4267,7 @@ var PortfolioStrategy = class {
     const rankedEntries = candidates.map((model2, index) => {
       const cost = costs[index];
       const costScore = !Number.isFinite(cost) ? 0 : maxCost > minCost ? 1 - (cost - minCost) / (maxCost - minCost) : 0.5;
-      const capabilityScore = eligible.has(model2) ? 1 : 0;
+      const capabilityScore = 1;
       const profile = profileScore(model2, options, now);
       const observedQuality = profile?.quality === void 0 ? getAffinity(model2) : getAffinity(model2) * (1 - profile.freshness) + profile.quality * profile.freshness;
       const observedSpeed = profile ? profile.speed * profile.freshness + 0.5 * (1 - profile.freshness) : 0.5;
@@ -4233,7 +4306,7 @@ var PortfolioStrategy = class {
         (model2) => !scoredModels.includes(model2) && !webResearchFallbackOrder.includes(model2)
       )
     ] : [...scoredModels, ...eligibleCandidates.filter((model2) => !scoredModels.includes(model2))];
-    const model = ranked[0] ?? base.model;
+    const model = ranked[0];
     const selectedTierConfigs = {
       ...tierConfigs,
       [targetTier]: { primary: model, fallback: ranked.slice(1) }
@@ -4341,6 +4414,7 @@ function toRoutingCatalog(catalog, options = {}) {
     modelCapabilities[model.id] = {
       contextWindow: model.contextWindow ?? evidence?.contextWindow ?? 0,
       maxOutputTokens: model.maxOutputTokens ?? evidence?.maxOutputTokens ?? 0,
+      ...evidence?.supportsStructuredOutput === true ? { supportsStructuredOutput: true } : {},
       supportsTools: evidence?.supportsTools === true,
       // Verified evidence wins over the category tag in both directions: the
       // catalog omits "vision" for some models that accept images and tags
@@ -4371,13 +4445,11 @@ var CircuitBreaker = class {
       trips: 0,
       openUntilMs: null
     };
+    delete entry.probeUntil;
     entry.consecutiveFailures += 1;
     if (entry.consecutiveFailures >= this.failureThreshold) {
       entry.trips += 1;
-      const backoff = Math.min(
-        this.maxCooldownMs,
-        this.baseCooldownMs * Math.pow(2, entry.trips - 1)
-      );
+      const backoff = Math.min(this.maxCooldownMs, this.baseCooldownMs * Math.pow(2, entry.trips - 1));
       entry.openUntilMs = nowMs + backoff;
     }
     this.circuits.set(modelId, entry);
@@ -4393,9 +4465,17 @@ var CircuitBreaker = class {
     if (!entry || entry.openUntilMs === null) return "CLOSED";
     return nowMs < entry.openUntilMs ? "OPEN" : "HALF_OPEN";
   }
-  /** Return true when the model is CLOSED or HALF_OPEN (ready for a probe). */
+  /** Reserve a recovery probe synchronously before dispatch, once per process. */
+  tryAcquire(modelId, leaseMs = 3e4, nowMs = this.clock()) {
+    if (!Number.isFinite(leaseMs) || leaseMs <= 0) throw new RangeError("Invalid lease");
+    if (!this.isAvailable(modelId, nowMs)) return false;
+    if (this.getState(modelId, nowMs) === "HALF_OPEN") {
+      this.circuits.get(modelId).probeUntil = nowMs + leaseMs;
+    }
+    return true;
+  }
   isAvailable(modelId, nowMs = this.clock()) {
-    return this.getState(modelId, nowMs) !== "OPEN";
+    return this.getState(modelId, nowMs) !== "OPEN" && (this.circuits.get(modelId)?.probeUntil ?? -Infinity) <= nowMs;
   }
   /** Return all model IDs whose circuits are currently OPEN. */
   getUnavailableModels(nowMs = this.clock()) {
@@ -4431,6 +4511,12 @@ function stripCodeFences(raw) {
 function classifyResponseFailure(response, contract = {}) {
   const text = (response.text ?? "").trim();
   const toolCallsCount = response.toolCallsCount ?? 0;
+  if (text.length > 0 && text.length < 400 && toolCallsCount <= 0) {
+    const head = text.slice(0, 200);
+    if (REFUSAL_PATTERNS.some((pattern) => pattern.test(head))) {
+      return { failed: true, reason: "refusal" };
+    }
+  }
   if (contract.requiresTools && toolCallsCount <= 0) {
     return { failed: true, reason: "missing_tool_call" };
   }
@@ -4444,12 +4530,6 @@ function classifyResponseFailure(response, contract = {}) {
       return { failed: true, reason: "invalid_json" };
     }
   }
-  if (text.length > 0 && text.length < 400 && toolCallsCount <= 0) {
-    const head = text.slice(0, 200);
-    if (REFUSAL_PATTERNS.some((pattern) => pattern.test(head))) {
-      return { failed: true, reason: "refusal" };
-    }
-  }
   return { failed: false };
 }
 function shouldEscalateResponse(response, decision, contract = {}, currentModel = decision.model) {
@@ -4457,6 +4537,9 @@ function shouldEscalateResponse(response, decision, contract = {}, currentModel 
   const candidates = decision.candidates ?? [decision.model];
   const idx = candidates.indexOf(currentModel);
   const remainingCandidates = idx >= 0 ? candidates.slice(idx + 1) : candidates.filter((m) => m !== currentModel);
+  if (classification.reason === "refusal") {
+    return { escalate: false, reason: "refusal", remainingCandidates: [] };
+  }
   if (!classification.failed) {
     return {
       escalate: false,
@@ -4475,7 +4558,28 @@ function shouldEscalateResponse(response, decision, contract = {}, currentModel 
 registerStrategy(new PortfolioStrategy());
 function route(prompt, systemPrompt, maxOutputTokens, options) {
   const strategy = getStrategy(options.config.strategy ?? "portfolio");
-  return strategy.route(prompt, systemPrompt, maxOutputTokens, options);
+  const decision = strategy.route(prompt, systemPrompt, maxOutputTokens, options);
+  const shadow = options.config.shadow;
+  if (shadow) {
+    let hash = 2166136261;
+    for (const c of options.requestId ?? prompt) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+    if ((hash >>> 0) / 2 ** 32 < (shadow.sampleRate ?? 1)) {
+      const other = tryRoute(prompt, systemPrompt, maxOutputTokens, {
+        ...options,
+        config: { ...options.config, strategy: shadow.strategy, shadow: void 0 }
+      });
+      decision.shadow = { strategy: shadow.strategy, model: other.ok ? other.decision.model : null };
+    }
+  }
+  return decision;
+}
+function tryRoute(...args) {
+  try {
+    return { ok: true, decision: route(...args) };
+  } catch (error) {
+    if (!(error instanceof NoEligibleModelError)) throw error;
+    return { ok: false, code: error.code, rejected: error.rejected };
+  }
 }
 export {
   CircuitBreaker,
@@ -4484,6 +4588,7 @@ export {
   HISTORICAL_MODEL_PROFILES,
   LIVE_MODEL_PROFILES,
   MODEL_KINDS,
+  NoEligibleModelError,
   PortfolioStrategy,
   RulesStrategy,
   applyUnavailableModels,
@@ -4504,6 +4609,7 @@ export {
   registerStrategy,
   route,
   shouldEscalateResponse,
-  toRoutingCatalog
+  toRoutingCatalog,
+  tryRoute
 };
 //# sourceMappingURL=index.js.map

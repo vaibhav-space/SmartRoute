@@ -895,6 +895,7 @@ describe("PortfolioStrategy", () => {
     };
     const decision = route("Explain the deployment status.", undefined, 256, {
       config: exactNameConfig,
+      modelCapabilities: { "google/gemini-2.5-flash": { contextWindow: 10000, maxOutputTokens: 4096, supportsVision: false, supportsTools: true } },
       modelPricing: new Map([
         ["google/gemini-2.5-flash", { inputPrice: 1, outputPrice: 1 }],
         ["google/gemini-2.5-flash-lite", { inputPrice: 0.1, outputPrice: 0.1 }],
@@ -936,6 +937,7 @@ describe("PortfolioStrategy", () => {
     };
     const decision = route("Extract the fields as JSON", undefined, 512, {
       config: twoCandidateConfig,
+      modelCapabilities: { "xai/grok-4-1-fast-non-reasoning": { contextWindow: 10000, maxOutputTokens: 4096, supportsVision: false, supportsTools: true } },
       modelPricing: equalCostPricing,
       now: new Date("2026-07-21T00:00:00Z"),
       modelPerformance: {
@@ -971,6 +973,7 @@ describe("PortfolioStrategy", () => {
     };
     const decision = route("Explain the deployment status.", undefined, 512, {
       config: twoCandidateConfig,
+      modelCapabilities: { "xai/grok-4-1-fast-non-reasoning": { contextWindow: 10000, maxOutputTokens: 4096, supportsVision: false, supportsTools: true } },
       modelPricing: equalCostPricing,
       now: new Date("2026-07-21T00:00:00Z"),
       modelPerformance: {
@@ -1005,7 +1008,7 @@ describe("PortfolioStrategy", () => {
     expect(decision.candidateScores?.every((row) => Number.isFinite(row.score))).toBe(true);
   });
 
-  it("falls back to the rules decision when a tier has no usable candidate", () => {
+  it("rejects an empty tier without dispatching", () => {
     const emptyTierConfig: typeof DEFAULT_ROUTING_CONFIG.tiers = {
       SIMPLE: { primary: "", fallback: [] },
       MEDIUM: { primary: "", fallback: [] },
@@ -1013,13 +1016,10 @@ describe("PortfolioStrategy", () => {
       REASONING: { primary: "", fallback: [] },
     };
 
-    const decision = route("hello", undefined, 128, {
+    expect(() => route("hello", undefined, 128, {
       config: { ...DEFAULT_ROUTING_CONFIG, tiers: emptyTierConfig },
       modelPricing: pricing,
-    });
-
-    expect(decision.method).toBe("rules");
-    expect(decision.model).toBe("");
+    })).toThrow("No eligible model");
   });
 
   it("lets a host capability snapshot override the built-in catalog", () => {
@@ -1111,6 +1111,7 @@ describe("PortfolioStrategy signal hygiene", () => {
     };
     const decision = route("Extract the fields as JSON", undefined, 512, {
       config: twoCandidateConfig,
+      modelCapabilities: { "xai/grok-4-1-fast-non-reasoning": { contextWindow: 10000, maxOutputTokens: 4096, supportsVision: false, supportsTools: true } },
       modelPricing: equalCostPricing,
       now: new Date("2026-07-21T00:00:00Z"),
       modelPerformance: {

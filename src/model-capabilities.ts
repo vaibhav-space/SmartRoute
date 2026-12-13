@@ -15,6 +15,7 @@ export type ModelCapabilities = {
   maxOutputTokens: number;
   supportsTools: boolean;
   supportsVision: boolean;
+  supportsStructuredOutput?: boolean;
 };
 
 export const DEFAULT_MODEL_CAPABILITIES: Readonly<Record<string, ModelCapabilities>> =

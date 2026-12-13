@@ -57,6 +57,11 @@ describe("shouldEscalateResponse", () => {
     candidates: ["model-a", "model-b", "model-c"],
   };
 
+  it("does not retry refusals as malformed output", () => {
+    const result = shouldEscalateResponse({ text: "I cannot help with this." }, decision, { requiresStructuredOutput: true });
+    expect(result).toEqual({ escalate: false, reason: "refusal", remainingCandidates: [] });
+  });
+
   it("returns nextModel from candidates on contract failure", () => {
     const res = shouldEscalateResponse(
       { text: "not json" },

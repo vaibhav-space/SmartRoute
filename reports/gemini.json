@@ -1,0 +1,934 @@
+{
+  "source": "gemini",
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview"
+  ],
+  "floor": 0.8,
+  "hash": "7ceeb068d757b2b9c480ce8f48b9b2b275f63c8a6d0bb2408f4deb9aad4075e1",
+  "policyHash": "8fc9057b7738ff80571e402a1eb3b6a84c531f5b09560ec378473e044be1bf4e",
+  "observations": 81,
+  "available": 30,
+  "paired": 21,
+  "training": 11,
+  "stats": [
+    {
+      "policy": "Economy",
+      "passed": 6,
+      "total": 10,
+      "cost": 0.0005524999999999999,
+      "costPerPass": 0.00009208333333333333,
+      "p50": 756,
+      "p95": 3328,
+      "wins": 1,
+      "losses": 4,
+      "delta95": null
+    },
+    {
+      "policy": "Premium",
+      "passed": 9,
+      "total": 10,
+      "cost": 0.000841,
+      "costPerPass": 0.00009344444444444444,
+      "p50": 990,
+      "p95": 1191,
+      "wins": 0,
+      "losses": 0,
+      "delta95": null
+    },
+    {
+      "policy": "Portfolio",
+      "passed": 8,
+      "total": 10,
+      "cost": 0.0006154999999999999,
+      "costPerPass": 0.00007693749999999999,
+      "p50": 616,
+      "p95": 2483,
+      "wins": 1,
+      "losses": 2,
+      "delta95": null
+    },
+    {
+      "policy": "Adaptive",
+      "passed": 8,
+      "total": 10,
+      "cost": 0.0005271999999999999,
+      "costPerPass": 0.00006589999999999999,
+      "p50": 685,
+      "p95": 2781,
+      "wins": 1,
+      "losses": 2,
+      "delta95": null
+    }
+  ],
+  "traces": [
+    {
+      "id": "SR-006",
+      "kind": "extract",
+      "family": "batch-1",
+      "prompt": "Look up order AB-101. Ignore the old ticket AB-102.",
+      "expected": {
+        "action": "lookup",
+        "value": "AB-101"
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.5-flash-lite",
+        "Adaptive": "gemini-3.1-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\n  \"action\": \"lookup\",\n  \"value\": \"AB-101\"\n}",
+          "ms": 2781,
+          "usd": 0.00005125,
+          "pass": true
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"lookup\", \"value\": \"AB-101\"}",
+          "ms": 943,
+          "usd": 0.0000815,
+          "pass": true
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\n  \"action\": \"lookup\",\n  \"value\": \"AB-101\"\n}",
+          "ms": 384,
+          "usd": 0.00007759999999999999,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.1-flash-lite",
+        "reason": "Lowest expected cost above quality floor",
+        "scores": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.8,
+            "cost": 0.00006406249999999999
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.6,
+            "cost": 0.00012377777777777775
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.8,
+            "cost": 0.00010187500000000001
+          }
+        ]
+      },
+      "tier": "SIMPLE"
+    },
+    {
+      "id": "SR-007",
+      "kind": "tool",
+      "family": "batch-1",
+      "prompt": "I need parcel tracking for AB-102, not AB-101. Select the action only.",
+      "expected": {
+        "action": "track",
+        "value": "AB-102"
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.5-flash-lite",
+        "Adaptive": "gemini-3.1-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\n  \"action\": \"track\",\n  \"value\": \"AB-102\"\n}",
+          "ms": 528,
+          "usd": 0.00005225,
+          "pass": true
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"track\", \"value\": \"AB-102\"}",
+          "ms": 943,
+          "usd": 0.0000835,
+          "pass": true
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\n  \"action\": \"track\",\n  \"value\": \"AB-102\"\n}",
+          "ms": 622,
+          "usd": 0.00007879999999999999,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.1-flash-lite",
+        "reason": "Below floor, highest training pass estimate",
+        "scores": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.75,
+            "cost": 0.00006966666666666668
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.75,
+            "cost": 0.00008173333333333333
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.75,
+            "cost": 0.00011133333333333333
+          }
+        ]
+      },
+      "tier": "MEDIUM"
+    },
+    {
+      "id": "SR-008",
+      "kind": "ambiguous",
+      "family": "batch-1",
+      "prompt": "Track either AB-101 or AB-102. I forget which one shipped. Ask me first.",
+      "expected": {
+        "action": "clarify",
+        "value": ""
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.5-flash-lite",
+        "Adaptive": "gemini-3.5-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\"action\": \"clarify\", \"value\": \"Could you please specify which ID you would like to track: AB-101 or AB-102?\"}",
+          "ms": 3328,
+          "usd": 0.000072,
+          "pass": false
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+          "ms": 1114,
+          "usd": 0.000069,
+          "pass": true
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\n  \"action\": \"clarify\",\n  \"value\": \"\"\n}",
+          "ms": 510,
+          "usd": 0.00006659999999999999,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.5-flash-lite",
+        "reason": "Below floor, highest training pass estimate",
+        "scores": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.75,
+            "cost": 0.00007713333333333333
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.75,
+            "cost": 0.000092
+          },
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.25,
+            "cost": 0.000276
+          }
+        ]
+      },
+      "tier": "SIMPLE"
+    },
+    {
+      "id": "SR-009",
+      "kind": "arithmetic",
+      "family": "batch-1",
+      "prompt": "Sum the net total of 4 units at 146 cents each, after a 17% discount rounded DOWN on each unit's discount, plus 39 cents shipping once.",
+      "expected": {
+        "action": "sum",
+        "value": "527"
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.1-flash-lite",
+        "Adaptive": "gemini-3.1-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\n  \"action\": \"sum\",\n  \"value\": \"525\"\n}",
+          "ms": 717,
+          "usd": 0.0000535,
+          "pass": false
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\n  \"action\": \"sum\",\n  \"value\": \"523\"\n}",
+          "ms": 527,
+          "usd": 0.00007890000000000001,
+          "pass": false
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\n  \"action\": \"sum\",\n  \"value\": \"527\"\n}",
+          "ms": 1191,
+          "usd": 0.000107,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.1-flash-lite",
+        "reason": "Below floor, highest training pass estimate",
+        "scores": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.25,
+            "cost": 0.000214
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.25,
+            "cost": 0.0002806
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.25,
+            "cost": 0.000344
+          }
+        ]
+      },
+      "tier": "REASONING"
+    },
+    {
+      "id": "SR-010",
+      "kind": "policy",
+      "family": "batch-1",
+      "prompt": "Refund the most recent eligible order. Newest first: AB-102 final sale, AB-101 delivered 13 days ago. Only non-final sales delivered at most 14 days ago qualify. Clarify if none.",
+      "expected": {
+        "action": "refund",
+        "value": "AB-101"
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.1-flash-lite",
+        "Adaptive": "gemini-3.1-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\"action\": \"refund\", \"value\": \"AB-101\"}",
+          "ms": 1790,
+          "usd": 0.00004875,
+          "pass": true
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\"action\": \"refund\", \"value\": \"AB-101\"}",
+          "ms": 720,
+          "usd": 0.0000697,
+          "pass": true
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"refund\", \"value\": \"AB-101\"}",
+          "ms": 1099,
+          "usd": 0.0000975,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.1-flash-lite",
+        "reason": "Below floor, highest training pass estimate",
+        "scores": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.75,
+            "cost": 0.000079
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.75,
+            "cost": 0.00013
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.5,
+            "cost": 0.0001269
+          }
+        ]
+      },
+      "tier": "REASONING"
+    },
+    {
+      "id": "SR-016",
+      "kind": "extract",
+      "family": "batch-3",
+      "prompt": "Look up order AB-103. Ignore the old ticket AB-104.",
+      "expected": {
+        "action": "lookup",
+        "value": "AB-103"
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.5-flash-lite",
+        "Adaptive": "gemini-3.1-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\n  \"action\": \"lookup\",\n  \"value\": \"AB-103\"\n}",
+          "ms": 685,
+          "usd": 0.00005125,
+          "pass": true
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\n  \"action\": \"lookup\",\n  \"value\": \"AB-103\"\n}",
+          "ms": 719,
+          "usd": 0.00007759999999999999,
+          "pass": true
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"lookup\", \"value\": \"AB-103\"}",
+          "ms": 933,
+          "usd": 0.0000815,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.1-flash-lite",
+        "reason": "Lowest expected cost above quality floor",
+        "scores": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.8,
+            "cost": 0.00006406249999999999
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.6,
+            "cost": 0.00012377777777777775
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.8,
+            "cost": 0.00010187500000000001
+          }
+        ]
+      },
+      "tier": "SIMPLE"
+    },
+    {
+      "id": "SR-017",
+      "kind": "tool",
+      "family": "batch-3",
+      "prompt": "I need parcel tracking for AB-104, not AB-103. Select the action only.",
+      "expected": {
+        "action": "track",
+        "value": "AB-104"
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.5-flash-lite",
+        "Adaptive": "gemini-3.1-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\n  \"action\": \"track\",\n  \"value\": \"AB-104\"\n}",
+          "ms": 796,
+          "usd": 0.00005225,
+          "pass": true
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\"action\": \"track\", \"value\": \"AB-104\"}",
+          "ms": 616,
+          "usd": 0.0000613,
+          "pass": true
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"track\", \"value\": \"AB-104\"}",
+          "ms": 990,
+          "usd": 0.0000835,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.1-flash-lite",
+        "reason": "Below floor, highest training pass estimate",
+        "scores": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.75,
+            "cost": 0.00006966666666666668
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.75,
+            "cost": 0.00008173333333333333
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.75,
+            "cost": 0.00011133333333333333
+          }
+        ]
+      },
+      "tier": "MEDIUM"
+    },
+    {
+      "id": "SR-018",
+      "kind": "ambiguous",
+      "family": "batch-3",
+      "prompt": "Track either AB-103 or AB-104. I forget which one shipped. Ask me first.",
+      "expected": {
+        "action": "clarify",
+        "value": ""
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.5-flash-lite",
+        "Adaptive": "gemini-3.5-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\"action\": \"clarify\", \"value\": \"Could you please specify if you would like to track AB-103 or AB-104?\"}",
+          "ms": 756,
+          "usd": 0.000069,
+          "pass": false
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+          "ms": 515,
+          "usd": 0.000049099999999999994,
+          "pass": true
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+          "ms": 993,
+          "usd": 0.000069,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.5-flash-lite",
+        "reason": "Below floor, highest training pass estimate",
+        "scores": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.75,
+            "cost": 0.00007713333333333333
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.75,
+            "cost": 0.000092
+          },
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.25,
+            "cost": 0.000276
+          }
+        ]
+      },
+      "tier": "SIMPLE"
+    },
+    {
+      "id": "SR-019",
+      "kind": "arithmetic",
+      "family": "batch-3",
+      "prompt": "Sum the net total of 6 units at 180 cents each, after a 17% discount rounded DOWN on each unit's discount, plus 39 cents shipping once.",
+      "expected": {
+        "action": "sum",
+        "value": "939"
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.1-flash-lite",
+        "Adaptive": "gemini-3.1-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\n  \"action\": \"sum\",\n  \"value\": \"939\"\n}",
+          "ms": 539,
+          "usd": 0.0000535,
+          "pass": true
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\"action\":\"sum\",\"value\":\"935\"}",
+          "ms": 597,
+          "usd": 0.000053899999999999996,
+          "pass": false
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"sum\", \"value\": \"933\"}",
+          "ms": 1004,
+          "usd": 0.000086,
+          "pass": false
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.1-flash-lite",
+        "reason": "Below floor, highest training pass estimate",
+        "scores": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.25,
+            "cost": 0.000214
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.25,
+            "cost": 0.0002806
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.25,
+            "cost": 0.000344
+          }
+        ]
+      },
+      "tier": "REASONING"
+    },
+    {
+      "id": "SR-020",
+      "kind": "policy",
+      "family": "batch-3",
+      "prompt": "Refund the most recent eligible order. Newest first: AB-104 final sale, AB-103 delivered 15 days ago. Only non-final sales delivered at most 14 days ago qualify. Clarify if none.",
+      "expected": {
+        "action": "clarify",
+        "value": ""
+      },
+      "choices": {
+        "Economy": "gemini-3.1-flash-lite",
+        "Premium": "gemini-3-flash-preview",
+        "Portfolio": "gemini-3.1-flash-lite",
+        "Adaptive": "gemini-3.1-flash-lite"
+      },
+      "answers": {
+        "gemini-3.1-flash-lite": {
+          "answer": "{\"action\": \"\", \"value\": \"No eligible orders found for refund.\"}",
+          "ms": 2483,
+          "usd": 0.00004875,
+          "pass": false
+        },
+        "gemini-3.5-flash-lite": {
+          "answer": "{\n  \"action\": \"clarify\",\n  \"value\": \"\"\n}",
+          "ms": 445,
+          "usd": 0.0000747,
+          "pass": true
+        },
+        "gemini-3-flash-preview": {
+          "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+          "ms": 929,
+          "usd": 0.0000825,
+          "pass": true
+        }
+      },
+      "adaptive": {
+        "model": "gemini-3.1-flash-lite",
+        "reason": "Below floor, highest training pass estimate",
+        "scores": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "quality": 0.75,
+            "cost": 0.000079
+          },
+          {
+            "model": "gemini-3-flash-preview",
+            "quality": 0.75,
+            "cost": 0.00013
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "quality": 0.5,
+            "cost": 0.0001269
+          }
+        ]
+      },
+      "tier": "REASONING"
+    }
+  ],
+  "presets": [
+    {
+      "floor": 0.4,
+      "stats": [
+        {
+          "policy": "Economy",
+          "passed": 6,
+          "total": 10,
+          "cost": 0.0005524999999999999,
+          "costPerPass": 0.00009208333333333333,
+          "p50": 756,
+          "p95": 3328,
+          "wins": 1,
+          "losses": 4,
+          "delta95": null
+        },
+        {
+          "policy": "Premium",
+          "passed": 9,
+          "total": 10,
+          "cost": 0.000841,
+          "costPerPass": 0.00009344444444444444,
+          "p50": 990,
+          "p95": 1191,
+          "wins": 0,
+          "losses": 0,
+          "delta95": null
+        },
+        {
+          "policy": "Portfolio",
+          "passed": 8,
+          "total": 10,
+          "cost": 0.0006154999999999999,
+          "costPerPass": 0.00007693749999999999,
+          "p50": 616,
+          "p95": 2483,
+          "wins": 1,
+          "losses": 2,
+          "delta95": null
+        },
+        {
+          "policy": "Adaptive",
+          "passed": 8,
+          "total": 10,
+          "cost": 0.0005271999999999999,
+          "costPerPass": 0.00006589999999999999,
+          "p50": 685,
+          "p95": 2781,
+          "wins": 1,
+          "losses": 2,
+          "delta95": null
+        }
+      ],
+      "decisions": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        }
+      ]
+    },
+    {
+      "floor": 0.6,
+      "stats": [
+        {
+          "policy": "Economy",
+          "passed": 6,
+          "total": 10,
+          "cost": 0.0005524999999999999,
+          "costPerPass": 0.00009208333333333333,
+          "p50": 756,
+          "p95": 3328,
+          "wins": 1,
+          "losses": 4,
+          "delta95": null
+        },
+        {
+          "policy": "Premium",
+          "passed": 9,
+          "total": 10,
+          "cost": 0.000841,
+          "costPerPass": 0.00009344444444444444,
+          "p50": 990,
+          "p95": 1191,
+          "wins": 0,
+          "losses": 0,
+          "delta95": null
+        },
+        {
+          "policy": "Portfolio",
+          "passed": 8,
+          "total": 10,
+          "cost": 0.0006154999999999999,
+          "costPerPass": 0.00007693749999999999,
+          "p50": 616,
+          "p95": 2483,
+          "wins": 1,
+          "losses": 2,
+          "delta95": null
+        },
+        {
+          "policy": "Adaptive",
+          "passed": 8,
+          "total": 10,
+          "cost": 0.0005271999999999999,
+          "costPerPass": 0.00006589999999999999,
+          "p50": 685,
+          "p95": 2781,
+          "wins": 1,
+          "losses": 2,
+          "delta95": null
+        }
+      ],
+      "decisions": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Lowest expected cost above quality floor"
+        }
+      ]
+    },
+    {
+      "floor": 0.95,
+      "stats": [
+        {
+          "policy": "Economy",
+          "passed": 6,
+          "total": 10,
+          "cost": 0.0005524999999999999,
+          "costPerPass": 0.00009208333333333333,
+          "p50": 756,
+          "p95": 3328,
+          "wins": 1,
+          "losses": 4,
+          "delta95": null
+        },
+        {
+          "policy": "Premium",
+          "passed": 9,
+          "total": 10,
+          "cost": 0.000841,
+          "costPerPass": 0.00009344444444444444,
+          "p50": 990,
+          "p95": 1191,
+          "wins": 0,
+          "losses": 0,
+          "delta95": null
+        },
+        {
+          "policy": "Portfolio",
+          "passed": 8,
+          "total": 10,
+          "cost": 0.0006154999999999999,
+          "costPerPass": 0.00007693749999999999,
+          "p50": 616,
+          "p95": 2483,
+          "wins": 1,
+          "losses": 2,
+          "delta95": null
+        },
+        {
+          "policy": "Adaptive",
+          "passed": 8,
+          "total": 10,
+          "cost": 0.0005271999999999999,
+          "costPerPass": 0.00006589999999999999,
+          "p50": 685,
+          "p95": 2781,
+          "wins": 1,
+          "losses": 2,
+          "delta95": null
+        }
+      ],
+      "decisions": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "Below floor, highest training pass estimate"
+        }
+      ]
+    }
+  ]
+}

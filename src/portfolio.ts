@@ -8,7 +8,7 @@
  */
 
 import { DEFAULT_ROUTING_CONFIG } from "./config.js";
-import { DEFAULT_MODEL_CAPABILITIES } from "./model-capabilities.js";
+import { eligibleChain } from "./eligibility.js";
 import { getFallbackChain, selectModel, usablePricing } from "./selector.js";
 import { resolveUnavailableModels, RulesStrategy } from "./strategy.js";
 import { detectAgentSpiral } from "./spiral.js";
@@ -879,7 +879,7 @@ function evidenceCandidates(task: TaskType): string[] {
  * but it is not evidence that they should displace a trajectory-benchmarked
  * primary. Keep them after the configured and benchmark-backed chains until a
  * full agent evaluation earns a task-specific affinity above NEUTRAL_AFFINITY
- * floor. `isEligible` still applies every host capability override, context
+ * floor. `eligibleChain` still applies every host capability override, context
  * limit, vision constraint, and unavailable-model guard before they are used.
  *
  * 2026-11-27 refresh: gpt-6-sol, gpt-6.1-sol and gpt-6-astra give way to
@@ -916,23 +916,6 @@ const VERIFIED_TOOL_FALLBACKS = [
   "xai/grok-4.6",
   "xai/grok-4.7",
 ] as const;
-
-function isEligible(
-  modelId: string,
-  features: TaskFeatures,
-  maxOutputTokens: number,
-  options: RouterOptions,
-): boolean {
-  const model = options.modelCapabilities?.[modelId] ?? DEFAULT_MODEL_CAPABILITIES[modelId];
-  // Preserve compatibility for temporarily catalog-less fallback IDs. They are
-  // kept behind known-model candidates but are not silently dropped.
-  if (!model) return true;
-  if (features.needsTools && !model.supportsTools) return false;
-  if (features.needsVision && !model.supportsVision) return false;
-  if (features.needsStructuredOutput && !model.supportsTools) return false;
-  if (model.maxOutputTokens < maxOutputTokens) return false;
-  return model.contextWindow >= (features.estimatedInputTokens + maxOutputTokens) * 1.1;
-}
 
 function estimatedCost(
   modelId: string,
@@ -1010,12 +993,12 @@ export class PortfolioStrategy implements RouterStrategy {
     options: RouterOptions,
   ) {
     const features = classifyTask(prompt, systemPrompt, options);
-    const base = this.rules.route(prompt, systemPrompt, maxOutputTokens, {
+    const base = this.rules.classify(prompt, systemPrompt, maxOutputTokens, {
       ...options,
       requiresTools: features.needsTools,
     });
     const tierConfigs = base.tierConfigs;
-    if (!tierConfigs) return base;
+    if (!tierConfigs) throw new Error("Missing tier configuration");
     // The rules score sets the capability tier, but two task types carry a
     // floor of their own: a compact reasoning problem belongs on the
     // reasoning chain however short it is, and a code edit or stack trace
@@ -1064,16 +1047,9 @@ export class PortfolioStrategy implements RouterStrategy {
         ...evidenceCandidates(features.taskType),
         ...verifiedToolFallbacks,
       ]),
-    ].filter(
-      (model): model is string =>
-        typeof model === "string" && model.length > 0 && !unavailable.has(model),
-    );
-    const eligible = new Set(
-      chain.filter((model) => isEligible(model, features, maxOutputTokens, options)),
-    );
-    // When nothing is eligible the whole chain competes, scored as incapable.
-    const eligibleCandidates = eligible.size > 0 ? [...eligible] : chain;
-    if (eligibleCandidates.length === 0) return base;
+    ];
+    const eligibleCandidates = eligibleChain(chain, { ...options, requiresTools: features.needsTools },
+      features.estimatedInputTokens, maxOutputTokens, [...unavailable]);
     const profileName =
       options.routingProfile === "eco"
         ? "eco"
@@ -1132,7 +1108,7 @@ export class PortfolioStrategy implements RouterStrategy {
           : maxCost > minCost
             ? 1 - (cost - minCost) / (maxCost - minCost)
             : 0.5;
-        const capabilityScore = eligible.has(model) ? 1 : 0;
+        const capabilityScore = 1;
         const profile = profileScore(model, options, now);
         // Fresh observations can refine affinity. Historical observations fade
         // quickly and never replace task-level benchmark evidence.
@@ -1207,7 +1183,7 @@ export class PortfolioStrategy implements RouterStrategy {
           ]
         : [...scoredModels, ...eligibleCandidates.filter((model) => !scoredModels.includes(model))];
 
-    const model = ranked[0] ?? base.model;
+    const model = ranked[0];
     const selectedTierConfigs: Record<Tier, TierConfig> = {
       ...tierConfigs,
       [targetTier]: { primary: model, fallback: ranked.slice(1) },

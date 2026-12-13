@@ -1,38 +1,82 @@
-<div align="center">
+# SmartRoute
 
-<img src="assets/banner.svg" alt="SmartRoute — deterministic, constraint-first smart LLM router" width="820">
+**Replay LLM routing policies against recorded answers, inspect mistakes and test failover locally.**
 
-<h1>SmartRoute</h1>
+A TypeScript routing library with zero runtime dependencies, an offline evaluation CLI and an optional Node.js gateway. The default demo uses recorded Gemini responses and a local fault simulator. It needs no API key.
 
-<p>
-  <strong>Deterministic, constraint-first LLM model selection in under a millisecond.</strong><br>
-  Classify requests locally across 15 dimensions, eliminate incapable models before ranking,<br>
-  and return an explainable winner plus an ordered fallback chain — with zero network calls.
-</p>
+## Run the demo
 
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white)
-![Node](https://img.shields.io/badge/Node-%E2%89%A520.19-339933?style=flat-square&logo=node.js&logoColor=white)
-![Dependencies](https://img.shields.io/badge/Runtime_Deps-0-2ea44f?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+Use Node.js 20.19 or newer from the repository root.
 
-</div>
+```sh
+npm ci
+npm run check
+npm run demo
+```
 
----
+Open [the standalone report](reports/gemini.html) locally. Change the training quality floor and filter for disagreements. Inspect **SR-009** to see two plausible but incorrect discount calculations. The terminal demo also runs an order-tracking lookup through a simulated rate limit and a total outage.
 
-## Why SmartRoute
+![Recorded answers and the decisions made by four policies](reports/preview.png)
 
-Most LLM routers either call another LLM to classify the prompt (adding latency and cost) or rank purely by price (sending tool-use or vision requests to models that fail the contract). **SmartRoute** takes a **constraint-first** approach:
+## What the pilot found
 
-| Guarantee | What it means |
-|---|---|
-| **Fails closed** | Models missing required capabilities (tools, vision, context window, output cap, structured output) or marked unavailable are removed *before* scoring. |
-| **Zero network calls** | Pure local TypeScript with zero runtime dependencies. Decisions run in ~0.05 ms warm with no auxiliary LLM call. |
-| **Deterministic** | Identical inputs, config, model metadata, and clock (`options.now`) always produce the exact same decision. |
-| **Auditable** | Every `RoutingDecision` includes `tier`, `taskType`, `confidence`, `candidates`, per-candidate `candidateScores`, and a human-readable `reasoning` string. |
+Three Gemini models returned 81 answers for 30 synthetic support requests. Rate limits left 21 tasks with all three answers. We used 11 for training and 10 for evaluation. Here is the [three-model comparison](reports/gemini.md).
 
----
+| Policy | Correct | Estimated USD per success | p95 observed response time |
+|---|---:|---:|---:|
+| Always 3.1 Flash-Lite | 6/10 | $0.0000921 | 3,328 ms |
+| Always 3 Flash Preview | 9/10 | $0.0000934 | 1,191 ms |
+| Portfolio | 8/10 | $0.0000769 | 2,483 ms |
+| Adaptive | 8/10 | $0.0000659 | 2,781 ms |
 
-## Quick Start
+Adaptive spent less per success but missed two cases the premium baseline answered correctly and recovered one it missed. In the [separate two-model comparison](reports/paired.md), both Flash-Lite models answered all 30 tasks. Adaptive and the higher-priced baseline each passed 12/15 held-out tasks. **These are exploratory results.** The five prompt templates recur with different values. The sample cannot establish quality equivalence or general savings.
+
+[Methodology](EVALUATION.md) · [Recorded responses](fixtures/gemini.jsonl) · [Fault test](reports/load.json) · [Engineering roadmap](ENGINEERING_PLAN.md)
+
+## Try a different policy
+
+```sh
+node bin/smartroute.mjs replay fixtures/gemini.jsonl report 0.6
+node bin/smartroute.mjs replay simulation simulated
+npm run load
+```
+
+Replay writes self-contained HTML, Markdown and JSON. The simulation generates 200 synthetic tasks with explicitly simulated outcomes. It tests the pipeline. Keep those numbers separate from live measurements.
+
+## Try the gateway
+
+```sh
+SMARTROUTE_FAULT=429 SMARTROUTE_TRACE=1 npm run serve
+# In another terminal
+curl -s http://127.0.0.1:8787/v1/chat/completions -H 'Content-Type: application/json' \
+  -d '{"model":"auto","messages":[{"role":"user","content":"Hello"}]}'
+curl -s http://127.0.0.1:8787/metrics
+```
+
+Use a fresh server for each fault mode. Options are `none`, `invalid`, `429`, `timeout`, `refusal` and `outage`. Faults target the first attempt of every request except outage, which affects both attempts. Under repeated faults every model can eventually open its circuit.
+
+The gateway accepts non-streaming text chat and optional JSON object output. It chooses the model, fixes the output limit at 128 tokens and rejects tool execution. The host demo validates a proposed action before running a read-only lookup. The gateway allows two attempts within an eight-second inference deadline. Explicit refusals stop retries. In-memory circuits and probe leases are per process. Metrics use Prometheus exposition text and opt-in attempt traces use OTLP-style JSON on stdout.
+
+For local live testing set `GEMINI_API_KEY` in your environment and run `SMARTROUTE_LIVE=1 npm run serve`. This sends messages to Google and may incur costs. The demo server has no authentication. Keep it on loopback. To use training outcomes set `SMARTROUTE_TRAINING=fixtures/gemini.jsonl` and send an `X-Task-Kind` header matching a training label. Without a matching label, routing uses portfolio scores.
+
+A mock container can be built with `docker build -t smartroute .` and run with `docker run --rm -p 127.0.0.1:8787:8787 smartroute`.
+
+## Library migration to 0.4
+
+Both built-in strategies now enforce the same eligibility checks. `route()` throws `NoEligibleModelError` on exhaustion. Use `tryRoute()` for a discriminated result. Only dispatch from `decision.candidates`. The other tier configurations are classification metadata. Pass `allowedModels` for a restricted catalog and `maxEstimatedCostUsd` for a per-attempt estimate based on prompt tokens and the output cap. Verified structured output requires explicit `supportsStructuredOutput: true` in host metadata. The CLI accepts repeated `--schema-model <id>` assertions with `--structured`. Shadow comparisons use `config.shadow` and return `decision.shadow` without inference.
+
+```ts
+import { tryRoute, DEFAULT_ROUTING_CONFIG } from "smartroute";
+
+const result = tryRoute("Describe the photo", undefined, 1_000_000, {
+  config: DEFAULT_ROUTING_CONFIG,
+  modelPricing: new Map(),
+  hasVision: true,
+});
+if (!result.ok) console.log(result.code, result.rejected);
+```
+
+## Library example
 
 **Requirements:** Node.js `>=20.19.0`
 
@@ -189,7 +233,7 @@ const decision = route("Summarize this diff", undefined, 512, {
 ```
 
 ### 3. Refusal & Contract Violation Escalation (`shouldEscalateResponse`)
-Detects silent HTTP 200 failures (empty output, policy/capability refusal, malformed JSON, or missing tool calls) and returns the next fallback model from `decision.candidates`:
+Detects silent HTTP 200 failures (empty output, malformed JSON, or missing tool calls) and returns the next fallback model from `decision.candidates`:
 
 ```ts
 import { shouldEscalateResponse } from "smartroute";
@@ -208,8 +252,8 @@ if (check.escalate && check.nextModel) {
 Inspect routing decisions directly from the terminal:
 
 ```bash
-npx smartroute "Cancel order B-42 and book the 9am flight" --tools --requires-tools
-npx smartroute "Prove sqrt(2) is irrational" --profile eco --json
+node bin/smartroute.mjs "Cancel order B-42 and book the 9am flight" --tools --requires-tools
+node bin/smartroute.mjs "Prove sqrt(2) is irrational" --profile eco --json
 ```
 
 ---
@@ -239,9 +283,9 @@ npx smartroute "Prove sqrt(2) is irrational" --profile eco --json
 
 ```bash
 npm run typecheck   # tsc --noEmit
-npm test            # vitest run (12 test files, 213 tests)
+npm test            # Vitest unit and generated tests
 npm run build       # tsup -> dist/
-npm run check       # typecheck + test + build
+npm run check       # typecheck + tests + build + HTTP integration checks
 ```
 
 Snapshot updates (when intentionally changing routing behavior):
@@ -259,6 +303,6 @@ SMARTROUTE_API_KEY=… SMARTROUTE_BASE_URL=… SMARTROUTE_CATALOG_URL=… npm ru
 
 ---
 
-## License
+## License and scope
 
-MIT
+SmartRoute is maintained by [Vaibhav](https://github.com/vaibhav-space/SmartRoute) under the [MIT License](LICENSE). It implements a deterministic classifier, token estimator, portfolio router and catalog, plus strict eligibility diagnostics, policy replay, an evaluation dataset and viewer, and a fault-testing gateway.

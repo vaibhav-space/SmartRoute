@@ -10,8 +10,8 @@
  *  - hard removal — a dead model must not resurface through the portfolio's
  *    eligibility fail-open or through evidence candidates;
  *  - promotion — killing a tier's primary promotes the first surviving rung;
- *  - fail-open on total loss — a tier whose chain is entirely dead keeps its
- *    original config, so the outage stays visible to the host that declared it;
+ *  - the configuration helper preserves empty tiers for diagnostics, while
+ *    public routing rejects total loss before dispatch;
  *  - no-op by default — an absent or empty list changes nothing (the decision
  *    snapshot pins that for the whole corpus).
  */
@@ -114,15 +114,9 @@ describe("route with unavailableModels", () => {
     expect(decision.model).not.toBe(dead);
   });
 
-  it("survives killing an entire tier chain by leaving the tier as configured", () => {
-    const chain = [
-      DEFAULT_ROUTING_CONFIG.tiers.SIMPLE.primary,
-      ...DEFAULT_ROUTING_CONFIG.tiers.SIMPLE.fallback,
-    ];
-    // Declaring every SIMPLE rung dead leaves nothing live to offer; the
-    // router returns the configured chain rather than inventing a model, so
-    // the outage stays visible to the host that reported it.
-    const decision = route(PROMPT, undefined, 256, options({ unavailableModels: chain }));
-    expect(decision.model.length).toBeGreaterThan(0);
+  it("rejects an unavailable chain", () => {
+    const {primary, fallback} = DEFAULT_ROUTING_CONFIG.tiers.SIMPLE;
+    expect(() => route(PROMPT, undefined, 256, options({ unavailableModels: [primary, ...fallback] })))
+      .toThrow("No eligible model");
   });
 });

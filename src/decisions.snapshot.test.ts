@@ -92,7 +92,7 @@ const SHAPES: readonly Partial<Parameters<typeof route>[3]>[] = [
     toolNames: ["cancel_order", "book_flight", "search_flights", "get_user"],
   },
   { hasVision: true },
-  { requiresStructuredOutput: true },
+  { requiresStructuredOutput: true, modelCapabilities: Object.fromEntries(Object.entries(DEFAULT_MODEL_CAPABILITIES).map(([id,m]) => [id, {...m, supportsStructuredOutput: m.supportsTools}])) },
   {
     hasTools: true,
     requiresTools: false,

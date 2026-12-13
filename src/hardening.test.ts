@@ -3,6 +3,7 @@
  * classification, a NaN ranking, an unbounded scan or a fabricated figure.
  * Each case names the input that used to fail.
  */
+import { DEFAULT_MODEL_CAPABILITIES } from "./model-capabilities.js";
 import { describe, expect, it } from "vitest";
 
 import { route } from "./index.js";
@@ -222,6 +223,7 @@ describe("promotions", () => {
   it("still applies a promotion inside a valid window", () => {
     const decision = new RulesStrategy().route("hi", undefined, 64, {
       config: promoConfig("2026-11-01", "2026-11-15"),
+      modelCapabilities: { "acme/promo": { contextWindow: 10000, maxOutputTokens: 4096, supportsVision: false, supportsTools: true } },
       modelPricing: pricing,
       now,
     });
@@ -301,7 +303,7 @@ describe("language band", () => {
       "次の文章から氏名と住所を抽出して、JSONで出力してください。山田太郎、東京都。",
       undefined,
       512,
-      options({ requiresStructuredOutput: true }),
+      options({ requiresStructuredOutput: true, modelCapabilities: Object.fromEntries(Object.entries(DEFAULT_MODEL_CAPABILITIES).map(([id,m]) => [id, {...m, supportsStructuredOutput: m.supportsTools}])) }),
     );
     expect(decision.taskType).toBe("extraction");
     const kimi = decision.candidateScores?.find((c) => c.model === "moonshot/kimi-k3.1-pro");

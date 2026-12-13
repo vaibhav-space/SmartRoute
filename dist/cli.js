@@ -2046,6 +2046,113 @@ var DEFAULT_ROUTING_CONFIG = {
   }
 };
 
+// src/selector.ts
+var BASELINE_MODEL_ID = "anthropic/claude-opus-4.7";
+var BASELINE_INPUT_PRICE = 5;
+var BASELINE_OUTPUT_PRICE = 25;
+function usablePricing(pricing) {
+  if (!pricing) return void 0;
+  const ok = (value) => value === void 0 || Number.isFinite(value) && value >= 0;
+  if (pricing.flatPrice !== void 0) return ok(pricing.flatPrice) ? pricing : void 0;
+  return ok(pricing.inputPrice) && ok(pricing.outputPrice) ? pricing : void 0;
+}
+function rawCost(pricing, estimatedInputTokens, maxOutputTokens) {
+  if (pricing?.flatPrice !== void 0) return pricing.flatPrice;
+  const inputPrice = pricing?.inputPrice ?? 0;
+  const outputPrice = pricing?.outputPrice ?? 0;
+  return estimatedInputTokens / 1e6 * inputPrice + maxOutputTokens / 1e6 * outputPrice;
+}
+function baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens) {
+  const opusPricing = usablePricing(modelPricing.get(BASELINE_MODEL_ID));
+  const inputPrice = opusPricing?.inputPrice ?? BASELINE_INPUT_PRICE;
+  const outputPrice = opusPricing?.outputPrice ?? BASELINE_OUTPUT_PRICE;
+  return estimatedInputTokens / 1e6 * inputPrice + maxOutputTokens / 1e6 * outputPrice;
+}
+function savingsFor(costEstimate, baselineCost, pricing, routingProfile) {
+  if (routingProfile === "premium" || pricing === void 0 || !(baselineCost > 0)) return 0;
+  return Math.max(0, (baselineCost - costEstimate) / baselineCost);
+}
+function selectModel(tier, confidence, method, reasoning, tierConfigs, modelPricing, estimatedInputTokens, maxOutputTokens, routingProfile, agenticScore) {
+  const tierConfig = tierConfigs[tier];
+  const model = tierConfig.primary;
+  const pricing = usablePricing(modelPricing.get(model));
+  const costEstimate = rawCost(pricing, estimatedInputTokens, maxOutputTokens);
+  const baselineCost = baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens);
+  const savings = savingsFor(costEstimate, baselineCost, pricing, routingProfile);
+  return {
+    model,
+    tier,
+    confidence,
+    method,
+    reasoning,
+    costEstimate,
+    baselineCost,
+    savings,
+    ...agenticScore !== void 0 && { agenticScore }
+  };
+}
+function getFallbackChain(tier, tierConfigs) {
+  const config = tierConfigs[tier];
+  return [config.primary, ...config.fallback];
+}
+
+// src/eligibility.ts
+var NoEligibleModelError = class extends Error {
+  constructor(rejected) {
+    super("No eligible model for this request");
+    this.rejected = rejected;
+    this.name = "NoEligibleModelError";
+  }
+  rejected;
+  code = "no_eligible_model";
+};
+function eligibleChain(ids, options, input, output, unavailable = []) {
+  if (!Number.isSafeInteger(output) || output < 1) throw new RangeError("Invalid output limit");
+  const cap = options.maxEstimatedCostUsd;
+  if (cap !== void 0 && (!Number.isFinite(cap) || cap < 0))
+    throw new RangeError("Invalid cost limit");
+  const rejected = /* @__PURE__ */ Object.create(null);
+  function reject(id) {
+    if (unavailable.includes(id)) return "unavailable";
+    if (options.allowedModels && !options.allowedModels.includes(id)) return "outside_catalog";
+    const m = options.modelCapabilities?.[id] ?? DEFAULT_MODEL_CAPABILITIES[id];
+    if (!m || !Number.isFinite(m.contextWindow) || !Number.isFinite(m.maxOutputTokens)) return "unknown";
+    if (options.requiresTools && m.supportsTools !== true) return "tools";
+    if (options.hasVision && m.supportsVision !== true) return "vision";
+    if (options.requiresStructuredOutput && m.supportsStructuredOutput !== true) return "schema";
+    if (m.maxOutputTokens < output) return "output";
+    if (m.contextWindow < (input + output) * 1.1) return "context";
+    if (cap !== void 0) {
+      const p = usablePricing(options.modelPricing.get(id));
+      const cost = p && (p.flatPrice ?? (input * p.inputPrice + output * p.outputPrice) / 1e6);
+      if (cost === void 0 || !Number.isFinite(cost)) return "unknown_price";
+      if (cost > cap) return "budget";
+    }
+  }
+  const models = ids.filter((id) => {
+    const reason = reject(id);
+    if (reason) rejected[id] = reason;
+    return !reason;
+  });
+  if (!models.length) throw new NoEligibleModelError(rejected);
+  return models;
+}
+
+// src/tool-intent.ts
+function inferToolRequirement(prompt, _systemPrompt, toolChoice) {
+  if (toolChoice === "none") return false;
+  if (toolChoice === "required") return true;
+  if (typeof toolChoice === "object" && toolChoice !== null && toolChoice.type === "function") {
+    return true;
+  }
+  const text = prompt;
+  const explicitTool = /\b(?:use|call|invoke)\s+(?:the\s+)?[\w.-]+\s+(?:tool|function|api)\b|\btool[_ -]?call\b|使用.{0,20}(?:工具|函数|接口)|调用.{0,20}(?:工具|函数|接口)/i;
+  const codeEnvironment = /\b(?:run|execute)\s+(?:the\s+)?(?:tests?|command|script|build|linter)|\b(?:edit|modify|patch|create|write|save|delete|rename|move|inspect|read)\b.{0,60}\b(?:file|repository|repo|codebase|directory|folder)\b|\b(?:terminal|shell|bash|zsh|pytest|npm test|pnpm test|git\s+(?:status|diff|commit)|docker)\b|(?:运行|执行).{0,20}(?:测试|命令|脚本|构建)|(?:修改|编辑|修复|创建|读取|检查|保存).{0,30}(?:文件|仓库|代码库|目录)/i;
+  const webAction = /\b(?:browse|search|look up|fetch|open)\b.{0,80}\b(?:web|website|url|online|documentation|docs|news|weather|price)\b|(?:浏览|搜索|查询|打开).{0,30}(?:网页|网站|链接|文档|新闻|天气|价格)/i;
+  const statefulAction = /\b(?:refund|cancel|book|reserve|purchase|buy|return|exchange|transfer|update|change)\b.{0,80}\b(?:order|booking|reservation|account|address|payment|subscription|ticket|flight|item)\b|(?:退款|取消|预订|购买|退货|换货|转账|更新|修改).{0,30}(?:订单|预订|账户|地址|付款|订阅|票|航班|商品)/i;
+  return explicitTool.test(text) || codeEnvironment.test(text) || webAction.test(text) || statefulAction.test(text);
+}
+
 // src/rules.ts
 var UNSEGMENTED_SCRIPT = /[؀-ۿ　-ヿ㐀-䶿一-鿿가-힯豈-﫿＀-￯]/;
 var WORD_CHAR = /[\p{L}\p{N}]/u;
@@ -2347,56 +2454,6 @@ function calibrateConfidence(distance, steepness) {
   return 1 / (1 + Math.exp(-steepness * distance));
 }
 
-// src/selector.ts
-var BASELINE_MODEL_ID = "anthropic/claude-opus-4.7";
-var BASELINE_INPUT_PRICE = 5;
-var BASELINE_OUTPUT_PRICE = 25;
-function usablePricing(pricing) {
-  if (!pricing) return void 0;
-  const ok = (value) => value === void 0 || Number.isFinite(value) && value >= 0;
-  if (pricing.flatPrice !== void 0) return ok(pricing.flatPrice) ? pricing : void 0;
-  return ok(pricing.inputPrice) && ok(pricing.outputPrice) ? pricing : void 0;
-}
-function rawCost(pricing, estimatedInputTokens, maxOutputTokens) {
-  if (pricing?.flatPrice !== void 0) return pricing.flatPrice;
-  const inputPrice = pricing?.inputPrice ?? 0;
-  const outputPrice = pricing?.outputPrice ?? 0;
-  return estimatedInputTokens / 1e6 * inputPrice + maxOutputTokens / 1e6 * outputPrice;
-}
-function baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens) {
-  const opusPricing = usablePricing(modelPricing.get(BASELINE_MODEL_ID));
-  const inputPrice = opusPricing?.inputPrice ?? BASELINE_INPUT_PRICE;
-  const outputPrice = opusPricing?.outputPrice ?? BASELINE_OUTPUT_PRICE;
-  return estimatedInputTokens / 1e6 * inputPrice + maxOutputTokens / 1e6 * outputPrice;
-}
-function savingsFor(costEstimate, baselineCost, pricing, routingProfile) {
-  if (routingProfile === "premium" || pricing === void 0 || !(baselineCost > 0)) return 0;
-  return Math.max(0, (baselineCost - costEstimate) / baselineCost);
-}
-function selectModel(tier, confidence, method, reasoning, tierConfigs, modelPricing, estimatedInputTokens, maxOutputTokens, routingProfile, agenticScore) {
-  const tierConfig = tierConfigs[tier];
-  const model = tierConfig.primary;
-  const pricing = usablePricing(modelPricing.get(model));
-  const costEstimate = rawCost(pricing, estimatedInputTokens, maxOutputTokens);
-  const baselineCost = baselineCostFor(modelPricing, estimatedInputTokens, maxOutputTokens);
-  const savings = savingsFor(costEstimate, baselineCost, pricing, routingProfile);
-  return {
-    model,
-    tier,
-    confidence,
-    method,
-    reasoning,
-    costEstimate,
-    baselineCost,
-    savings,
-    ...agenticScore !== void 0 && { agenticScore }
-  };
-}
-function getFallbackChain(tier, tierConfigs) {
-  const config = tierConfigs[tier];
-  return [config.primary, ...config.fallback];
-}
-
 // src/tokens.ts
 var CJK_CHARS = /[　-ヿ㐀-䶿一-鿿가-힯豈-﫿＀-￯]/g;
 function estimateTokens(text) {
@@ -2465,7 +2522,47 @@ function applyUnavailableModels(tierConfigs, unavailableModels) {
 }
 var RulesStrategy = class {
   name = "rules";
-  route(prompt, systemPrompt, maxOutputTokens, options) {
+  route(prompt, system, output, options) {
+    const base = this.classify(prompt, system, output, options);
+    const tiers = base.tierConfigs;
+    const tier = tiers[base.tier];
+    const input = estimateTokens(`${system ?? ""} ${prompt}`);
+    const limit = scanLimit(options.config.classifier.promptTruncationChars);
+    const requiresTools = options.requiresTools ?? (options.hasTools && inferToolRequirement(
+      sampleForScan(prompt, limit),
+      system ? sampleForScan(system, limit) : void 0
+    ));
+    const candidates = eligibleChain(
+      [tier.primary, ...tier.fallback],
+      { ...options, requiresTools },
+      input,
+      output,
+      resolveUnavailableModels(options)
+    );
+    const tierConfigs = {
+      ...tiers,
+      [base.tier]: { primary: candidates[0], fallback: candidates.slice(1) }
+    };
+    return {
+      ...base,
+      ...selectModel(
+        base.tier,
+        base.confidence,
+        base.method,
+        base.reasoning,
+        tierConfigs,
+        options.modelPricing,
+        input,
+        output,
+        options.routingProfile,
+        base.agenticScore
+      ),
+      tierConfigs,
+      candidates
+    };
+  }
+  /** Intermediate classification for portfolio ranking. Never dispatch its raw tier directly. */
+  classify(prompt, systemPrompt, maxOutputTokens, options) {
     const { config, modelPricing } = options;
     const fullText = `${systemPrompt ?? ""} ${prompt}`;
     const estimatedTokens = estimateTokens(fullText);
@@ -3428,21 +3525,6 @@ var HISTORICAL_MODEL_PROFILES = Object.freeze({
   }
 });
 
-// src/tool-intent.ts
-function inferToolRequirement(prompt, _systemPrompt, toolChoice) {
-  if (toolChoice === "none") return false;
-  if (toolChoice === "required") return true;
-  if (typeof toolChoice === "object" && toolChoice !== null && toolChoice.type === "function") {
-    return true;
-  }
-  const text = prompt;
-  const explicitTool = /\b(?:use|call|invoke)\s+(?:the\s+)?[\w.-]+\s+(?:tool|function|api)\b|\btool[_ -]?call\b|使用.{0,20}(?:工具|函数|接口)|调用.{0,20}(?:工具|函数|接口)/i;
-  const codeEnvironment = /\b(?:run|execute)\s+(?:the\s+)?(?:tests?|command|script|build|linter)|\b(?:edit|modify|patch|create|write|save|delete|rename|move|inspect|read)\b.{0,60}\b(?:file|repository|repo|codebase|directory|folder)\b|\b(?:terminal|shell|bash|zsh|pytest|npm test|pnpm test|git\s+(?:status|diff|commit)|docker)\b|(?:运行|执行).{0,20}(?:测试|命令|脚本|构建)|(?:修改|编辑|修复|创建|读取|检查|保存).{0,30}(?:文件|仓库|代码库|目录)/i;
-  const webAction = /\b(?:browse|search|look up|fetch|open)\b.{0,80}\b(?:web|website|url|online|documentation|docs|news|weather|price)\b|(?:浏览|搜索|查询|打开).{0,30}(?:网页|网站|链接|文档|新闻|天气|价格)/i;
-  const statefulAction = /\b(?:refund|cancel|book|reserve|purchase|buy|return|exchange|transfer|update|change)\b.{0,80}\b(?:order|booking|reservation|account|address|payment|subscription|ticket|flight|item)\b|(?:退款|取消|预订|购买|退货|换货|转账|更新|修改).{0,30}(?:订单|预订|账户|地址|付款|订阅|票|航班|商品)/i;
-  return explicitTool.test(text) || codeEnvironment.test(text) || webAction.test(text) || statefulAction.test(text);
-}
-
 // src/portfolio.ts
 var DEFAULT_PORTFOLIO_WEIGHTS = DEFAULT_ROUTING_CONFIG.portfolio;
 function likelyNeedsParallelToolCalls(prompt, needsTools, toolCount, toolNames) {
@@ -4043,15 +4125,6 @@ var VERIFIED_TOOL_FALLBACKS = [
   "xai/grok-4.6",
   "xai/grok-4.7"
 ];
-function isEligible(modelId, features, maxOutputTokens, options) {
-  const model = options.modelCapabilities?.[modelId] ?? DEFAULT_MODEL_CAPABILITIES[modelId];
-  if (!model) return true;
-  if (features.needsTools && !model.supportsTools) return false;
-  if (features.needsVision && !model.supportsVision) return false;
-  if (features.needsStructuredOutput && !model.supportsTools) return false;
-  if (model.maxOutputTokens < maxOutputTokens) return false;
-  return model.contextWindow >= (features.estimatedInputTokens + maxOutputTokens) * 1.1;
-}
 function estimatedCost(modelId, options, inputTokens, outputTokens) {
   const price = usablePricing(options.modelPricing.get(modelId));
   if (!price) return Number.POSITIVE_INFINITY;
@@ -4085,12 +4158,12 @@ var PortfolioStrategy = class {
   rules = new RulesStrategy();
   route(prompt, systemPrompt, maxOutputTokens, options) {
     const features = classifyTask(prompt, systemPrompt, options);
-    const base = this.rules.route(prompt, systemPrompt, maxOutputTokens, {
+    const base = this.rules.classify(prompt, systemPrompt, maxOutputTokens, {
       ...options,
       requiresTools: features.needsTools
     });
     const tierConfigs = base.tierConfigs;
-    if (!tierConfigs) return base;
+    if (!tierConfigs) throw new Error("Missing tier configuration");
     let targetTier = (features.taskType === "reasoning_mcq" || features.taskType === "reasoning_math") && (base.tier === "SIMPLE" || base.tier === "MEDIUM") ? "REASONING" : (features.taskType === "debug" || features.taskType === "code_edit") && features.codeArtifact && base.tier === "SIMPLE" ? "MEDIUM" : base.tier;
     const spiral = options.spiralHistory ? detectAgentSpiral(options.spiralHistory) : void 0;
     if (spiral?.spiralling && (targetTier === "SIMPLE" || targetTier === "MEDIUM")) {
@@ -4110,14 +4183,14 @@ var PortfolioStrategy = class {
         ...evidenceCandidates(features.taskType),
         ...verifiedToolFallbacks
       ])
-    ].filter(
-      (model2) => typeof model2 === "string" && model2.length > 0 && !unavailable.has(model2)
+    ];
+    const eligibleCandidates = eligibleChain(
+      chain,
+      { ...options, requiresTools: features.needsTools },
+      features.estimatedInputTokens,
+      maxOutputTokens,
+      [...unavailable]
     );
-    const eligible = new Set(
-      chain.filter((model2) => isEligible(model2, features, maxOutputTokens, options))
-    );
-    const eligibleCandidates = eligible.size > 0 ? [...eligible] : chain;
-    if (eligibleCandidates.length === 0) return base;
     const profileName = options.routingProfile === "eco" ? "eco" : options.routingProfile === "premium" ? "premium" : "auto";
     const portfolio = options.config.portfolio ?? DEFAULT_PORTFOLIO_WEIGHTS;
     const band = affinityBand(features);
@@ -4151,7 +4224,7 @@ var PortfolioStrategy = class {
     const rankedEntries = candidates.map((model2, index) => {
       const cost = costs[index];
       const costScore = !Number.isFinite(cost) ? 0 : maxCost > minCost ? 1 - (cost - minCost) / (maxCost - minCost) : 0.5;
-      const capabilityScore = eligible.has(model2) ? 1 : 0;
+      const capabilityScore = 1;
       const profile = profileScore(model2, options, now);
       const observedQuality = profile?.quality === void 0 ? getAffinity(model2) : getAffinity(model2) * (1 - profile.freshness) + profile.quality * profile.freshness;
       const observedSpeed = profile ? profile.speed * profile.freshness + 0.5 * (1 - profile.freshness) : 0.5;
@@ -4190,7 +4263,7 @@ var PortfolioStrategy = class {
         (model2) => !scoredModels.includes(model2) && !webResearchFallbackOrder.includes(model2)
       )
     ] : [...scoredModels, ...eligibleCandidates.filter((model2) => !scoredModels.includes(model2))];
-    const model = ranked[0] ?? base.model;
+    const model = ranked[0];
     const selectedTierConfigs = {
       ...tierConfigs,
       [targetTier]: { primary: model, fallback: ranked.slice(1) }
@@ -4232,7 +4305,28 @@ var PortfolioStrategy = class {
 registerStrategy(new PortfolioStrategy());
 function route(prompt, systemPrompt, maxOutputTokens, options) {
   const strategy = getStrategy(options.config.strategy ?? "portfolio");
-  return strategy.route(prompt, systemPrompt, maxOutputTokens, options);
+  const decision = strategy.route(prompt, systemPrompt, maxOutputTokens, options);
+  const shadow = options.config.shadow;
+  if (shadow) {
+    let hash = 2166136261;
+    for (const c of options.requestId ?? prompt) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+    if ((hash >>> 0) / 2 ** 32 < (shadow.sampleRate ?? 1)) {
+      const other = tryRoute(prompt, systemPrompt, maxOutputTokens, {
+        ...options,
+        config: { ...options.config, strategy: shadow.strategy, shadow: void 0 }
+      });
+      decision.shadow = { strategy: shadow.strategy, model: other.ok ? other.decision.model : null };
+    }
+  }
+  return decision;
+}
+function tryRoute(...args) {
+  try {
+    return { ok: true, decision: route(...args) };
+  } catch (error) {
+    if (!(error instanceof NoEligibleModelError)) throw error;
+    return { ok: false, code: error.code, rejected: error.rejected };
+  }
 }
 
 // src/cli.ts
@@ -4273,7 +4367,8 @@ Options:
   --tools                       Tools are attached to the request
   --requires-tools              Turn requires tool calling
   --vision                      Request includes image input
-  --structured                  Request requires structured JSON output
+  --structured                  Require verified structured output
+  --schema-model <id>           Mark a known model as verified for this run (repeatable)
   --max-tokens <n>              Max output tokens (default: 1024)
   --json                        Output full RoutingDecision as JSON
   -h, --help                    Show this help message`);
@@ -4283,6 +4378,7 @@ function main() {
   let profile = "auto";
   let hasTools = false;
   let requiresTools = false;
+  const verified = [];
   let hasVision = false;
   let requiresStructuredOutput = false;
   let maxOutputTokens = 1024;
@@ -4308,11 +4404,18 @@ function main() {
       requiresTools = true;
     } else if (arg === "--vision") {
       hasVision = true;
+    } else if (arg === "--schema-model") {
+      const id = args[++i];
+      if (!id || !Object.hasOwn(DEFAULT_MODEL_CAPABILITIES, id)) {
+        console.error("Expected a model ID in the bundled catalog.");
+        process.exit(1);
+      }
+      verified.push(id);
     } else if (arg === "--structured") {
       requiresStructuredOutput = true;
     } else if (arg === "--max-tokens") {
       const n = Number(args[++i]);
-      if (!Number.isFinite(n) || n <= 0) {
+      if (!Number.isSafeInteger(n) || n <= 0) {
         console.error("Invalid --max-tokens value.");
         process.exit(1);
       }
@@ -4332,15 +4435,26 @@ function main() {
     process.exit(1);
   }
   const startNs = process.hrtime.bigint();
-  const decision = route(prompt, void 0, maxOutputTokens, {
+  const result = tryRoute(prompt, void 0, maxOutputTokens, {
     config: DEFAULT_ROUTING_CONFIG,
     modelPricing: buildDefaultPricing(),
+    modelCapabilities: Object.fromEntries(
+      verified.map((id) => [id, { ...DEFAULT_MODEL_CAPABILITIES[id], supportsStructuredOutput: true }])
+    ),
     routingProfile: profile,
     hasTools,
     requiresTools,
     hasVision,
     requiresStructuredOutput
   });
+  if (!result.ok) {
+    console.error(
+      jsonOutput ? JSON.stringify(result) : result.code + ": " + [...new Set(Object.values(result.rejected))].join(", ")
+    );
+    process.exitCode = 2;
+    return;
+  }
+  const decision = result.decision;
   const elapsedMs = Number(process.hrtime.bigint() - startNs) / 1e6;
   if (jsonOutput) {
     const { tierConfigs: _omit, ...summary } = decision;

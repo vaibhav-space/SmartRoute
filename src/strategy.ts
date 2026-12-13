@@ -5,6 +5,9 @@
  * Default: RulesStrategy — identical to the original inline route() logic, <1ms.
  */
 
+import { eligibleChain } from "./eligibility.js";
+import { inferToolRequirement } from "./tool-intent.js";
+
 import type {
   Tier,
   TierConfig,
@@ -93,7 +96,10 @@ export function applyUnavailableModels(
   for (const tier of Object.keys(tierConfigs) as Tier[]) {
     const config = tierConfigs[tier];
     const alive = [config.primary, ...config.fallback].filter((model) => !dead.has(model));
-    if (alive.length === 0 || (alive[0] === config.primary && alive.length === config.fallback.length + 1)) {
+    if (
+      alive.length === 0 ||
+      (alive[0] === config.primary && alive.length === config.fallback.length + 1)
+    ) {
       continue;
     }
     if (result === tierConfigs) result = { ...tierConfigs };
@@ -111,6 +117,55 @@ export class RulesStrategy implements RouterStrategy {
   readonly name = "rules";
 
   route(
+    prompt: string,
+    system: string | undefined,
+    output: number,
+    options: RouterOptions,
+  ): RoutingDecision {
+    const base = this.classify(prompt, system, output, options);
+    const tiers = base.tierConfigs!;
+    const tier = tiers[base.tier];
+    const input = estimateTokens(`${system ?? ""} ${prompt}`);
+    const limit = scanLimit(options.config.classifier.promptTruncationChars);
+    const requiresTools =
+      options.requiresTools ??
+      (options.hasTools &&
+        inferToolRequirement(
+          sampleForScan(prompt, limit),
+          system ? sampleForScan(system, limit) : undefined,
+        ));
+    const candidates = eligibleChain(
+      [tier.primary, ...tier.fallback],
+      { ...options, requiresTools },
+      input,
+      output,
+      resolveUnavailableModels(options),
+    );
+    const tierConfigs = {
+      ...tiers,
+      [base.tier]: { primary: candidates[0], fallback: candidates.slice(1) },
+    };
+    return {
+      ...base,
+      ...selectModel(
+        base.tier,
+        base.confidence,
+        base.method,
+        base.reasoning,
+        tierConfigs,
+        options.modelPricing,
+        input,
+        output,
+        options.routingProfile,
+        base.agenticScore,
+      ),
+      tierConfigs,
+      candidates,
+    };
+  }
+
+  /** Intermediate classification for portfolio ranking. Never dispatch its raw tier directly. */
+  classify(
     prompt: string,
     systemPrompt: string | undefined,
     maxOutputTokens: number,

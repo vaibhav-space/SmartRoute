@@ -22,6 +22,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm run demo
+      - run: git diff --exit-code -- reports/gemini.md reports/paired.md
+      - run: npm pack --dry-run
       # Consumers install this package straight from a commit tarball, which
       # runs no build step — they execute the dist/ committed here. `npm run
       # check` rebuilds it but never asserts the result matches what is

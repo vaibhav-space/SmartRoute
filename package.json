@@ -1,12 +1,12 @@
 {
   "name": "smartroute",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "SmartRoute — deterministic, constraint-first automatic LLM model selection.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "smartroute": "./dist/cli.js"
+    "smartroute": "./bin/smartroute.mjs"
   },
   "exports": {
     ".": {
@@ -17,16 +17,25 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "bin",
+    "lab",
+    "fixtures/gemini.jsonl",
+    "reports",
+    "EVALUATION.md",
+    "ENGINEERING_PLAN.md"
   ],
   "scripts": {
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm test && npm run build",
+    "check": "npm run typecheck && npm test && npm run build && node --test tests/integration.mjs",
     "prepublishOnly": "npm run check",
     "probe:profiles": "node scripts/probe-model-profiles.mjs",
-    "sync:capabilities": "node scripts/sync-model-capabilities.mjs"
+    "sync:capabilities": "node scripts/sync-model-capabilities.mjs",
+    "demo": "node bin/smartroute.mjs replay fixtures/gemini.jsonl reports/gemini && node bin/smartroute.mjs replay fixtures/gemini.jsonl reports/paired 0.8 gemini-3.1-flash-lite,gemini-3.5-flash-lite && node lab/demo.mjs",
+    "load": "node lab/load.mjs",
+    "serve": "node bin/smartroute.mjs serve"
   },
   "keywords": [
     "llm",

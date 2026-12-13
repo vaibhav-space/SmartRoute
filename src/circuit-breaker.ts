@@ -21,6 +21,7 @@ export type CircuitBreakerOptions = {
 type ModelCircuit = {
   consecutiveFailures: number;
   trips: number;
+  probeUntil?: number;
   openUntilMs: number | null;
 };
 
@@ -46,13 +47,11 @@ export class CircuitBreaker {
       openUntilMs: null,
     };
 
+    delete entry.probeUntil;
     entry.consecutiveFailures += 1;
     if (entry.consecutiveFailures >= this.failureThreshold) {
       entry.trips += 1;
-      const backoff = Math.min(
-        this.maxCooldownMs,
-        this.baseCooldownMs * Math.pow(2, entry.trips - 1),
-      );
+      const backoff = Math.min(this.maxCooldownMs, this.baseCooldownMs * Math.pow(2, entry.trips - 1));
       entry.openUntilMs = nowMs + backoff;
     }
 
@@ -72,9 +71,21 @@ export class CircuitBreaker {
     return nowMs < entry.openUntilMs ? "OPEN" : "HALF_OPEN";
   }
 
-  /** Return true when the model is CLOSED or HALF_OPEN (ready for a probe). */
+  /** Reserve a recovery probe synchronously before dispatch, once per process. */
+  tryAcquire(modelId: string, leaseMs = 30_000, nowMs = this.clock()): boolean {
+    if (!Number.isFinite(leaseMs) || leaseMs <= 0) throw new RangeError("Invalid lease");
+    if (!this.isAvailable(modelId, nowMs)) return false;
+    if (this.getState(modelId, nowMs) === "HALF_OPEN") {
+      this.circuits.get(modelId)!.probeUntil = nowMs + leaseMs;
+    }
+    return true;
+  }
+
   isAvailable(modelId: string, nowMs: number = this.clock()): boolean {
-    return this.getState(modelId, nowMs) !== "OPEN";
+    return (
+      this.getState(modelId, nowMs) !== "OPEN" &&
+      (this.circuits.get(modelId)?.probeUntil ?? -Infinity) <= nowMs
+    );
   }
 
   /** Return all model IDs whose circuits are currently OPEN. */

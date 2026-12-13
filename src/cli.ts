@@ -11,7 +11,7 @@
 import { readFileSync } from "node:fs";
 import { DEFAULT_MODEL_CAPABILITIES } from "./model-capabilities.js";
 import { DEFAULT_ROUTING_CONFIG } from "./config.js";
-import { route } from "./index.js";
+import { tryRoute } from "./index.js";
 
 const DEFAULT_CLI_PRICING: Record<string, { inputPrice: number; outputPrice: number }> = {
   "nvidia/nemotron-3.5-lightning": { inputPrice: 0, outputPrice: 0 },
@@ -52,7 +52,8 @@ Options:
   --tools                       Tools are attached to the request
   --requires-tools              Turn requires tool calling
   --vision                      Request includes image input
-  --structured                  Request requires structured JSON output
+  --structured                  Require verified structured output
+  --schema-model <id>           Mark a known model as verified for this run (repeatable)
   --max-tokens <n>              Max output tokens (default: 1024)
   --json                        Output full RoutingDecision as JSON
   -h, --help                    Show this help message`);
@@ -63,6 +64,7 @@ function main(): void {
   let profile: "eco" | "auto" | "premium" = "auto";
   let hasTools = false;
   let requiresTools = false;
+  const verified: string[] = [];
   let hasVision = false;
   let requiresStructuredOutput = false;
   let maxOutputTokens = 1024;
@@ -89,11 +91,18 @@ function main(): void {
       requiresTools = true;
     } else if (arg === "--vision") {
       hasVision = true;
+    } else if (arg === "--schema-model") {
+      const id = args[++i];
+      if (!id || !Object.hasOwn(DEFAULT_MODEL_CAPABILITIES, id)) {
+        console.error("Expected a model ID in the bundled catalog.");
+        process.exit(1);
+      }
+      verified.push(id);
     } else if (arg === "--structured") {
       requiresStructuredOutput = true;
     } else if (arg === "--max-tokens") {
       const n = Number(args[++i]);
-      if (!Number.isFinite(n) || n <= 0) {
+      if (!Number.isSafeInteger(n) || n <= 0) {
         console.error("Invalid --max-tokens value.");
         process.exit(1);
       }
@@ -116,15 +125,28 @@ function main(): void {
   }
 
   const startNs = process.hrtime.bigint();
-  const decision = route(prompt, undefined, maxOutputTokens, {
+  const result = tryRoute(prompt, undefined, maxOutputTokens, {
     config: DEFAULT_ROUTING_CONFIG,
     modelPricing: buildDefaultPricing(),
+    modelCapabilities: Object.fromEntries(
+      verified.map((id) => [id, { ...DEFAULT_MODEL_CAPABILITIES[id], supportsStructuredOutput: true }]),
+    ),
     routingProfile: profile,
     hasTools,
     requiresTools,
     hasVision,
     requiresStructuredOutput,
   });
+  if (!result.ok) {
+    console.error(
+      jsonOutput
+        ? JSON.stringify(result)
+        : result.code + ": " + [...new Set(Object.values(result.rejected))].join(", "),
+    );
+    process.exitCode = 2;
+    return;
+  }
+  const decision = result.decision;
   const elapsedMs = Number(process.hrtime.bigint() - startNs) / 1_000_000;
 
   if (jsonOutput) {

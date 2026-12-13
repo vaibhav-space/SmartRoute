@@ -1,0 +1,244 @@
+import { createServer } from "node:http";
+import { randomBytes } from "node:crypto";
+import { setTimeout as wait } from "node:timers/promises";
+import { CircuitBreaker, classifyResponseFailure } from "../dist/index.js";
+import { models, task, grade } from "./workload.mjs";
+import { readFileSync } from "node:fs";
+
+import { select, fit } from "./policy.mjs";
+
+const hex = (n) => randomBytes(n).toString("hex");
+const nanos = () => String(BigInt(Date.now()) * 1000000n);
+function retryAfter(value) {
+  if (!value) return 0;
+  return (
+    Math.max(0, Number.isFinite(+value) ? Number(value) * 1000 : Date.parse(value) - Date.now()) || 0
+  );
+}
+function json(res, status, body) {
+  res.writeHead(status, { "content-type": "application/json" });
+  res.end(JSON.stringify(body));
+}
+export function mock(fault = "none") {
+  return async (model, body, signal, index) => {
+    const mode = index && fault !== "outage" ? "none" : fault;
+    if (mode === "timeout") await wait(60000, null, { signal });
+    if (mode === "429") return new Response(null, { status: 429, headers: { "retry-after": "0" } });
+    if (mode === "outage") return new Response(null, { status: 503 });
+    const prompt = body.messages.at(-1).content;
+    const example = Array.from({ length: 30 }, (_, i) => task(i)).find((t) => prompt.endsWith(t.prompt));
+    const content =
+      mode === "invalid"
+        ? "{"
+        : mode === "refusal"
+          ? "I cannot help with that."
+          : JSON.stringify(example?.expected ?? { mock: true });
+    return Response.json({
+      id: "mock-" + hex(6),
+      created: Math.floor(Date.now() / 1000),
+      object: "chat.completion",
+      model,
+      choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }],
+    });
+  };
+}
+export function gemini(key) {
+  if (!key) throw Error("GEMINI_API_KEY required");
+  return (model, body, signal) =>
+    fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+      method: "POST",
+      redirect: "error",
+      headers: { authorization: "Bearer " + key, "content-type": "application/json" },
+      signal,
+      body: JSON.stringify({ ...body, model, max_tokens: 128, reasoning_effort: "minimal" }),
+    });
+}
+export function gateway({
+  send = mock(),
+  deadline = 8000,
+  breaker = new CircuitBreaker(),
+  onTrace = () => {},
+  policy,
+} = {}) {
+  const metrics = { requests: 0, attempts: 0, retries: 0, exhausted: 0, cancelled: 0 };
+  const buckets = [10, 50, 100, 500, 1000, 5000, Infinity].map((le) => ({ le, n: 0 }));
+  let total = 0;
+  return createServer(async (req, res) => {
+    if (req.method === "GET" && req.url === "/metrics") {
+      res.setHeader("content-type", "text/plain; version=0.0.4");
+      return res.end(
+        [
+          ...Object.entries(metrics).map(([k, v]) => "smartroute_" + k + "_total " + v),
+          ...buckets.map(
+            (b) =>
+              'smartroute_duration_ms_bucket{le="' + (b.le === Infinity ? "+Inf" : b.le) + '"} ' + b.n,
+          ),
+          "smartroute_duration_ms_sum " + total,
+          "smartroute_duration_ms_count " + buckets.at(-1).n,
+          "",
+        ].join("\n"),
+      );
+    }
+    if (req.method !== "POST" || req.url !== "/v1/chat/completions")
+      return json(res, 404, { error: "not_found" });
+    const traceId = hex(16),
+      start = performance.now(),
+      spans = [];
+    const controller = new AbortController();
+    res.on("close", () => {
+      if (!res.writableEnded) controller.abort();
+    });
+    res.setHeader("x-trace-id", traceId);
+    metrics.requests++;
+    try {
+      let raw = "";
+      req.setEncoding("utf8");
+      for await (const part of req) {
+        raw += part;
+        if (Buffer.byteLength(raw) > 16384) return json(res, 413, { error: "too_large" });
+      }
+      const body = JSON.parse(raw);
+      const messages = body?.messages;
+      if (
+        !Array.isArray(messages) ||
+        !messages.length ||
+        messages.some(
+          (m) => !["system", "user", "assistant"].includes(m?.role) || typeof m.content !== "string",
+        ) ||
+        body.stream ||
+        body.tools ||
+        (body.n !== undefined && body.n !== 1) ||
+        (body.response_format && body.response_format.type !== "json_object") ||
+        (body.max_tokens !== undefined && body.max_tokens !== 128)
+      )
+        return json(res, 400, { error: "unsupported_request" });
+      const prompt = messages.map((m) => m.content).join("\n");
+      const route = select(prompt, models, { circuitBreaker: breaker });
+      const chain = route.ok ? route.decision.candidates : [];
+      if (policy && chain.length) {
+        const pick = policy(req.headers["x-task-kind"], chain).model;
+        if (chain.includes(pick)) chain.unshift(...chain.splice(chain.indexOf(pick), 1));
+      }
+      const end = performance.now() + deadline;
+      for (const model of chain) {
+        const remaining = Math.floor(end - performance.now());
+        if (spans.length >= 2 || remaining < 1 || controller.signal.aborted) break;
+        if (!breaker.tryAcquire(model, remaining + 50)) continue;
+        const index = spans.length;
+        if (index) metrics.retries++;
+        metrics.attempts++;
+        const span = {
+          traceId,
+          spanId: hex(8),
+          name: "inference",
+          startTimeUnixNano: nanos(),
+          attributes: [{ key: "gen_ai.request.model", value: { stringValue: model } }],
+        };
+        spans.push(span);
+        const signal = AbortSignal.any([
+          controller.signal,
+          AbortSignal.timeout(index ? remaining : Math.max(1, Math.floor(remaining * 0.6))),
+        ]);
+        let reason = "transport",
+          pause = 0;
+        try {
+          const r = await send(
+            model,
+            {
+              messages: messages.map(({ role, content }) => ({ role, content })),
+              ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
+            },
+            signal,
+            index,
+          );
+          reason = "http_" + r.status;
+          if (r.ok) {
+            reason = "malformed";
+            const result = await r.json();
+            const choice = result.choices?.[0],
+              message = choice?.message;
+            if (
+              message?.refusal ||
+              choice?.finish_reason === "content_filter" ||
+              classifyResponseFailure({ text: message?.content }).reason === "refusal"
+            ) {
+              reason = "refusal";
+              breaker.recordSuccess(model);
+              return json(res, 200, result);
+            }
+            if (
+              typeof message?.content === "string" &&
+              message.content.trim() &&
+              choice.finish_reason !== "length"
+            ) {
+              if (body.response_format) {
+                const parsed = JSON.parse(message.content);
+                if (!parsed || Array.isArray(parsed) || typeof parsed !== "object")
+                  throw Error("invalid object");
+              }
+              reason = "success";
+              breaker.recordSuccess(model);
+              res.setHeader("x-attempts", spans.length);
+              return json(res, 200, result);
+            }
+          } else {
+            await r.body?.cancel();
+            if (r.status !== 429 && r.status < 500)
+              return json(res, r.status, { error: "upstream_rejected" });
+            pause = retryAfter(r.headers.get("retry-after"));
+          }
+        } catch {
+          if (signal.aborted) reason = "timeout";
+        } finally {
+          span.endTimeUnixNano = nanos();
+          span.attributes.push({ key: "smartroute.outcome", value: { stringValue: reason } });
+        }
+        if (controller.signal.aborted) break;
+        breaker.recordFailure(model);
+        if (pause >= end - performance.now()) break;
+        if (pause && index === 0) await wait(pause, null, { signal: controller.signal });
+      }
+      if (!controller.signal.aborted) {
+        metrics.exhausted++;
+        json(res, 503, {
+          error: {
+            code: chain.length ? "attempts_exhausted" : "no_eligible_model",
+            attempts: spans.length,
+          },
+        });
+      }
+    } catch {
+      if (!controller.signal.aborted && !res.headersSent) json(res, 400, { error: "invalid_request" });
+    } finally {
+      if (controller.signal.aborted) metrics.cancelled++;
+      const elapsed = performance.now() - start;
+      total += elapsed;
+      for (const b of buckets) if (elapsed <= b.le) b.n++;
+      onTrace({ resourceSpans: [{ scopeSpans: [{ scope: { name: "smartroute" }, spans }] }] });
+    }
+  });
+}
+export function start() {
+  const live = process.env.SMARTROUTE_LIVE === "1";
+  const training = process.env.SMARTROUTE_TRAINING;
+  const policy = training
+    ? fit(
+        readFileSync(training, "utf8")
+          .trim()
+          .split(/\r?\n/)
+          .map(JSON.parse)
+          .map((r) => ({ ...r, pass: grade(r, r.answer) })),
+        models,
+      )
+    : undefined;
+  const server = gateway({
+    policy,
+    send: live ? gemini(process.env.GEMINI_API_KEY) : mock(process.env.SMARTROUTE_FAULT),
+    onTrace: (t) => {
+      if (process.env.SMARTROUTE_TRACE === "1") console.log(JSON.stringify(t));
+    },
+  });
+  server.listen(Number(process.env.PORT ?? 8787), process.env.SMARTROUTE_HOST ?? "127.0.0.1", () =>
+    console.log("SmartRoute", live ? "Gemini" : "local mock", server.address()),
+  );
+}

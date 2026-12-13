@@ -79,7 +79,7 @@ const SHAPES: Array<Partial<RouterOptions>> = [
   {},
   { hasTools: true, requiresTools: true, toolCount: 4, toolNames: ["cancel_order", "book_flight", "search_flights", "get_user"] },
   { hasVision: true },
-  { requiresStructuredOutput: true },
+  { requiresStructuredOutput: true, modelCapabilities: Object.fromEntries(Object.entries(DEFAULT_MODEL_CAPABILITIES).map(([id,m]) => [id, {...m, supportsStructuredOutput: m.supportsTools}])) },
   { hasTools: true, requiresTools: false, toolCount: 12, toolNames: ["read_file", "write_file", "run_shell", "search_code"] },
 ];
 

@@ -145,6 +145,7 @@ export function toRoutingCatalog(catalog: ModelCatalog, options: CatalogRoutingO
     modelCapabilities[model.id] = {
       contextWindow: model.contextWindow ?? evidence?.contextWindow ?? 0,
       maxOutputTokens: model.maxOutputTokens ?? evidence?.maxOutputTokens ?? 0,
+      ...(evidence?.supportsStructuredOutput === true ? { supportsStructuredOutput: true } : {}),
       supportsTools: evidence?.supportsTools === true,
       // Verified evidence wins over the category tag in both directions: the
       // catalog omits "vision" for some models that accept images and tags

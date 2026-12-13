@@ -3,3 +3,9 @@ node_modules/
 .DS_Store
 .gstack/
 scripts/probe-raw.local.json
+.env
+.env.*
+report.html
+report.md
+report.json
+fixtures/*.local.jsonl

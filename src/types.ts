@@ -21,6 +21,7 @@ export type ScoringResult = {
 };
 
 export type RoutingDecision = {
+  shadow?: { strategy: string; model: string | null };
   model: string;
   tier: Tier;
   confidence: number;
@@ -81,6 +82,9 @@ export interface RouterStrategy {
 }
 
 export type RouterOptions = {
+  requestId?: string;
+  allowedModels?: readonly string[];
+  maxEstimatedCostUsd?: number;
   config: RoutingConfig;
   modelPricing: Map<string, import("./selector.js").ModelPricing>;
   /**
@@ -102,16 +106,8 @@ export type RouterOptions = {
   /** OpenAI `response_format` / JSON schema requires reliable structured output. */
   requiresStructuredOutput?: boolean;
   /**
-   * Model ids the host has observed to be unavailable at the gateway (a 400/404/410
-   * on a direct call, a provider EOL). Hard-removed from every chain before
-   * selection and never restored by an eligibility fail-open — the operational
-   * kill-switch for a dead chain rung, usable the moment the host observes the
-   * failure instead of waiting on a core release and two consumer repins.
-   * One exception: a tier whose every rung is listed keeps its configured
-   * chain, because inventing a substitute would hide the outage from the host
-   * that reported it (see `applyUnavailableModels`).
-   * Distinct from user-preference exclusion (`filterByExcludeList`), which
-   * deliberately fail-opens rather than empty a chain.
+   * Removed from both selectable primaries and fallback candidates.
+   * A fully unavailable chain yields no_eligible_model.
    */
   unavailableModels?: readonly string[];
   /** Override current time for promotion window checks (for testing). Default: new Date() */
@@ -210,8 +206,7 @@ export type RoutingConfig = {
   strategy?: "rules" | "portfolio";
   /**
    * Locally recompute a comparison strategy without changing the model that
-   * actually serves the request. The host emits only decision metadata via
-   * `onShadowRouted`; it never persists prompt content or makes a second call.
+   * actually serves the request. Results appear on `decision.shadow`; it never persists prompt content or makes a second call.
    */
   shadow?: { strategy: "rules" | "portfolio"; sampleRate?: number };
   /** Calibratable local portfolio scoring weights; values are relative, not probabilities. */

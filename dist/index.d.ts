@@ -28,7 +28,8 @@ declare class CircuitBreaker {
     recordSuccess(modelId: string): void;
     /** Return the current circuit state for a model. */
     getState(modelId: string, nowMs?: number): CircuitState;
-    /** Return true when the model is CLOSED or HALF_OPEN (ready for a probe). */
+    /** Reserve a recovery probe synchronously before dispatch, once per process. */
+    tryAcquire(modelId: string, leaseMs?: number, nowMs?: number): boolean;
     isAvailable(modelId: string, nowMs?: number): boolean;
     /** Return all model IDs whose circuits are currently OPEN. */
     getUnavailableModels(nowMs?: number): string[];
@@ -79,6 +80,7 @@ type ModelCapabilities = {
     maxOutputTokens: number;
     supportsTools: boolean;
     supportsVision: boolean;
+    supportsStructuredOutput?: boolean;
 };
 declare const DEFAULT_MODEL_CAPABILITIES: Readonly<Record<string, ModelCapabilities>>;
 
@@ -218,6 +220,10 @@ type ScoringResult = {
     }>;
 };
 type RoutingDecision = {
+    shadow?: {
+        strategy: string;
+        model: string | null;
+    };
     model: string;
     tier: Tier;
     confidence: number;
@@ -258,6 +264,9 @@ interface RouterStrategy {
     route(prompt: string, systemPrompt: string | undefined, maxOutputTokens: number, options: RouterOptions): RoutingDecision;
 }
 type RouterOptions = {
+    requestId?: string;
+    allowedModels?: readonly string[];
+    maxEstimatedCostUsd?: number;
     config: RoutingConfig;
     modelPricing: Map<string, ModelPricing>;
     /**
@@ -277,16 +286,8 @@ type RouterOptions = {
     /** OpenAI `response_format` / JSON schema requires reliable structured output. */
     requiresStructuredOutput?: boolean;
     /**
-     * Model ids the host has observed to be unavailable at the gateway (a 400/404/410
-     * on a direct call, a provider EOL). Hard-removed from every chain before
-     * selection and never restored by an eligibility fail-open — the operational
-     * kill-switch for a dead chain rung, usable the moment the host observes the
-     * failure instead of waiting on a core release and two consumer repins.
-     * One exception: a tier whose every rung is listed keeps its configured
-     * chain, because inventing a substitute would hide the outage from the host
-     * that reported it (see `applyUnavailableModels`).
-     * Distinct from user-preference exclusion (`filterByExcludeList`), which
-     * deliberately fail-opens rather than empty a chain.
+     * Removed from both selectable primaries and fallback candidates.
+     * A fully unavailable chain yields no_eligible_model.
      */
     unavailableModels?: readonly string[];
     /** Override current time for promotion window checks (for testing). Default: new Date() */
@@ -377,8 +378,7 @@ type RoutingConfig = {
     strategy?: "rules" | "portfolio";
     /**
      * Locally recompute a comparison strategy without changing the model that
-     * actually serves the request. The host emits only decision metadata via
-     * `onShadowRouted`; it never persists prompt content or makes a second call.
+     * actually serves the request. Results appear on `decision.shadow`; it never persists prompt content or makes a second call.
      */
     shadow?: {
         strategy: "rules" | "portfolio";
@@ -440,6 +440,12 @@ type RoutingConfig = {
     overrides: OverridesConfig;
 };
 
+declare class NoEligibleModelError extends Error {
+    readonly rejected: Record<string, string>;
+    readonly code = "no_eligible_model";
+    constructor(rejected: Record<string, string>);
+}
+
 /**
  * Router Strategy Registry
  *
@@ -461,7 +467,9 @@ declare function applyUnavailableModels(tierConfigs: Record<Tier, TierConfig>, u
  */
 declare class RulesStrategy implements RouterStrategy {
     readonly name = "rules";
-    route(prompt: string, systemPrompt: string | undefined, maxOutputTokens: number, options: RouterOptions): RoutingDecision;
+    route(prompt: string, system: string | undefined, output: number, options: RouterOptions): RoutingDecision;
+    /** Intermediate classification for portfolio ranking. Never dispatch its raw tier directly. */
+    classify(prompt: string, systemPrompt: string | undefined, maxOutputTokens: number, options: RouterOptions): RoutingDecision;
 }
 declare function getStrategy(name: string): RouterStrategy;
 declare function registerStrategy(strategy: RouterStrategy): void;
@@ -470,7 +478,36 @@ declare function registerStrategy(strategy: RouterStrategy): void;
 declare class PortfolioStrategy implements RouterStrategy {
     readonly name = "portfolio";
     private readonly rules;
-    route(prompt: string, systemPrompt: string | undefined, maxOutputTokens: number, options: RouterOptions): RoutingDecision;
+    route(prompt: string, systemPrompt: string | undefined, maxOutputTokens: number, options: RouterOptions): {
+        spiralDetected?: boolean;
+        spiralReasons?: SpiralReason[];
+        tierConfigs: Record<Tier, TierConfig>;
+        profile: "eco" | "auto" | "premium" | "agentic" | undefined;
+        candidates: string[];
+        candidateScores: {
+            model: string;
+            score: number;
+            quality: number;
+            cost: number;
+            speed: number;
+            reliability: number;
+        }[];
+        taskType: TaskType;
+        routerVersion: "smartroute-portfolio";
+        shadow?: {
+            strategy: string;
+            model: string | null;
+        };
+        model: string;
+        tier: Tier;
+        confidence: number;
+        method: "rules" | "llm" | "portfolio";
+        reasoning: string;
+        costEstimate: number;
+        baselineCost: number;
+        savings: number;
+        agenticScore?: number;
+    };
 }
 
 /**
@@ -637,7 +674,7 @@ declare function shouldEscalateResponse(response: ModelResponseInput, decision: 
  * Smart Router Entry Point
  *
  * Classifies requests and routes to the cheapest capable model.
- * Delegates to pluggable RouterStrategy (default: RulesStrategy, <1ms).
+ * Delegates to pluggable RouterStrategy (default: PortfolioStrategy).
  */
 
 /**
@@ -645,5 +682,13 @@ declare function shouldEscalateResponse(response: ModelResponseInput, decision: 
  * Delegates to the configured strategy (PortfolioStrategy by default).
  */
 declare function route(prompt: string, systemPrompt: string | undefined, maxOutputTokens: number, options: RouterOptions): RoutingDecision;
+declare function tryRoute(...args: Parameters<typeof route>): {
+    ok: true;
+    decision: RoutingDecision;
+} | {
+    ok: false;
+    code: "no_eligible_model";
+    rejected: Record<string, string>;
+};
 
-export { type AgentTurnEvent, type CatalogModel, type CatalogPricing, type CatalogRoutingOptions, CircuitBreaker, type CircuitBreakerOptions, type CircuitState, DEFAULT_MODEL_CAPABILITIES, DEFAULT_ROUTING_CONFIG, type EscalationDecision, HISTORICAL_MODEL_PROFILES, LIVE_MODEL_PROFILES, MODEL_KINDS, type ModelCapabilities, type ModelCatalog, type ModelKind, type ModelPerformanceProfile, type ModelPricing, type ModelResponseInput, PortfolioStrategy, type ResponseContract, type ResponseFailureClassification, type ResponseFailureReason, type RouterOptions, type RouterStrategy, type RoutingCatalog, type RoutingConfig, type RoutingDecision, RulesStrategy, type SpiralDetectionResult, type SpiralReason, type SpiralThresholds, type TaskType, type Tier, applyUnavailableModels, calculateModelCost, classifyByRules, classifyResponseFailure, detectAgentSpiral, estimateTokens, filterByExcludeList, filterByToolCalling, filterByVision, filterCandidatesByCapacity, getFallbackChain, getFallbackChainFiltered, getStrategy, inferToolRequirement, parseModelCatalog, registerStrategy, route, shouldEscalateResponse, toRoutingCatalog };
+export { type AgentTurnEvent, type CatalogModel, type CatalogPricing, type CatalogRoutingOptions, CircuitBreaker, type CircuitBreakerOptions, type CircuitState, DEFAULT_MODEL_CAPABILITIES, DEFAULT_ROUTING_CONFIG, type EscalationDecision, HISTORICAL_MODEL_PROFILES, LIVE_MODEL_PROFILES, MODEL_KINDS, type ModelCapabilities, type ModelCatalog, type ModelKind, type ModelPerformanceProfile, type ModelPricing, type ModelResponseInput, NoEligibleModelError, PortfolioStrategy, type ResponseContract, type ResponseFailureClassification, type ResponseFailureReason, type RouterOptions, type RouterStrategy, type RoutingCatalog, type RoutingConfig, type RoutingDecision, RulesStrategy, type SpiralDetectionResult, type SpiralReason, type SpiralThresholds, type TaskType, type Tier, applyUnavailableModels, calculateModelCost, classifyByRules, classifyResponseFailure, detectAgentSpiral, estimateTokens, filterByExcludeList, filterByToolCalling, filterByVision, filterCandidatesByCapacity, getFallbackChain, getFallbackChainFiltered, getStrategy, inferToolRequirement, parseModelCatalog, registerStrategy, route, shouldEscalateResponse, toRoutingCatalog, tryRoute };

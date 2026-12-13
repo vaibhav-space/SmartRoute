@@ -2,9 +2,11 @@
  * Smart Router Entry Point
  *
  * Classifies requests and routes to the cheapest capable model.
- * Delegates to pluggable RouterStrategy (default: RulesStrategy, <1ms).
+ * Delegates to pluggable RouterStrategy (default: PortfolioStrategy).
  */
 
+import { NoEligibleModelError } from "./eligibility.js";
+export { NoEligibleModelError };
 import type { RoutingDecision, RouterOptions } from "./types.js";
 import { getStrategy, registerStrategy } from "./strategy.js";
 import { PortfolioStrategy } from "./portfolio.js";
@@ -24,7 +26,33 @@ export function route(
   options: RouterOptions,
 ): RoutingDecision {
   const strategy = getStrategy(options.config.strategy ?? "portfolio");
-  return strategy.route(prompt, systemPrompt, maxOutputTokens, options);
+  const decision = strategy.route(prompt, systemPrompt, maxOutputTokens, options);
+  const shadow = options.config.shadow;
+  if (shadow) {
+    let hash = 2166136261;
+    for (const c of options.requestId ?? prompt) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+    if ((hash >>> 0) / 2 ** 32 < (shadow.sampleRate ?? 1)) {
+      const other = tryRoute(prompt, systemPrompt, maxOutputTokens, {
+        ...options,
+        config: { ...options.config, strategy: shadow.strategy, shadow: undefined },
+      });
+      decision.shadow = { strategy: shadow.strategy, model: other.ok ? other.decision.model : null };
+    }
+  }
+  return decision;
+}
+
+export function tryRoute(
+  ...args: Parameters<typeof route>
+):
+  | { ok: true; decision: RoutingDecision }
+  | { ok: false; code: "no_eligible_model"; rejected: Record<string, string> } {
+  try {
+    return { ok: true, decision: route(...args) };
+  } catch (error) {
+    if (!(error instanceof NoEligibleModelError)) throw error;
+    return { ok: false, code: error.code, rejected: error.rejected };
+  }
 }
 
 export { getStrategy, registerStrategy, applyUnavailableModels } from "./strategy.js";
@@ -35,7 +63,12 @@ export { inferToolRequirement } from "./tool-intent.js";
 export { estimateTokens } from "./tokens.js";
 export { MODEL_KINDS, parseModelCatalog, toRoutingCatalog } from "./catalog.js";
 export type {
-  ModelKind, CatalogPricing, CatalogModel, ModelCatalog, CatalogRoutingOptions, RoutingCatalog,
+  ModelKind,
+  CatalogPricing,
+  CatalogModel,
+  ModelCatalog,
+  CatalogRoutingOptions,
+  RoutingCatalog,
 } from "./catalog.js";
 export {
   getFallbackChain,
@@ -50,12 +83,7 @@ export { DEFAULT_ROUTING_CONFIG } from "./config.js";
 export { DEFAULT_MODEL_CAPABILITIES } from "./model-capabilities.js";
 export { LIVE_MODEL_PROFILES, HISTORICAL_MODEL_PROFILES } from "./model-profiles.js";
 export { detectAgentSpiral } from "./spiral.js";
-export type {
-  AgentTurnEvent,
-  SpiralReason,
-  SpiralThresholds,
-  SpiralDetectionResult,
-} from "./spiral.js";
+export type { AgentTurnEvent, SpiralReason, SpiralThresholds, SpiralDetectionResult } from "./spiral.js";
 export { CircuitBreaker } from "./circuit-breaker.js";
 export type { CircuitState, CircuitBreakerOptions } from "./circuit-breaker.js";
 export { classifyResponseFailure, shouldEscalateResponse } from "./refusal.js";

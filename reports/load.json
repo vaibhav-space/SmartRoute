@@ -1,0 +1,14 @@
+{
+  "test": "Loopback HTTP, fixed primary 429, in-process mock fallback",
+  "node": "v26.4.0",
+  "cpu": "Apple M5",
+  "concurrency": 10,
+  "requests": 1000,
+  "errors": 0,
+  "rejected": 3,
+  "recovered": 3,
+  "rps": 4216,
+  "p50ms": 2.2902090000000044,
+  "p95ms": 3.4721250000000055,
+  "p99ms": 11.260750000000002
+}

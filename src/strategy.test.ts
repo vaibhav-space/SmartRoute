@@ -1,3 +1,4 @@
+import { DEFAULT_MODEL_CAPABILITIES } from "./model-capabilities.js";
 import { describe, expect, it } from "vitest";
 
 import { RulesStrategy, getStrategy, registerStrategy } from "./strategy.js";
@@ -72,7 +73,7 @@ describe("RulesStrategy", () => {
     const strategy = new RulesStrategy();
     const decision = strategy.route("hello", undefined, 100, {
       ...baseOptions,
-      requiresStructuredOutput: true,
+      requiresStructuredOutput: true, modelCapabilities: Object.fromEntries(Object.entries(DEFAULT_MODEL_CAPABILITIES).map(([id,m]) => [id, {...m, supportsStructuredOutput: m.supportsTools}])),
     });
 
     expect(decision.tier).toBe("MEDIUM");
