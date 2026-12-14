@@ -525,3 +525,38 @@ test("never silently ignore sampling controls or conflicting limits", async (t) 
     assert.equal((await ask(bad)).status, 400);
   assert.equal((await ask({}, { origin: "https://example.org" })).status, 403);
 });
+for (const learning of ["active", "shadow"])
+  test(learning + " outcomes change only eligible decisions with evidence", async (t) => {
+    const cfg = providers(
+      {
+        targets: [meta, remote],
+        clients: [
+          { keyEnv: "A", allow: ["desk", "cloud"], budgetMicros: 10000, learning, minimum: 2 },
+          { keyEnv: "B", allow: ["desk", "cloud"], budgetMicros: 10000, learning },
+        ],
+      },
+      { A: "first", B: "second" },
+    );
+    const { ask, client } = await setup(t, {
+      ...cfg,
+      send: () => usageReply({ prompt_tokens: 20, completion_tokens: 5 }),
+    });
+    const preview = async (model = "auto") => (await ask({ model }, auth, "/route")).json();
+    const send = async (body, headers = auth) =>
+      fetch(client.baseURL + "/feedback", { headers, method: "POST", body: JSON.stringify(body) });
+    const before = await preview();
+    assert.equal(before.candidates[0], "desk");
+    for (const model of ["desk", "cloud", "desk", "cloud"]) {
+      const response = await ask({ model }, auth);
+      const rating = { traceId: response.headers.get("x-trace-id"), passed: model === "cloud" };
+      assert.equal((await send(rating, { authorization: "Bearer second" })).status, 404);
+      assert.equal((await send({ ...rating, model: "cloud" })).status, 400);
+      assert.equal((await send(rating)).status, 200);
+      assert.equal((await send(rating)).status, 409);
+    }
+    const after = await preview();
+    assert.equal(after.learning.suggested, "cloud");
+    assert.equal(after.candidates[0], learning === "active" ? "cloud" : "desk");
+    assert.deepEqual((await preview("local")).candidates, ["desk"]);
+    assert.equal((await preview("eco")).candidates[0], "desk");
+  });

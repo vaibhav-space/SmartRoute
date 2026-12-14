@@ -59,7 +59,9 @@ test(
           outputPrice: 2,
         },
       ],
-      clients: [{ keyEnv: "CLIENT", allow: ["a"], ledger: { url, account: "demo" } }],
+      clients: [
+        { keyEnv: "CLIENT", learning: "shadow", allow: ["a"], ledger: { url, account: "demo" } },
+      ],
     };
     const file = join(dir, "config.json");
     writeFileSync(file, JSON.stringify(config));
@@ -86,7 +88,17 @@ test(
     const others = await Promise.all(Array.from({ length: 32 }, (_, i) => ask(i % 2 ? a : b)));
     unlock();
     assert.ok(others.every((r) => r.status === 429));
-    assert.equal((await pending).status, 200);
+    const done = await pending;
+    assert.equal(done.status, 200);
+    const rate = () =>
+      fetch(a + "/feedback", {
+        headers,
+        method: "POST",
+        body: JSON.stringify({ traceId: done.headers.get("x-trace-id"), passed: true }),
+      });
+    assert.equal((await rate()).status, 200);
+    assert.equal((await rate()).status, 409);
+
     assert.equal((await budget(b)).spentMicros, 14);
     assert.equal(calls, 1);
     const port = coordinator.address().port;
@@ -95,6 +107,7 @@ test(
     assert.equal(calls, 1);
     await listen(ledger(options), port);
     assert.equal((await budget(a)).remainingMicros, 406);
+    assert.equal((await (await fetch(b + "/outcomes", { headers })).json()).rows[0].passed, 1);
     const id = randomUUID();
     const rpc = (op, amount) =>
       fetch(url, {

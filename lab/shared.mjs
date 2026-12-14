@@ -32,6 +32,12 @@ export function shared(spec, env) {
     }
   }
   return {
+    async outcomes() {
+      return (await rpc("outcomes")).rows;
+    },
+    feedback({ traceId, model, taskType }, passed) {
+      return rpc("feedback", traceId, { model, taskType, passed });
+    },
     async snapshot() {
       const r = await rpc("snapshot");
       if (!Number.isSafeInteger(r.remainingMicros) || r.remainingMicros < 0)

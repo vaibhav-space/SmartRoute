@@ -21,6 +21,8 @@ export type Client = {
   /** Process lifetime budget in millionths of a dollar. */
 
   cacheSeconds?: number;
+  learning?: "shadow" | "active";
+  minimum?: number;
 } & (
   | { budgetMicros: number; ledger?: never }
   | { ledger: { url: string; account: string; keyEnv?: string }; budgetMicros?: never }

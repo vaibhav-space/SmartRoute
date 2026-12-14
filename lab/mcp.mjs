@@ -60,6 +60,7 @@ export function start(flags) {
       chat,
       ["prompt"],
     ),
+    tool("get_outcomes", "Read aggregate task outcomes for the configured client."),
     tool("get_budget", "Read the authenticated client budget in microdollars."),
     tool("get_receipt", "Read metadata for a completed gateway request.", { traceId: trace }, [
       "traceId",
@@ -75,6 +76,16 @@ export function start(flags) {
         false,
       ),
     );
+  if (flags.includes("--allow-feedback"))
+    tools.push(
+      tool(
+        "rate_answer",
+        "Record an explicit application outcome once for this receipt. Only rate when the user or application provides the outcome.",
+        { traceId: trace, passed: { type: "boolean" } },
+        ["traceId", "passed"],
+        false,
+      ),
+    );
   const active = new Map();
   const send = (value) => process.stdout.write(JSON.stringify(value) + "\n");
   let initialized = false;
@@ -83,6 +94,13 @@ export function start(flags) {
     switch (name) {
       case "list_models":
         path = "/models";
+        break;
+      case "get_outcomes":
+        path = "/outcomes";
+        break;
+      case "rate_answer":
+        path = "/feedback";
+        body = args;
         break;
       case "get_budget":
         path = "/budget";

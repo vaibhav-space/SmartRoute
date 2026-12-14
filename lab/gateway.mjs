@@ -1,3 +1,4 @@
+import { learn, feedback } from "./outcomes.mjs";
 import { LedgerUnavailable } from "./shared.mjs";
 import { applyBudget } from "./accounts.mjs";
 import { relay, mockStream } from "./stream.mjs";
@@ -98,6 +99,18 @@ export function gateway({
     if (identify && !account)
       return json(res, 401, { error: { code: "invalid_client", message: "Client key required" } });
     const targets = account?.targets ?? allTargets;
+    if (req.method === "GET" && req.url === "/v1/outcomes") {
+      if (!account?.learning) return json(res, 404, { error: "learning_disabled" });
+      try {
+        return json(res, 200, {
+          mode: account.learning,
+          minimum: account.minimum,
+          rows: (await account.outcomes()).filter((row) => targets.some((t) => t.id === row.model)),
+        });
+      } catch {
+        return json(res, 503, { error: "ledger_unavailable" });
+      }
+    }
     if (req.method === "GET" && req.url.startsWith("/v1/receipts/")) {
       const saved = account?.receipt(req.url.slice("/v1/receipts/".length));
       res.setHeader("cache-control", "no-store");
@@ -137,7 +150,10 @@ export function gateway({
           ...targets.map((t) => t.id),
         ].map((id) => ({ id, object: "model", owned_by: "smartroute" })),
       });
-    if (req.method !== "POST" || !["/v1/chat/completions", "/v1/route"].includes(req.url))
+    if (
+      req.method !== "POST" ||
+      !["/v1/chat/completions", "/v1/route", "/v1/feedback"].includes(req.url)
+    )
       return json(res, 404, { error: "not_found" });
     const traceId = hex(16),
       start = performance.now(),
@@ -158,6 +174,7 @@ export function gateway({
         if (Buffer.byteLength(raw) > 16384) return json(res, 413, { error: "too_large" });
       }
       const body = JSON.parse(raw);
+      if (req.url === "/v1/feedback") return json(res, ...(await feedback(account, body)));
       if (!body || typeof body !== "object" || Array.isArray(body))
         return json(res, 400, { error: "invalid_request" });
       if (body.max_completion_tokens !== undefined) {
@@ -269,6 +286,7 @@ export function gateway({
         ...(body.temperature !== undefined ? { temperature: body.temperature } : {}),
         ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
       };
+      await learn(route, account, body.model);
       decision = route;
       if (check) route.check = name;
       const cacheHeader = req.headers["x-smartroute-cache"];
@@ -539,6 +557,7 @@ export function gateway({
           ms: Math.round(elapsed),
           cache: ticket?.state ?? "bypass",
           check: decision.check,
+          learning: decision.learning,
           strategy: decision.strategy,
           tier: decision.tier,
           taskType: decision.taskType,

@@ -20,7 +20,7 @@ export async function connect(url, key, flags = []) {
 test("official MCP client negotiates stdio, separates preview from paid tools and reads receipts", async (t) => {
   const server = gateway({
     identify: accounts(
-      [{ keyEnv: "KEY", allow: defaults.map((t) => t.id), budgetMicros: 5000 }],
+      [{ keyEnv: "KEY", allow: defaults.map((t) => t.id), budgetMicros: 5000, learning: "shadow" }],
       defaults,
       { KEY: "client" },
     ),
@@ -39,10 +39,14 @@ test("official MCP client negotiates stdio, separates preview from paid tools an
   const preview = await call(reader, "preview_route", { prompt: "hello" });
   assert.ok(preview.candidates.length);
   assert.equal((await call(reader, "get_budget")).attempts, 0);
-  const writer = await connect(url, "client", ["--allow-inference"]);
+  const writer = await connect(url, "client", ["--allow-inference", "--allow-feedback"]);
   t.after(() => writer.close());
   const { traceId } = await call(writer, "ask_model", { prompt: "hello" });
   const receipt = await call(reader, "get_receipt", { traceId });
   assert.equal(receipt.attempts.length, 1);
+  await assert.rejects(reader.callTool({ name: "rate_answer", arguments: { traceId, passed: true } }));
+  assert.ok((await call(writer, "rate_answer", { traceId, passed: true })).accepted);
+  assert.equal((await call(reader, "get_outcomes")).rows[0].samples, 1);
+
   assert.equal((await call(reader, "get_budget")).spentMicros, receipt.spentMicros);
 });

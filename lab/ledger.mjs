@@ -17,6 +17,8 @@ export function ledger({ path, token, limits }) {
     throw Error("Expected ledger path, token and limits in microdollars");
   const db = new DatabaseSync(path);
   db.exec(`PRAGMA busy_timeout=3000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
+ CREATE TABLE IF NOT EXISTS outcomes(account TEXT,trace TEXT,model TEXT,task TEXT,passed INTEGER,PRIMARY KEY(account,trace));
+ CREATE INDEX IF NOT EXISTS outcomes_by_task ON outcomes(account,task,model,passed);
  CREATE TABLE IF NOT EXISTS attempts(account TEXT,id TEXT,reserve INTEGER NOT NULL,charge INTEGER,known INTEGER,PRIMARY KEY(account,id));
  CREATE TABLE IF NOT EXISTS balances(account TEXT PRIMARY KEY,attempts INTEGER DEFAULT 0,spentMicros INTEGER DEFAULT 0,reservedMicros INTEGER DEFAULT 0,unknownUsage INTEGER DEFAULT 0,overruns INTEGER DEFAULT 0);
  CREATE TRIGGER IF NOT EXISTS hold AFTER INSERT ON attempts BEGIN
@@ -33,8 +35,28 @@ export function ledger({ path, token, limits }) {
   );
   const insert = db.prepare("INSERT INTO attempts(account,id,reserve) VALUES(?,?,?)");
   const update = db.prepare("UPDATE attempts SET charge=?,known=? WHERE account=? AND id=?");
+  const rate = db.prepare(
+    "INSERT OR IGNORE INTO outcomes(account,trace,model,task,passed) VALUES (?,?,?,?,?)",
+  );
+  const read = db.prepare(
+    "SELECT model,task as taskType,count(*) samples,sum(passed) passed FROM outcomes WHERE account=? GROUP BY task,model ORDER BY task,model",
+  );
   function run({ account, op, id, amount }) {
     if (typeof account !== "string" || !Object.hasOwn(limits, account)) throw Error();
+    if (op === "outcomes") return { rows: read.all(account) };
+    if (op === "feedback") {
+      if (
+        !/^[a-f0-9]{32}$/.test(id) ||
+        typeof amount?.passed !== "boolean" ||
+        typeof amount.model !== "string" ||
+        typeof amount.taskType !== "string"
+      )
+        throw Error();
+      return {
+        accepted:
+          rate.run(account, id, amount.model, amount.taskType, Number(amount.passed)).changes === 1,
+      };
+    }
     const limitMicros = limits[account];
     const summary = totals.get(account) ?? {
       attempts: 0,
