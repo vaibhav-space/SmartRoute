@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 const [cmd, ...args] = process.argv.slice(2);
-if (cmd === "discover") {
+if (cmd === "mcp") {
+  (await import("../lab/mcp.mjs")).start(args);
+} else if (cmd === "discover") {
   await (await import("../lab/discover.mjs")).command(args);
 } else if (cmd === "ledger") {
   (await import("../lab/ledger.mjs")).start(args[0]);

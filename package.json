@@ -38,7 +38,7 @@
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm test && npm run build && node --test tests/integration.mjs tests/sql.mjs tests/gateway.mjs tests/cluster.mjs tests/discovery.mjs",
+    "check": "npm run typecheck && npm test && npm run build && node --test tests/integration.mjs tests/sql.mjs tests/gateway.mjs tests/cluster.mjs tests/discovery.mjs tests/mcp.mjs",
     "prepublishOnly": "npm run check",
     "probe:profiles": "node scripts/probe-model-profiles.mjs",
     "sync:capabilities": "node scripts/sync-model-capabilities.mjs",
@@ -67,6 +67,7 @@
     "node": ">=20.19.0"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/node": "^20.19.43",
     "openai": "^6.49.0",
     "playwright-core": "^1.55.0",
