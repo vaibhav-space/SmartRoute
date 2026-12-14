@@ -6,9 +6,9 @@
 
 **An OpenAI-compatible gateway for applications that can check a model's work.** Start with the lowest estimated cost, validate the answer in your own code, and try a second eligible model if needed. Inspect every attempt through one request receipt.
 
-[Download the interactive demo](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html) · [Watch the SQL walkthrough](showcase/smartroute.mp4) · [Gateway guide](GATEWAY.md) · [TypeScript API](LIBRARY.md)
+[Download the offline landing page and demo](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html) · [Watch the SQL walkthrough](showcase/smartroute.mp4) · [Gateway guide](GATEWAY.md) · [TypeScript API](LIBRARY.md)
 
-[![A recorded Gemini 503 followed by a verified answer from the second model](assets/home.png)](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html)
+[![SmartRoute landing page with local and hosted model routing](assets/home.png)](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html)
 
 ## Follow a real request
 

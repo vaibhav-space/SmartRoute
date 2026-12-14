@@ -15,7 +15,25 @@ try {
     JSON.parse(await page.locator("#recording").textContent()),
     JSON.parse(readFileSync("reports/live.json")),
   );
-  for (const width of [1440, 900, 390, 320]) {
+  await page.setViewportSize({ width: 1440, height: 770 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.screenshot({ path: "/tmp/sr-landing.png", animations: "disabled" });
+  await page.locator('header a[href="#start"]').click();
+  assert.equal(new URL(page.url()).hash, "#start");
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (value) => (window.copied = value) },
+    }),
+  );
+  await page.click("#copy");
+  assert.equal(
+    await page.evaluate(() => window.copied),
+    "git clone https://github.com/vaibhav-space/SmartRoute.git\ncd SmartRoute\nnpm ci\nnpm run fleet",
+  );
+  await page.locator('header a[href="#demo"]').click();
+  assert.equal(new URL(page.url()).hash, "#demo");
+  assert.equal(await page.locator("nav").count(), 1);
+  for (const width of [1440, 1024, 900, 801, 390, 320]) {
     await page.setViewportSize({ width, height: 960 });
     for (const i of [0, 1, 2]) {
       await page.locator("#tabs button").nth(i).click();
@@ -24,7 +42,6 @@ try {
         ["Recovered and verified", "Verified on first attempt", "Answer withheld"][i],
       );
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-      if (i === 0 && width === 1440) await page.screenshot({ path: "/tmp/srhome.png" });
     }
   }
   await page.click("summary");
