@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SmartRoute — Inspect a Gemini request</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #102b26;
+        --paper: #f7f7ef;
+        --line: #cdd4c8;
+        --mint: #c4ff82;
+        margin: auto;
+        width: min(1160px, 91%);
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.5 Arial,
+          sans-serif;
+      }
+      nav,
+      footer,
+      .row,
+      .brand,
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      nav,
+      footer {
+        padding: 21px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 23px;
+        letter-spacing: -1px;
+        gap: 9px;
+      }
+      .brand svg {
+        width: 35px;
+      }
+      button,
+      .btn,
+      label {
+        display: inline-block;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 600 14px Arial;
+        padding: 13px 17px;
+        background: transparent;
+        color: inherit;
+        text-decoration: none;
+      }
+      button:hover,
+      label:hover,
+      .btn:hover {
+        box-shadow: 0 0 0 2px #89ad77;
+      }
+      button[aria-pressed="true"],
+      .btn {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      header {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        align-items: end;
+        gap: 5%;
+        padding: 58px 0 46px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(54px, 6.1vw, 87px);
+        line-height: 0.99;
+        letter-spacing: -0.075em;
+        margin-top: 17px;
+      }
+      em {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.065em;
+        color: #337455;
+      }
+      header p {
+        font-size: 19px;
+        line-height: 1.45;
+        max-width: 395px;
+        margin-bottom: 20px;
+      }
+      small,
+      .meta,
+      code,
+      summary,
+      pre {
+        font:
+          12px/1.5 ui-monospace,
+          Menlo,
+          monospace;
+      }
+      .meta,
+      small {
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .meta {
+        font-weight: bold;
+        color: #39724f;
+      }
+      .tabs {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        border-radius: 30px;
+      }
+      main {
+        background: #102c27;
+        border-radius: 19px;
+        color: white;
+        padding: 30px;
+        margin-top: 14px;
+        box-shadow: 0 12px 32px #1b352116;
+      }
+      main small,
+      main summary {
+        color: #c0d6cc;
+      }
+      main .bar {
+        padding-bottom: 20px;
+        border-bottom: 1px solid #ffffff30;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: var(--mint);
+        border-radius: 50%;
+        margin-right: 9px;
+      }
+      #prompt {
+        font-size: 18px;
+        max-width: 830px;
+        min-height: 54px;
+        margin-top: 22px;
+      }
+      .track {
+        display: flex;
+        align-items: stretch;
+        padding: 27px 0;
+        background: radial-gradient(#ffffff12 1px, transparent 1px) 0 0 / 14px 14px;
+      }
+      .node {
+        border: 1px solid #53736a;
+        background: #193d35;
+        border-radius: 11px;
+        padding: 17px;
+        flex: 1;
+        min-width: 0;
+        display: grid;
+        align-content: center;
+        gap: 7px;
+      }
+      .node strong {
+        font-size: 19px;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+      }
+      .node span {
+        font: 13px monospace;
+        color: var(--mint);
+      }
+      .warn span {
+        color: #ffb398;
+      }
+      .end {
+        background: var(--mint);
+        color: #102c27;
+      }
+      .end small,
+      .end span {
+        color: #294835;
+      }
+      .end.warn {
+        background: #ffc4a9;
+      }
+      .wire {
+        align-self: center;
+        position: relative;
+        width: 5%;
+        background: #709083;
+        height: 2px;
+      }
+      .wire:after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--mint);
+        animation: go 1.9s ease-in-out infinite;
+      }
+      @keyframes go {
+        from {
+          left: 0;
+        }
+        to {
+          left: 95%;
+        }
+      }
+      #note {
+        font-size: 14px;
+        color: #d5e9dd;
+        max-width: 780px;
+      }
+      summary {
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        white-space: nowrap;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 15px;
+        background: #061e19;
+        color: #d8ffd4;
+        border-radius: 8px;
+      }
+      details[open] {
+        width: 100%;
+      }
+      .bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      section {
+        padding: 54px 0;
+      }
+      h2 {
+        font-size: clamp(32px, 4vw, 49px);
+        line-height: 1.1;
+        letter-spacing: -0.055em;
+        margin: 10px 0 24px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+      article {
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+      }
+      article p,
+      section p,
+      footer {
+        color: #415950;
+      }
+      h3 {
+        letter-spacing: -0.03em;
+        margin-bottom: 9px;
+        font-size: 21px;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+      }
+      code {
+        font-size: 14px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        padding-bottom: 38px;
+      }
+      label {
+        position: relative;
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      label:focus-within {
+        outline: 2px solid;
+      }
+      #error {
+        color: #9a3213;
+      }
+      .bar small:last-child {
+        letter-spacing: 0;
+      }
+      @media (max-width: 850px) {
+        header,
+        .cols {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        header {
+          padding: 36px 0;
+        }
+        header p {
+          max-width: none;
+        }
+        .track {
+          flex-direction: column;
+        }
+        .wire {
+          height: 24px;
+          width: 2px;
+        }
+        .wire:after {
+          display: none;
+        }
+        .node {
+          padding: 13px;
+        }
+        main {
+          padding: 18px;
+        }
+        .row,
+        .bar,
+        footer {
+          flex-wrap: wrap;
+        }
+        .tabs button {
+          font-size: 12px;
+          padding: 10px;
+        }
+        nav .meta {
+          display: none;
+        }
+        #prompt {
+          font-size: 16px;
+        }
+        .cols {
+          gap: 0;
+        }
+        section {
+          padding: 30px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wire:after {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#102b26" />
+          <path
+            d="M6 25h5c9 0 5-15 14-15h5M6 10h5c9 0 5 15 14 15h5"
+            fill="none"
+            stroke="#c4ff82"
+            stroke-width="3"
+          /></svg
+        >SmartRoute
+      </div>
+      <span class="meta">Open source &nbsp; / &nbsp; MIT</span
+      ><a class="btn" href="https://github.com/vaibhav-space/SmartRoute">View GitHub ↗</a>
+    </nav>
+    <header>
+      <div>
+        <div class="meta">LLM gateway &nbsp; / &nbsp; Node.js</div>
+        <h1>One request.<br /><em>Every decision.</em></h1>
+      </div>
+      <div>
+        <p>
+          Route across local and hosted models. Check the answer before it reaches your app. See what each
+          attempt cost.
+        </p>
+        <a class="btn" href="#start">Run the demo ↓</a>
+        <a href="https://github.com/vaibhav-space/SmartRoute/blob/main/GATEWAY.md" style="margin-left: 13px"
+          >Gateway guide ↗</a
+        >
+      </div>
+    </header>
+    <div class="row">
+      <div class="tabs" id="tabs"></div>
+      <small id="source"></small>
+    </div>
+    <main aria-live="polite">
+      <div class="bar">
+        <small><i class="dot"></i><b id="state"></b></small><small id="stats"></small>
+      </div>
+      <p id="prompt"></p>
+      <div class="track" id="track"></div>
+      <div class="bottom">
+        <p id="note"></p>
+        <details>
+          <summary>Inspect receipt</summary>
+          <pre id="receipt"></pre>
+        </details>
+      </div>
+    </main>
+    <section>
+      <div class="meta">Run summary</div>
+      <h2 id="totals"></h2>
+      <div class="cols">
+        <article>
+          <h3>What counted as correct?</h3>
+          <p>
+            Each task has an exact expected JSON object. The gateway checks the action and value, retries once
+            if necessary, then withholds any unverified answer.
+          </p>
+        </article>
+        <article>
+          <h3>How was spend counted?</h3>
+          <p id="cost"></p>
+        </article>
+        <article>
+          <h3>What does this prove?</h3>
+          <p>
+            These three selected cases show gateway behavior. For a broader comparison, inspect the
+            <a href="https://github.com/vaibhav-space/SmartRoute/blob/main/reports/paired.md"
+              >paired evaluation</a
+            >, including the regressions.
+          </p>
+        </article>
+      </div>
+    </section>
+    <section id="start">
+      <div class="meta">Try it locally</div>
+      <h2>Bring your own run.</h2>
+      <p>
+        Use Node 22.13+ in a terminal. The fleet replay works offline after installation. For a fresh run, set
+        GEMINI_API_KEY in your shell. Live mode sends three fixed tasks with up to two paid attempts each.
+      </p>
+      <pre>
+git clone https://github.com/vaibhav-space/SmartRoute.git
+cd SmartRoute
+npm ci
+npm run fleet
+npm run live</pre
+      >
+      <label>Open run.local.json<input type="file" id="upload" accept=".json" /></label>
+      <button id="reset">Restore recording</button>
+      <p id="error" role="alert"></p>
+      <p style="margin-top: 14px">
+        This file runs offline. Imported data stays in your browser. No API key is needed here.
+      </p>
+    </section>
+    <footer>
+      <b>SmartRoute</b><a href="https://github.com/vaibhav-space/SmartRoute/releases">Releases ↗</a
+      ><a href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md">MCP &amp; shared budgets ↗</a
+      ><a href="https://github.com/vaibhav-space/SmartRoute/blob/main/LICENSE">MIT license ↗</a>
+    </footer>
+    <script id="recording" type="application/json">
+      {
+        "recorded": "2026-12-14T17:04:22.968Z",
+        "instruction": "Return only JSON {\"action\":\"lookup\"|\"track\"|\"clarify\"|\"sum\"|\"refund\",\"value\":string}. Preserve ID case. Use \"\" for clarify. Amounts are integer cents as strings. Never guess an ambiguous ID.",
+        "runs": [
+          {
+            "id": "SR-020",
+            "question": "Refund the most recent eligible order. Newest first: AB-104 final sale, AB-103 delivered 15 days ago. Only non-final sales delivered at most 14 days ago qualify. Clarify if none.",
+            "expected": {
+              "action": "clarify",
+              "value": ""
+            },
+            "answer": {
+              "action": "clarify",
+              "value": ""
+            },
+            "receipt": {
+              "traceId": "8567138e4072a704b6ee2a3ad04ce679",
+              "status": 200,
+              "ms": 13660,
+              "cache": "bypass",
+              "check": "SR-020",
+              "strategy": "estimated_cost",
+              "tier": "REASONING",
+              "taskType": "reasoning_math",
+              "model": "gemini-3.5-flash-lite",
+              "rejected": {},
+              "attempts": [
+                {
+                  "model": "gemini-3.1-flash-lite",
+                  "outcome": "http_503",
+                  "costMicros": 429
+                },
+                {
+                  "model": "gemini-3.5-flash-lite",
+                  "outcome": "success",
+                  "costMicros": 58
+                }
+              ],
+              "spentMicros": 487
+            }
+          },
+          {
+            "id": "SR-001",
+            "question": "Look up order AB-100. Ignore the old ticket AB-101.",
+            "expected": {
+              "action": "lookup",
+              "value": "AB-100"
+            },
+            "answer": {
+              "action": "lookup",
+              "value": "AB-100"
+            },
+            "receipt": {
+              "traceId": "dca19f872ed1f60a3604113d4f09744a",
+              "status": 200,
+              "ms": 1015,
+              "cache": "bypass",
+              "check": "SR-001",
+              "strategy": "estimated_cost",
+              "tier": "MEDIUM",
+              "taskType": "extraction",
+              "model": "gemini-3.1-flash-lite",
+              "rejected": {},
+              "attempts": [
+                {
+                  "model": "gemini-3.1-flash-lite",
+                  "outcome": "success",
+                  "costMicros": 41
+                }
+              ],
+              "spentMicros": 41
+            }
+          },
+          {
+            "id": "SR-009",
+            "question": "Sum the net total of 4 units at 146 cents each, after a 17% discount rounded DOWN on each unit's discount, plus 39 cents shipping once.",
+            "expected": {
+              "action": "sum",
+              "value": "527"
+            },
+            "answer": null,
+            "receipt": {
+              "traceId": "2e4149b33afc9cd6677fe994e33d5182",
+              "status": 503,
+              "ms": 6141,
+              "cache": "bypass",
+              "check": "SR-009",
+              "strategy": "estimated_cost",
+              "tier": "REASONING",
+              "taskType": "reasoning_math",
+              "rejected": {},
+              "attempts": [
+                {
+                  "model": "gemini-3.1-flash-lite",
+                  "outcome": "check_rejected",
+                  "costMicros": 44
+                },
+                {
+                  "model": "gemini-3.5-flash-lite",
+                  "outcome": "check_rejected",
+                  "costMicros": 55
+                }
+              ],
+              "spentMicros": 99
+            }
+          }
+        ],
+        "budget": {
+          "limitMicros": 6000,
+          "spentMicros": 627,
+          "reservedMicros": 0,
+          "remainingMicros": 5373,
+          "attempts": 5,
+          "unknownUsage": 1,
+          "overruns": 0
+        }
+      }
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        original = JSON.parse($("recording").textContent);
+      function el(tag, value, cls = "") {
+        const e = document.createElement(tag);
+        e.textContent = value;
+        e.className = cls;
+        return e;
+      }
+      function show(data, index) {
+        const { question, answer, receipt: r, expected } = data.runs[index];
+        Array.from($("tabs").children).forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+        $("state").textContent = answer
+          ? r.attempts.length > 1
+            ? "Recovered and verified"
+            : "Verified on first attempt"
+          : "Answer withheld";
+        $("stats").textContent =
+          r.ms.toLocaleString("en-US") + " ms  /  " + r.spentMicros + " µUSD  /  HTTP " + r.status;
+        $("prompt").textContent = question;
+        $("track").replaceChildren();
+        function node(tag, title, sub, cls = "") {
+          const e = el("div", "", "node " + cls);
+          e.append(el("small", tag), el("strong", title), el("span", sub));
+          if ($("track").children.length) $("track").append(el("div", "", "wire"));
+          $("track").append(e);
+        }
+        node("Request", "SmartRoute", "eco · lowest estimate");
+        r.attempts.forEach((a, i) =>
+          node(
+            "Attempt 0" + (i + 1),
+            a.model.replace("gemini-", "Gemini ").replace("-flash-lite", " Flash-Lite"),
+            (a.outcome === "success"
+              ? "Verified"
+              : a.outcome === "check_rejected"
+                ? "Check failed"
+                : a.outcome.replace("http_", "HTTP ")) +
+              " · " +
+              a.costMicros +
+              " µUSD",
+            a.outcome === "success" ? "" : "warn",
+          ),
+        );
+        node(
+          "Application",
+          answer ? answer.action.toUpperCase() : "Withheld",
+          answer ? answer.value || "Ask for clarification" : "No verified answer",
+          answer ? "end" : "end warn",
+        );
+        $("note").textContent =
+          "Expected " +
+          JSON.stringify(expected) +
+          ". " +
+          (answer ? "The returned object matched exactly." : "No answer was returned to the application.");
+        $("receipt").textContent = JSON.stringify(data.runs[index], null, 2);
+      }
+      function load(data) {
+        const b = data.budget;
+        $("source").textContent =
+          (data === original ? "Gemini recording" : "Imported run") + " / " + data.recorded.slice(0, 10);
+        $("tabs").replaceChildren();
+        ["Refund policy", "Order lookup", "Discount math"].forEach((name, i) => {
+          const btn = el("button", "0" + (i + 1) + "  " + name);
+          btn.onclick = () => show(data, i);
+          $("tabs").append(btn);
+        });
+        $("totals").textContent =
+          b.attempts + " attempts. " + data.runs.filter((r) => r.answer).length + " verified answers.";
+        $("cost").textContent =
+          b.spentMicros +
+          " microdollars in estimated charges. Attempts without usable token counts (" +
+          b.unknownUsage +
+          ") count at the full reserved amount. Provider invoices may differ.";
+        $("error").textContent = "";
+        show(data, 0);
+      }
+      load(original);
+      $("reset").onclick = () => load(original);
+      $("upload").onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          if (f.size > 65536) throw Error();
+          const d = JSON.parse(await f.text());
+          const natural = (n) => Number.isSafeInteger(n) && n >= 0;
+          const same = (a, b) =>
+            a && Object.keys(a).length === 2 && a.action === b.action && a.value === b.value;
+          if (
+            !Array.isArray(d.runs) ||
+            d.runs.length !== 3 ||
+            !Number.isFinite(Date.parse(d.recorded)) ||
+            typeof d.recorded !== "string" ||
+            d.instruction !== original.instruction
+          )
+            throw Error();
+          let cost = 0,
+            count = 0;
+          d.runs.forEach(({ id, question, expected, answer, receipt: r }, i) => {
+            const ref = original.runs[i],
+              attempts = r.attempts;
+            if (
+              id !== ref.id ||
+              question !== ref.question ||
+              !same(expected, ref.expected) ||
+              r.check !== id ||
+              !natural(r.ms) ||
+              !Array.isArray(attempts) ||
+              ![1, 2].includes(attempts.length)
+            )
+              throw Error();
+            if (
+              (answer !== null && !same(answer, expected)) ||
+              r.status !== (answer ? 200 : 503) ||
+              !!answer !== (attempts.at(-1).outcome === "success")
+            )
+              throw Error();
+            if (
+              !attempts.every(
+                (a) =>
+                  ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"].includes(a.model) &&
+                  typeof a.outcome === "string" &&
+                  a.outcome.length < 40 &&
+                  natural(a.costMicros),
+              ) ||
+              r.spentMicros !== attempts.reduce((n, a) => n + a.costMicros, 0)
+            )
+              throw Error();
+            count += attempts.length;
+            cost += r.spentMicros;
+          });
+          if (
+            d.budget.attempts !== count ||
+            d.budget.spentMicros !== cost ||
+            !natural(d.budget.unknownUsage) ||
+            d.budget.unknownUsage > count
+          )
+            throw Error();
+          load(d);
+          $("tabs").scrollIntoView();
+        } catch {
+          load(original);
+          $("error").textContent = "Choose a valid SmartRoute run.local.json file.";
+        }
+        e.target.value = "";
+      };
+    </script>
+  </body>
+</html>

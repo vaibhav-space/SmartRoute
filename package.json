@@ -33,7 +33,8 @@
     "SQL_REPLAY.md",
     "GATEWAY.md",
     "examples",
-    "FLEET.md"
+    "FLEET.md",
+    "index.html"
   ],
   "scripts": {
     "build": "tsup",
@@ -49,7 +50,8 @@
     "sql": "node bin/smartroute.mjs sql reports/sql",
     "showcase": "node showcase/render.mjs",
     "fleet": "node examples/fleet.mjs",
-    "live": "node examples/live.mjs"
+    "live": "node examples/live.mjs",
+    "test:home": "node tests/home.mjs"
   },
   "keywords": [
     "llm",
