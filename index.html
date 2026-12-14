@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SmartRoute — Open-source LLM gateway</title>
+    <meta
+      name="description"
+      content="Route local and hosted LLMs, verify model answers and control spending across gateways. Explore real Gemini requests offline."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        --blue: #224ef5;
+        --ink: #111625;
+        --muted: #535e71;
+        --line: #dfe3eb;
+        --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        scroll-padding-top: 30px;
+      }
+      body {
+        margin: 0;
+        background: #fcfcfe;
+        color: var(--ink);
+        font:
+          16px/1.55 Arial,
+          Helvetica,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap,
+      nav,
+      header,
+      footer {
+        width: min(1180px, 89%);
+        margin: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--blue);
+      }
+      svg {
+        display: block;
+      }
+      nav,
+      .brand,
+      .links,
+      .btn,
+      .actions,
+      .row,
+      .bar,
+      .integrations,
+      .integrations b,
+      footer,
+      .bottom,
+      .tabs,
+      .copybar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      nav,
+      .row,
+      .bar,
+      .integrations,
+      footer,
+      .bottom,
+      .copybar {
+        justify-content: space-between;
+      }
+      nav {
+        height: 82px;
+      }
+      .brand {
+        gap: 10px;
+        font-size: 24px;
+        letter-spacing: -1.3px;
+        font-weight: 700;
+      }
+      .brand svg {
+        width: 36px;
+      }
+      .links {
+        gap: 34px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #3e4659;
+      }
+      button,
+      .btn,
+      label {
+        cursor: pointer;
+        border-radius: 9px;
+        border: 1px solid #d4d9e3;
+        padding: 13px 19px;
+        background: white;
+        color: var(--ink);
+        font: 600 14px/1.35 Arial;
+        box-shadow: 0 2px 3px #141b2b08;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .btn {
+        justify-content: center;
+        gap: 10px;
+      }
+      button:hover,
+      label:hover,
+      .btn:hover {
+        background: #f0f4ff;
+        border-color: #9ab2ff;
+        color: #183cbe;
+      }
+      .primary,
+      .primary:visited {
+        background: var(--blue);
+        border-color: #1744ef;
+        color: white;
+        box-shadow:
+          0 4px 10px #2451fb26,
+          inset 0 1px 0 #ffffff4a;
+      }
+      .primary:hover {
+        background: #173cd5;
+        color: white;
+      }
+      nav .btn {
+        padding: 10px 16px;
+      }
+      .rule {
+        border-block: 1px solid var(--line);
+      }
+      header {
+        display: grid;
+        grid-template-columns: 49% 51%;
+        align-items: center;
+        padding: 48px 0 54px;
+      }
+      .badge,
+      small,
+      .meta,
+      pre,
+      summary,
+      .source,
+      .node span,
+      .copybar,
+      .sub {
+        font: 12px/1.55 var(--mono);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #d6def7;
+        border-radius: 24px;
+        padding: 5px 12px;
+        background: #f2f5ff;
+        color: #2043be;
+        gap: 10px;
+      }
+      .badge i,
+      .dot {
+        height: 7px;
+        width: 7px;
+        background: var(--blue);
+        border-radius: 50%;
+        display: inline-block;
+      }
+      h1 {
+        font-size: clamp(54px, 5.52vw, 76px);
+        line-height: 1.035;
+        letter-spacing: -0.072em;
+        margin: 25px 0 22px;
+      }
+      h1 span {
+        color: var(--blue);
+      }
+      header p {
+        color: var(--muted);
+        max-width: 495px;
+        font-size: clamp(17px, 1.45vw, 20px);
+        letter-spacing: -0.02em;
+        line-height: 1.55;
+      }
+      .actions {
+        margin: 30px 0 20px;
+        flex-wrap: wrap;
+      }
+      .actions .btn {
+        padding: 15px 22px;
+        font-size: 15px;
+      }
+      .sub {
+        color: #626979;
+      }
+      .art {
+        width: 106%;
+        margin-left: -2%;
+      }
+      .rail {
+        stroke: #abb8d4;
+        stroke-width: 1.5;
+        fill: none;
+      }
+      .flow {
+        stroke: var(--blue);
+        stroke-width: 2.5;
+        fill: none;
+        stroke-dasharray: 14 180;
+        animation: route 4s linear infinite;
+      }
+      @keyframes route {
+        to {
+          stroke-dashoffset: -388;
+        }
+      }
+      .integrations {
+        min-height: 100px;
+        gap: 20px;
+        flex-wrap: wrap;
+        color: #434b5d;
+        padding: 24px 0;
+      }
+      .integrations b {
+        font-size: 20px;
+        letter-spacing: -0.8px;
+        gap: 9px;
+      }
+      .integrations svg {
+        width: 25px;
+        height: 25px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .meta,
+      small {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .meta {
+        color: var(--blue);
+        font-weight: 600;
+      }
+      .integrations small,
+      #source {
+        color: #606a7e;
+        font-size: 11px;
+      }
+      section {
+        padding: 80px 0;
+      }
+      h2 {
+        font-size: clamp(36px, 3.7vw, 52px);
+        line-height: 1.1;
+        letter-spacing: -0.062em;
+        margin: 14px 0 22px;
+      }
+      section p,
+      article p {
+        color: var(--muted);
+      }
+      .intro {
+        max-width: 635px;
+        font-size: 18px;
+      }
+      .row {
+        margin: 32px 0 14px;
+        flex-wrap: wrap;
+      }
+      .tabs {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        border-radius: 30px;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .viewer {
+        background: #101728;
+        color: white;
+        padding: 30px;
+        border-radius: 17px;
+        box-shadow: 0 15px 35px #16215415;
+      }
+      .viewer small,
+      .viewer summary {
+        color: #b9c6e3;
+      }
+      .bar {
+        padding-bottom: 20px;
+        border-bottom: 1px solid #ffffff30;
+      }
+      .dot {
+        background: #84efc9;
+        margin-right: 9px;
+      }
+      #prompt {
+        font-size: 18px;
+        max-width: 850px;
+        min-height: 54px;
+        margin-top: 22px;
+        color: white;
+      }
+      .track {
+        display: flex;
+        align-items: stretch;
+        padding: 27px 0;
+        background: radial-gradient(#ffffff18 1px, transparent 1px) 0 0/14px 14px;
+      }
+      .node {
+        border: 1px solid #475577;
+        background: #1c2842;
+        border-radius: 11px;
+        padding: 17px;
+        flex: 1;
+        min-width: 0;
+        display: grid;
+        align-content: center;
+        gap: 7px;
+      }
+      .node strong {
+        font-size: 19px;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+      }
+      .node span {
+        font-size: 13px;
+        color: #99f8d5;
+      }
+      .warn span {
+        color: #ffb398;
+      }
+      .end {
+        background: #b9f4de;
+        color: #122b28;
+      }
+      .end small,
+      .end span {
+        color: #214835;
+      }
+      .end.warn {
+        background: #ffc4a9;
+      }
+      .wire {
+        align-self: center;
+        width: 4%;
+        height: 2px;
+        background: #a7bdfb;
+      }
+      #note {
+        font-size: 14px;
+        color: #d5deff;
+      }
+      summary {
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        white-space: nowrap;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 20px;
+        background: #101728;
+        color: #ebf0ff;
+        border-radius: 10px;
+      }
+      details[open] {
+        width: 100%;
+      }
+      .bottom {
+        flex-wrap: wrap;
+      }
+      .runinfo {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 20px;
+      }
+      .runinfo p {
+        font-size: 14px;
+      }
+      .runinfo h3 {
+        margin: 0 0 5px;
+      }
+      .tint {
+        background: #f2f5fc;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 34px;
+      }
+      article {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 28px;
+        border-radius: 15px;
+      }
+      h3 {
+        font-size: 21px;
+        letter-spacing: -0.04em;
+        line-height: 1.25;
+        margin: 20px 0 12px;
+      }
+      article svg {
+        height: 36px;
+        width: 36px;
+        stroke: var(--blue);
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      article a,
+      .textlink {
+        display: inline-block;
+        color: #244ce1;
+        font-size: 14px;
+        font-weight: bold;
+        margin-top: 20px;
+      }
+      article p {
+        font-size: 15px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8%;
+        align-items: center;
+      }
+      .chart {
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: white;
+      }
+      .chart .row {
+        margin: 20px 0 7px;
+        font-size: 14px;
+      }
+      .chart i {
+        height: 13px;
+        background: #b6c5e6;
+        border-radius: 3px;
+        display: block;
+      }
+      .chart p {
+        font-size: 13px;
+        margin-top: 22px;
+      }
+      .terminal {
+        background: #101728;
+        color: #e7eeff;
+        border-radius: 14px;
+        padding: 20px;
+        min-width: 0;
+      }
+      .terminal pre {
+        margin: 14px 0 0;
+        border-top: 1px solid #ffffff30;
+        border-radius: 0;
+        padding: 20px 0 0;
+        line-height: 2;
+        font-size: 13px;
+      }
+      .copybar button {
+        color: white;
+        border-color: #435070;
+        background: #253251;
+        padding: 7px 12px;
+      }
+      .terminal p {
+        font-size: 13px;
+        color: #c5d3ef;
+        margin-top: 18px;
+      }
+      label {
+        position: relative;
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      label:focus-within {
+        outline: 2px solid;
+      }
+      #error {
+        color: #9a3213;
+      }
+      footer {
+        padding: 32px 0;
+        font-size: 14px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      @media (max-width: 1000px) {
+        nav .links {
+          gap: 15px;
+        }
+        nav .links a:nth-child(3) {
+          display: none;
+        }
+        .integrations b {
+          font-size: 16px;
+        }
+        .integrations small {
+          display: none;
+        }
+        .actions {
+          gap: 8px;
+        }
+        .actions .btn {
+          padding: 13px;
+        }
+        h1 {
+          font-size: 5.65vw;
+        }
+        .cols {
+          gap: 10px;
+        }
+        article {
+          padding: 20px;
+        }
+        .split {
+          gap: 4%;
+        }
+      }
+      @media (max-width: 800px) {
+        nav {
+          height: 68px;
+        }
+        nav .links {
+          display: none;
+        }
+        header,
+        .cols,
+        .split,
+        .runinfo {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        header {
+          padding: 44px 0 8px;
+        }
+        h1 {
+          font-size: clamp(36px, 10.9vw, 68px);
+        }
+        .art {
+          max-width: 490px;
+          width: 100%;
+          margin: auto;
+        }
+        .integrations {
+          justify-content: center;
+          gap: 18px 30px;
+        }
+        .integrations b {
+          font-size: 15px;
+        }
+        .integrations svg {
+          width: 21px;
+        }
+        .track {
+          flex-direction: column;
+        }
+        .wire {
+          height: 21px;
+          width: 2px;
+        }
+        .node {
+          padding: 13px;
+        }
+        .viewer {
+          padding: 18px;
+        }
+        .bar {
+          flex-wrap: wrap;
+        }
+        .tabs button {
+          font-size: 12px;
+          padding: 10px;
+        }
+        #prompt {
+          font-size: 16px;
+        }
+        section {
+          padding: 48px 0;
+        }
+        .brand {
+          font-size: 21px;
+          gap: 6px;
+        }
+        .brand svg {
+          width: 32px;
+        }
+        nav .btn {
+          padding: 8px 11px;
+        }
+        .chart {
+          padding: 18px;
+        }
+        .sub {
+          font-size: 11px;
+        }
+        .actions .btn {
+          font-size: 14px;
+        }
+        .terminal pre {
+          font-size: 12px;
+        }
+        .links {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#" class="brand"
+        ><svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#224ef5" />
+          <path
+            d="M6 25h5c9 0 5-15 14-15h5M6 10h5c9 0 5 15 14 15h5"
+            fill="none"
+            stroke="white"
+            stroke-width="3.4"
+          /></svg
+        >SmartRoute</a
+      >
+      <div class="links">
+        <a href="#demo">Demo</a><a href="#features">Features</a><a href="#results">Evaluation</a
+        ><a href="https://github.com/vaibhav-space/SmartRoute/blob/main/GATEWAY.md">Docs ↗</a>
+      </div>
+      <a class="btn" href="https://github.com/vaibhav-space/SmartRoute"
+        ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 .4a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.22v3.3c0 .32.21.7.83.58A12 12 0 0 0 12 .4"
+          /></svg
+        >GitHub ↗</a
+      >
+    </nav>
+    <div class="rule">
+      <header>
+        <div>
+          <a class="badge" href="https://github.com/vaibhav-space/SmartRoute/releases"
+            ><i></i>Open-source LLM gateway ↗</a
+          >
+          <h1>One gateway.<br /><span>Verified answers.</span></h1>
+          <p>
+            Route requests across local and hosted AI models. Check each answer, retry when needed, and track
+            estimated spend per attempt.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#start">Get started <span aria-hidden="true">→</span></a
+            ><a href="#demo" class="btn"
+              ><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M3 2L14 8 3 14Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                /></svg
+              >Explore demo</a
+            >
+          </div>
+          <div class="sub">TypeScript · Node.js · Zero runtime dependencies</div>
+        </div>
+        <svg
+          class="art"
+          viewBox="0 0 620 470"
+          role="img"
+          aria-label="SmartRoute routes requests through model selection, verification and budget controls"
+        >
+          <defs>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="8" cy="8" r="1" fill="#bbc5de" />
+            </pattern>
+            <radialGradient id="fade">
+              <stop offset=".55" stop-color="white" />
+              <stop offset="1" stop-color="black" />
+            </radialGradient>
+            <mask id="edge"><ellipse cx="310" cy="235" rx="350" ry="260" fill="url(#fade)" /></mask>
+            <linearGradient id="blue" x2=".8" y2=".9">
+              <stop stop-color="#648cff" />
+              <stop offset=".52" stop-color="#315dfb" />
+              <stop offset="1" stop-color="#1535dc" />
+            </linearGradient>
+            <linearGradient id="metal">
+              <stop stop-color="#d1dcfb" />
+              <stop offset=".48" stop-color="#eef3ff" />
+              <stop offset=".52" stop-color="#acbee9" />
+              <stop offset="1" stop-color="#e0e8ff" />
+            </linearGradient>
+            <linearGradient id="glass" x2="1" y2=".4">
+              <stop stop-color="#fff" />
+              <stop offset="1" stop-color="#e4ecff" />
+            </linearGradient>
+            <filter id="blur" x="-40%" y="-50%" width="180%" height="220%">
+              <feGaussianBlur stdDeviation="13" />
+            </filter>
+            <path
+              id="tile"
+              d="M-151 -9L-17 -82Q0 -91 17 -82L151 -9Q169 0 151 9L17 82Q0 91 -17 82L-151 9Q-169 0 -151 -9Z"
+            />
+            <path id="side" d="M-160 0V20Q-160 25 -151 29L-17 102Q0 111 17 102L151 29Q160 25 160 20V0Z" />
+            <g id="plate" stroke="#8199db">
+              <use href="#side" fill="url(#metal)" />
+              <use href="#tile" fill="url(#glass)" />
+              <use href="#tile" transform="scale(.9)" fill="none" stroke="#c2d0f5" />
+              <path d="M-131 29l14 7m8 5 7 4" stroke="#3257fc" stroke-width="4" stroke-linecap="round" />
+              <path d="M104 44l36 -20" stroke="#6581c7" stroke-width="3" />
+            </g>
+            <g id="port">
+              <circle r="10" fill="#eef3ff" stroke="#bccaf8" />
+              <circle r="4" fill="#224ef5" />
+            </g>
+            <g id="rails">
+              <path
+                d="M42 103L122 146V178L220 232M12 215L88 256L135 230L198 265M62 366L173 306L220 330M558 90L466 140V173L400 210M607 224L516 274L474 251L413 285M566 365L488 323L450 344L390 311"
+              />
+            </g>
+          </defs>
+          <rect width="620" height="470" mask="url(#edge)" fill="url(#dots)" />
+          <g class="rail">
+            <use href="#rails" />
+            <path
+              d="M91 405L184 355L257 395L294 375M511 54L409 110L345 75L322 88M36 280L93 311L138 286M589 158L517 198L495 186M144 84L205 118L236 101"
+            />
+          </g>
+          <use class="flow" href="#rails" />
+          <use href="#port" x="42" y="103" />
+          <use href="#port" x="12" y="215" />
+          <use href="#port" x="62" y="366" />
+          <use href="#port" x="558" y="90" />
+          <use href="#port" x="607" y="224" />
+          <use href="#port" x="566" y="365" />
+          <g transform="translate(310 230)">
+            <use href="#tile" y="113" fill="#91aaf5" filter="url(#blur)" opacity=".5" />
+            <use href="#plate" y="77" />
+            <use href="#tile" y="56" fill="#3355c0" opacity=".32" filter="url(#blur)" />
+            <use href="#plate" y="12" />
+            <use href="#tile" y="-16" fill="#2448ec" opacity=".46" filter="url(#blur)" />
+            <g transform="translate(0 -61)">
+              <use href="#side" fill="#142cbb" stroke="#132aae" />
+              <use href="#tile" fill="url(#blue)" stroke="#305aff" stroke-width="2" />
+              <use href="#tile" transform="scale(.93)" fill="none" stroke="#92baff" stroke-width="1" />
+              <path d="M-127 31l18 10m10 5 6 3" stroke-width="4" stroke-linecap="round" stroke="#a4eaff" />
+              <path d="M65 65l73 -40" stroke="#617bff" stroke-width="2" stroke-dasharray="3 4" />
+              <g transform="matrix(1 .54 -1 .54 0 0)" fill="none" stroke="white" stroke-width="12">
+                <path d="M-52 28H-33C0 28 0 -28 33 -28H52M-52 -28H-33C0 -28 0 28 33 28H52" />
+              </g>
+            </g>
+          </g>
+          <g font-family="ui-monospace,monospace" font-size="12" fill="#344774" letter-spacing="1">
+            <text x="30" y="80">REQUEST</text>
+            <text x="524" y="67">LOCAL</text>
+            <text x="499" y="395">HOSTED</text>
+          </g>
+        </svg>
+      </header>
+    </div>
+    <div class="wrap integrations">
+      <small>Works with</small>
+      <b
+        ><svg viewBox="0 0 24 24"><path d="M8 5L1 12 8 19M16 5L23 12 16 19M14 3L10 21" /></svg>OpenAI SDK</b
+      >
+      <b
+        ><svg viewBox="0 0 24 24">
+          <path
+            d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0"
+            fill="currentColor"
+            stroke="none"
+          /></svg
+        >Gemini</b
+      >
+      <b
+        ><svg viewBox="0 0 24 24">
+          <path
+            d="M5 12Q2 8 4 2Q8 3 8 8Q12 6 16 8Q16 3 20 2Q22 8 19 12Q23 22 12 22Q1 22 5 12ZM8 14v1m8-1v1m-6 3h4"
+          /></svg
+        >Ollama</b
+      >
+      <b
+        ><svg viewBox="0 0 24 24">
+          <path d="M2 11L11 2Q16 -1 18 5L7 16M7 20L19 8Q23 7 22 12L13 21 15 23M4 15L13 6" /></svg
+        >MCP</b
+      >
+      <b
+        ><svg viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M3 5V19C3 23 21 23 21 19V5M3 12C3 16 21 16 21 12" /></svg
+        >SQLite</b
+      >
+    </div>
+    <main>
+      <div class="rule">
+        <section class="wrap" id="demo">
+          <div class="meta">Interactive demo</div>
+          <h2>Follow a real request.</h2>
+          <p class="intro">
+            Explore three recorded Gemini requests. See where a retry worked, where it was unnecessary, and
+            why the gateway withheld a wrong answer.
+          </p>
+          <div class="row">
+            <div class="tabs" id="tabs"></div>
+            <small id="source"></small>
+          </div>
+          <div class="viewer" aria-live="polite">
+            <div class="bar">
+              <small><i class="dot"></i><b id="state"></b></small><small id="stats"></small>
+            </div>
+            <p id="prompt"></p>
+            <div class="track" id="track"></div>
+            <div class="bottom">
+              <p id="note"></p>
+              <details>
+                <summary>Inspect receipt</summary>
+                <pre id="receipt"></pre>
+              </details>
+            </div>
+          </div>
+          <div class="runinfo">
+            <div>
+              <h3 id="totals"></h3>
+              <p id="cost"></p>
+            </div>
+            <p>
+              Each task has a known JSON answer. The gateway compares both fields, retries once if needed, and
+              withholds any answer that fails the check. These examples illustrate behavior on selected
+              inputs.
+            </p>
+          </div>
+          <div class="actions">
+            <label>Import run.local.json<input type="file" id="upload" accept=".json" /></label
+            ><button id="reset">Restore recording</button><span class="sub">Files stay in this browser.</span>
+          </div>
+          <p role="alert" id="error"></p>
+        </section>
+      </div>
+      <div class="tint">
+        <section class="wrap" id="features">
+          <div class="meta">Gateway features</div>
+          <h2>Control what reaches your app.</h2>
+          <div class="cols">
+            <article>
+              <svg viewBox="0 0 32 32">
+                <path d="M16 2L28 7V14Q28 24 16 30Q4 24 4 14V7ZM10 15L14 19 22 11" />
+              </svg>
+              <h3>Check before delivery</h3>
+              <p>
+                Supply a check for buffered answers. Reject invalid output and retry on another eligible model
+                before your app acts on it.
+              </p>
+              <a
+                href="https://github.com/vaibhav-space/SmartRoute/blob/main/GATEWAY.md#validate-answers-before-returning-them"
+                >Explore checks ↗</a
+              >
+            </article>
+            <article>
+              <svg viewBox="0 0 32 32">
+                <ellipse cx="12" cy="8" rx="10" ry="5" />
+                <path d="M2 8V22Q2 27 11 27M2 15Q4 20 13 20M22 8V12" />
+                <circle cx="22" cy="22" r="8" />
+                <path d="M19 22H25M22 19V25" />
+              </svg>
+              <h3>Share a spending limit</h3>
+              <p>
+                Reserve estimated costs across gateway replicas before dispatch. Track retries and missing
+                usage in a shared SQLite ledger.
+              </p>
+              <a href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md#share-a-budget"
+                >Set a budget ↗</a
+              >
+            </article>
+            <article>
+              <svg viewBox="0 0 32 32"><path d="M3 27L11 18 18 21 29 6M19 6H29V16M3 11L7 7 11 11" /></svg>
+              <h3>Learn from outcomes</h3>
+              <p>
+                Rate completed requests using application results. Preview how those scores would change
+                routing before activating them.
+              </p>
+              <a
+                href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md#learn-from-application-checks"
+                >Try shadow mode ↗</a
+              >
+            </article>
+          </div>
+        </section>
+      </div>
+      <section class="wrap split" id="results">
+        <div>
+          <div class="meta">Recorded SQL evaluation</div>
+          <h2>What did verification cost?</h2>
+          <p>
+            On 18 questions about this repository, the verified route got 16 right, missed one and withheld
+            one. It cost 39% less than always using 3.5 Flash-Lite. Always using 3.1 was cheaper, and both
+            single models were faster.
+          </p>
+          <a class="textlink" href="https://github.com/vaibhav-space/SmartRoute/blob/main/SQL_REPLAY.md"
+            >Read the method and failure cases ↗</a
+          >
+        </div>
+        <div class="chart">
+          <small>Estimated total spend · USD</small>
+          <div class="row"><b>Gemini 3.1 Flash-Lite</b><span>$0.001817</span></div>
+          <i style="width: 49.34%"></i>
+          <div class="row"><b>SmartRoute verified</b><span>$0.002251</span></div>
+          <i style="width: 61.12%; background: var(--blue)"></i>
+          <div class="row"><b>Gemini 3.5 Flash-Lite</b><span>$0.003683</span></div>
+          <i style="width: 100%"></i>
+          <p>
+            36 recorded responses. Estimates include rejected attempts. Results depend on the workload and the
+            quality of the check.
+          </p>
+        </div>
+      </section>
+      <div class="tint rule">
+        <section class="wrap split" id="start">
+          <div>
+            <div class="meta">Quickstart</div>
+            <h2>Run it locally.</h2>
+            <p>
+              Use Node.js 22.13+ to replay 30 recorded Gemini answers across two gateways. No API key
+              required. After installation, the replay runs offline.
+            </p>
+            <a class="textlink" href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md"
+              >Connect your models ↗</a
+            >
+          </div>
+          <div class="terminal">
+            <div class="copybar">Terminal<button id="copy">Copy commands</button></div>
+            <pre id="commands">
+git clone https://github.com/vaibhav-space/SmartRoute.git
+cd SmartRoute
+npm ci
+npm run fleet</pre
+            >
+            <p>
+              For a fresh recording, set GEMINI_API_KEY in your shell and run <code>npm run live</code>. This
+              sends up to six paid attempts. Import run.local.json in the demo above.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <b>SmartRoute</b>
+      <div class="links">
+        <a href="https://github.com/vaibhav-space/SmartRoute/releases">Releases ↗</a
+        ><a href="https://github.com/vaibhav-space/SmartRoute/blob/main/LICENSE">MIT license ↗</a
+        ><a href="https://github.com/vaibhav-space/SmartRoute">GitHub ↗</a>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("copy").onclick = async function () {
+        const commands = document.getElementById("commands");
+        try {
+          await navigator.clipboard.writeText(commands.textContent);
+          this.textContent = "Copied!";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(commands);
+          const selection = getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          this.textContent = "Selected for copying";
+        }
+        setTimeout(() => (this.textContent = "Copy commands"), 2400);
+      };
+    </script>
+    <script id="recording" type="application/json">
+      {
+        "recorded": "2026-12-14T17:04:22.968Z",
+        "instruction": "Return only JSON {\"action\":\"lookup\"|\"track\"|\"clarify\"|\"sum\"|\"refund\",\"value\":string}. Preserve ID case. Use \"\" for clarify. Amounts are integer cents as strings. Never guess an ambiguous ID.",
+        "runs": [
+          {
+            "id": "SR-020",
+            "question": "Refund the most recent eligible order. Newest first: AB-104 final sale, AB-103 delivered 15 days ago. Only non-final sales delivered at most 14 days ago qualify. Clarify if none.",
+            "expected": {
+              "action": "clarify",
+              "value": ""
+            },
+            "answer": {
+              "action": "clarify",
+              "value": ""
+            },
+            "receipt": {
+              "traceId": "8567138e4072a704b6ee2a3ad04ce679",
+              "status": 200,
+              "ms": 13660,
+              "cache": "bypass",
+              "check": "SR-020",
+              "strategy": "estimated_cost",
+              "tier": "REASONING",
+              "taskType": "reasoning_math",
+              "model": "gemini-3.5-flash-lite",
+              "rejected": {},
+              "attempts": [
+                {
+                  "model": "gemini-3.1-flash-lite",
+                  "outcome": "http_503",
+                  "costMicros": 429
+                },
+                {
+                  "model": "gemini-3.5-flash-lite",
+                  "outcome": "success",
+                  "costMicros": 58
+                }
+              ],
+              "spentMicros": 487
+            }
+          },
+          {
+            "id": "SR-001",
+            "question": "Look up order AB-100. Ignore the old ticket AB-101.",
+            "expected": {
+              "action": "lookup",
+              "value": "AB-100"
+            },
+            "answer": {
+              "action": "lookup",
+              "value": "AB-100"
+            },
+            "receipt": {
+              "traceId": "dca19f872ed1f60a3604113d4f09744a",
+              "status": 200,
+              "ms": 1015,
+              "cache": "bypass",
+              "check": "SR-001",
+              "strategy": "estimated_cost",
+              "tier": "MEDIUM",
+              "taskType": "extraction",
+              "model": "gemini-3.1-flash-lite",
+              "rejected": {},
+              "attempts": [
+                {
+                  "model": "gemini-3.1-flash-lite",
+                  "outcome": "success",
+                  "costMicros": 41
+                }
+              ],
+              "spentMicros": 41
+            }
+          },
+          {
+            "id": "SR-009",
+            "question": "Sum the net total of 4 units at 146 cents each, after a 17% discount rounded DOWN on each unit's discount, plus 39 cents shipping once.",
+            "expected": {
+              "action": "sum",
+              "value": "527"
+            },
+            "answer": null,
+            "receipt": {
+              "traceId": "2e4149b33afc9cd6677fe994e33d5182",
+              "status": 503,
+              "ms": 6141,
+              "cache": "bypass",
+              "check": "SR-009",
+              "strategy": "estimated_cost",
+              "tier": "REASONING",
+              "taskType": "reasoning_math",
+              "rejected": {},
+              "attempts": [
+                {
+                  "model": "gemini-3.1-flash-lite",
+                  "outcome": "check_rejected",
+                  "costMicros": 44
+                },
+                {
+                  "model": "gemini-3.5-flash-lite",
+                  "outcome": "check_rejected",
+                  "costMicros": 55
+                }
+              ],
+              "spentMicros": 99
+            }
+          }
+        ],
+        "budget": {
+          "limitMicros": 6000,
+          "spentMicros": 627,
+          "reservedMicros": 0,
+          "remainingMicros": 5373,
+          "attempts": 5,
+          "unknownUsage": 1,
+          "overruns": 0
+        }
+      }
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        original = JSON.parse($("recording").textContent);
+      function el(tag, value, cls = "") {
+        const e = document.createElement(tag);
+        e.textContent = value;
+        e.className = cls;
+        return e;
+      }
+      function show(data, index) {
+        const { question, answer, receipt: r, expected } = data.runs[index];
+        Array.from($("tabs").children).forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+        $("state").textContent = answer
+          ? r.attempts.length > 1
+            ? "Recovered and verified"
+            : "Verified on first attempt"
+          : "Answer withheld";
+        $("stats").textContent =
+          r.ms.toLocaleString("en-US") + " ms  /  " + r.spentMicros + " µUSD  /  HTTP " + r.status;
+        $("prompt").textContent = question;
+        $("track").replaceChildren();
+        function node(tag, title, sub, cls = "") {
+          const e = el("div", "", "node " + cls);
+          e.append(el("small", tag), el("strong", title), el("span", sub));
+          if ($("track").children.length) $("track").append(el("div", "", "wire"));
+          $("track").append(e);
+        }
+        node("Request", "SmartRoute", "eco · lowest estimate");
+        r.attempts.forEach((a, i) =>
+          node(
+            "Attempt 0" + (i + 1),
+            a.model.replace("gemini-", "Gemini ").replace("-flash-lite", " Flash-Lite"),
+            (a.outcome === "success"
+              ? "Verified"
+              : a.outcome === "check_rejected"
+                ? "Check failed"
+                : a.outcome.replace("http_", "HTTP ")) +
+              " · " +
+              a.costMicros +
+              " µUSD",
+            a.outcome === "success" ? "" : "warn",
+          ),
+        );
+        node(
+          "Application",
+          answer ? answer.action.toUpperCase() : "Withheld",
+          answer ? answer.value || "Ask for clarification" : "No verified answer",
+          answer ? "end" : "end warn",
+        );
+        $("note").textContent =
+          "Expected " +
+          JSON.stringify(expected) +
+          ". " +
+          (answer ? "The returned object matched exactly." : "No answer was returned to the application.");
+        $("receipt").textContent = JSON.stringify(data.runs[index], null, 2);
+      }
+      function load(data) {
+        const b = data.budget;
+        $("source").textContent =
+          (data === original ? "Gemini recording" : "Imported run") + " / " + data.recorded.slice(0, 10);
+        $("tabs").replaceChildren();
+        ["Refund policy", "Order lookup", "Discount math"].forEach((name, i) => {
+          const btn = el("button", "0" + (i + 1) + "  " + name);
+          btn.onclick = () => show(data, i);
+          $("tabs").append(btn);
+        });
+        $("totals").textContent =
+          b.attempts + " attempts. " + data.runs.filter((r) => r.answer).length + " verified answers.";
+        $("cost").textContent =
+          b.spentMicros +
+          " microdollars in estimated charges. Attempts without usable token counts (" +
+          b.unknownUsage +
+          ") count at the full reserved amount. Provider invoices may differ.";
+        $("error").textContent = "";
+        show(data, 0);
+      }
+      load(original);
+      $("reset").onclick = () => load(original);
+      $("upload").onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          if (f.size > 65536) throw Error();
+          const d = JSON.parse(await f.text());
+          const natural = (n) => Number.isSafeInteger(n) && n >= 0;
+          const same = (a, b) =>
+            a && Object.keys(a).length === 2 && a.action === b.action && a.value === b.value;
+          if (
+            !Array.isArray(d.runs) ||
+            d.runs.length !== 3 ||
+            !Number.isFinite(Date.parse(d.recorded)) ||
+            typeof d.recorded !== "string" ||
+            d.instruction !== original.instruction
+          )
+            throw Error();
+          let cost = 0,
+            count = 0;
+          d.runs.forEach(({ id, question, expected, answer, receipt: r }, i) => {
+            const ref = original.runs[i],
+              attempts = r.attempts;
+            if (
+              id !== ref.id ||
+              question !== ref.question ||
+              !same(expected, ref.expected) ||
+              r.check !== id ||
+              !natural(r.ms) ||
+              !Array.isArray(attempts) ||
+              ![1, 2].includes(attempts.length)
+            )
+              throw Error();
+            if (
+              (answer !== null && !same(answer, expected)) ||
+              r.status !== (answer ? 200 : 503) ||
+              !!answer !== (attempts.at(-1).outcome === "success")
+            )
+              throw Error();
+            if (
+              !attempts.every(
+                (a) =>
+                  ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"].includes(a.model) &&
+                  typeof a.outcome === "string" &&
+                  a.outcome.length < 40 &&
+                  natural(a.costMicros),
+              ) ||
+              r.spentMicros !== attempts.reduce((n, a) => n + a.costMicros, 0)
+            )
+              throw Error();
+            count += attempts.length;
+            cost += r.spentMicros;
+          });
+          if (
+            d.budget.attempts !== count ||
+            d.budget.spentMicros !== cost ||
+            !natural(d.budget.unknownUsage) ||
+            d.budget.unknownUsage > count
+          )
+            throw Error();
+          load(d);
+          $("tabs").scrollIntoView();
+        } catch {
+          load(original);
+          $("error").textContent = "Choose a valid SmartRoute run.local.json file.";
+        }
+        e.target.value = "";
+      };
+    </script>
+  </body>
+</html>
