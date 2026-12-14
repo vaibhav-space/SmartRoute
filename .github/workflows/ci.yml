@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -28,6 +29,8 @@ jobs:
       - run: npm run check
       - run: npm run fleet
         if: matrix.node != 20
+      - run: npm run test:home
+        if: matrix.node == 22
       - run: npm run demo
       - run: npm run sql
       - run: git diff --exit-code -- reports/sql.json reports/sql.html
@@ -48,3 +51,37 @@ jobs:
             echo "::error file=$file::Build differs from checkout. $(git diff --numstat -- "$file") $(git diff -- "$file" | head -c 350 | tr '\n' ' ')"
           done
           git diff --exit-code -- dist
+      - name: Assemble release downloads
+        if: matrix.node == 22 && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          mkdir downloads
+          npm pack --pack-destination downloads
+          cp index.html downloads/SmartRoute.html
+          cp reports/{live.json,sql.html} downloads/
+          cd downloads
+          sha256sum *.tgz *.html *.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 22 && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: downloads
+          path: downloads/
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: downloads
+          path: downloads
+      - run: cd downloads && sha256sum -c SHA256SUMS
+      - name: Publish verified tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "SmartRoute $GITHUB_REF_NAME" --notes-file RELEASE.md downloads/*
