@@ -39,7 +39,7 @@
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm test && npm run build && node --test tests/integration.mjs tests/sql.mjs tests/gateway.mjs tests/cluster.mjs tests/discovery.mjs tests/mcp.mjs",
+    "check": "npm run typecheck && npm test && npm run build && node --test tests/integration.mjs tests/sql.mjs tests/gateway.mjs tests/cluster.mjs tests/discovery.mjs tests/mcp.mjs tests/live.mjs",
     "prepublishOnly": "npm run check",
     "probe:profiles": "node scripts/probe-model-profiles.mjs",
     "sync:capabilities": "node scripts/sync-model-capabilities.mjs",
@@ -48,7 +48,8 @@
     "serve": "node bin/smartroute.mjs serve",
     "sql": "node bin/smartroute.mjs sql reports/sql",
     "showcase": "node showcase/render.mjs",
-    "fleet": "node examples/fleet.mjs"
+    "fleet": "node examples/fleet.mjs",
+    "live": "node examples/live.mjs"
   },
   "keywords": [
     "llm",

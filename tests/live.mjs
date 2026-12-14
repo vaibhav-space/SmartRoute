@@ -1,27 +1,33 @@
-import { gateway, gemini } from "../lab/gateway.mjs";
-import { task, instruction, grade } from "../lab/workload.mjs";
-import { once } from "node:events";
-const s = gateway({
-  send: gemini(process.env.GEMINI_API_KEY),
-  onTrace: (t) =>
-    console.log(
-      t.resourceSpans[0].scopeSpans[0].spans.map((s) => s.attributes.map((a) => a.value.stringValue)),
-    ),
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { task, grade, instruction } from "../lab/workload.mjs";
+test("published live receipts reconcile and match the fixed application checks", () => {
+  const data = JSON.parse(readFileSync("reports/live.json", "utf8"));
+  assert.equal(data.instruction, instruction);
+  const { runs, budget } = data;
+  assert.deepEqual(
+    runs.map((r) => r.id),
+    ["SR-020", "SR-001", "SR-009"],
+  );
+  for (const { id, question, expected, answer, receipt } of runs) {
+    const item = task(Number(id.slice(3)) - 1);
+    assert.equal(question, item.prompt);
+    assert.deepEqual(expected, item.expected);
+    assert.equal(receipt.check, id);
+    assert.equal(receipt.status, answer ? 200 : 503);
+    assert.equal(grade(item, JSON.stringify(answer)), !!answer);
+    assert.equal(receipt.attempts.at(-1).outcome === "success", !!answer);
+    assert.equal(
+      receipt.attempts.reduce((sum, r) => sum + r.costMicros, 0),
+      receipt.spentMicros,
+    );
+  }
+  assert.equal(budget.attempts, runs.flatMap((r) => r.receipt.attempts).length);
+  assert.equal(
+    budget.spentMicros,
+    runs.reduce((s, r) => s + r.receipt.spentMicros, 0),
+  );
+  assert.equal(budget.reservedMicros, 0);
+  assert.equal(budget.spentMicros + budget.remainingMicros, budget.limitMicros);
 });
-s.listen(0, "127.0.0.1");
-await once(s, "listening");
-try {
-  const r = await fetch("http://127.0.0.1:" + s.address().port + "/v1/chat/completions", {
-    method: "POST",
-    body: JSON.stringify({
-      messages: [{ role: "user", content: instruction + "\n" + task(0).prompt }],
-      response_format: { type: "json_object" },
-    }),
-  });
-  const b = await r.json();
-  const pass = grade(task(0), b.choices?.[0]?.message.content);
-  console.log(r.status, pass);
-  if (!pass) process.exitCode = 1;
-} finally {
-  s.close();
-}

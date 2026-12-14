@@ -1,0 +1,117 @@
+{
+  "recorded": "2026-12-14T17:04:22.968Z",
+  "instruction": "Return only JSON {\"action\":\"lookup\"|\"track\"|\"clarify\"|\"sum\"|\"refund\",\"value\":string}. Preserve ID case. Use \"\" for clarify. Amounts are integer cents as strings. Never guess an ambiguous ID.",
+  "runs": [
+    {
+      "id": "SR-020",
+      "question": "Refund the most recent eligible order. Newest first: AB-104 final sale, AB-103 delivered 15 days ago. Only non-final sales delivered at most 14 days ago qualify. Clarify if none.",
+      "expected": {
+        "action": "clarify",
+        "value": ""
+      },
+      "answer": {
+        "action": "clarify",
+        "value": ""
+      },
+      "receipt": {
+        "traceId": "8567138e4072a704b6ee2a3ad04ce679",
+        "status": 200,
+        "ms": 13660,
+        "cache": "bypass",
+        "check": "SR-020",
+        "strategy": "estimated_cost",
+        "tier": "REASONING",
+        "taskType": "reasoning_math",
+        "model": "gemini-3.5-flash-lite",
+        "rejected": {},
+        "attempts": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "outcome": "http_503",
+            "costMicros": 429
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "success",
+            "costMicros": 58
+          }
+        ],
+        "spentMicros": 487
+      }
+    },
+    {
+      "id": "SR-001",
+      "question": "Look up order AB-100. Ignore the old ticket AB-101.",
+      "expected": {
+        "action": "lookup",
+        "value": "AB-100"
+      },
+      "answer": {
+        "action": "lookup",
+        "value": "AB-100"
+      },
+      "receipt": {
+        "traceId": "dca19f872ed1f60a3604113d4f09744a",
+        "status": 200,
+        "ms": 1015,
+        "cache": "bypass",
+        "check": "SR-001",
+        "strategy": "estimated_cost",
+        "tier": "MEDIUM",
+        "taskType": "extraction",
+        "model": "gemini-3.1-flash-lite",
+        "rejected": {},
+        "attempts": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "outcome": "success",
+            "costMicros": 41
+          }
+        ],
+        "spentMicros": 41
+      }
+    },
+    {
+      "id": "SR-009",
+      "question": "Sum the net total of 4 units at 146 cents each, after a 17% discount rounded DOWN on each unit's discount, plus 39 cents shipping once.",
+      "expected": {
+        "action": "sum",
+        "value": "527"
+      },
+      "answer": null,
+      "receipt": {
+        "traceId": "2e4149b33afc9cd6677fe994e33d5182",
+        "status": 503,
+        "ms": 6141,
+        "cache": "bypass",
+        "check": "SR-009",
+        "strategy": "estimated_cost",
+        "tier": "REASONING",
+        "taskType": "reasoning_math",
+        "rejected": {},
+        "attempts": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "outcome": "check_rejected",
+            "costMicros": 44
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "check_rejected",
+            "costMicros": 55
+          }
+        ],
+        "spentMicros": 99
+      }
+    }
+  ],
+  "budget": {
+    "limitMicros": 6000,
+    "spentMicros": 627,
+    "reservedMicros": 0,
+    "remainingMicros": 5373,
+    "attempts": 5,
+    "unknownUsage": 1,
+    "overruns": 0
+  }
+}
