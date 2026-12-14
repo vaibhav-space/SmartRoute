@@ -19,6 +19,20 @@ function retryAfter(value) {
     Math.max(0, Number.isFinite(+value) ? Number(value) * 1000 : Date.parse(value) - Date.now()) || 0
   );
 }
+async function verdict(check, context) {
+  const { signal } = context;
+  signal.throwIfAborted();
+  let abort;
+  const cancelled = new Promise((_, reject) => {
+    abort = () => reject(signal.reason);
+    signal.addEventListener("abort", abort, { once: true });
+  });
+  try {
+    return await Promise.race([cancelled, check(context)]);
+  } finally {
+    signal.removeEventListener("abort", abort);
+  }
+}
 function json(res, status, body) {
   res.writeHead(status, { "content-type": "application/json" });
   res.end(JSON.stringify(body));
@@ -67,6 +81,8 @@ export function gateway({
   send = mock(),
   targets: allTargets = defaults,
   identify,
+  checks = {},
+  requiredCheck,
   deadline = 8000,
   breaker = new CircuitBreaker(),
   onTrace = () => {},
@@ -137,6 +153,16 @@ export function gateway({
       }
       const body = JSON.parse(raw);
       const messages = body?.messages;
+      const requestedCheck = req.headers["x-smartroute-check"];
+      const name = requiredCheck ?? requestedCheck;
+      if (
+        name !== undefined &&
+        (!Object.hasOwn(checks, name) ||
+          body?.stream ||
+          (requestedCheck !== undefined && requestedCheck !== name))
+      )
+        return json(res, 400, { error: "invalid_check" });
+      const check = name === undefined ? undefined : checks[name];
       const scope = req.headers["x-smartroute-scope"];
       const price = req.headers["x-smartroute-max-usd"];
       const cap = price === undefined ? undefined : Number(price);
@@ -202,9 +228,11 @@ export function gateway({
         ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
       };
       decision = route;
+      if (check) route.check = name;
       const cacheHeader = req.headers["x-smartroute-cache"];
       if (cacheHeader !== undefined && cacheHeader !== "bypass") {
         if (
+          check ||
           cacheHeader !== "use" ||
           !account?.cache ||
           body.stream ||
@@ -240,6 +268,7 @@ export function gateway({
       if (account) applyBudget(route, account, outbound);
       const chain = route.candidates;
       if (req.url === "/v1/route") return json(res, 200, route);
+      let rejectedByCheck = false;
       let blocked = Object.values(route.rejected).includes("client_budget");
       const end = performance.now() + deadline;
       for (const model of chain) {
@@ -321,6 +350,35 @@ export function gateway({
                 if (!parsed || Array.isArray(parsed) || typeof parsed !== "object")
                   throw Error("invalid object");
               }
+              if (check) {
+                let outcome;
+                try {
+                  outcome = await verdict(check, {
+                    model,
+                    messages: structuredClone(messages),
+                    message: structuredClone(message),
+                    signal,
+                  });
+                } catch {
+                  reason = "check_error";
+                  breaker.recordSuccess(model);
+                  if (controller.signal.aborted) return;
+                  return json(res, 502, { error: { code: reason, message: "Answer check failed" } });
+                }
+                if (outcome !== "accept") {
+                  reason =
+                    outcome === "retry"
+                      ? "check_rejected"
+                      : outcome === "stop"
+                        ? "check_stop"
+                        : "check_error";
+                  breaker.recordSuccess(model);
+                  if (outcome !== "retry")
+                    return json(res, 502, { error: { code: reason, message: "No answer approved" } });
+                  rejectedByCheck = true;
+                  continue;
+                }
+              }
               res.setHeader("x-smartroute-model", model);
               res.setHeader("x-smartroute-estimated-usd", String(route.estimates[model]));
               if (ticket && choice.finish_reason === "stop" && !message.tool_calls?.length)
@@ -379,7 +437,11 @@ export function gateway({
           });
         json(res, 503, {
           error: {
-            code: chain.length ? "attempts_exhausted" : "no_eligible_model",
+            code: rejectedByCheck
+              ? "no_verified_answer"
+              : chain.length
+                ? "attempts_exhausted"
+                : "no_eligible_model",
             attempts: spans.length,
           },
         });
@@ -406,6 +468,7 @@ export function gateway({
           status: controller.signal.aborted ? 499 : res.statusCode,
           ms: Math.round(elapsed),
           cache: ticket?.state ?? "bypass",
+          check: decision.check,
           tier: decision.tier,
           taskType: decision.taskType,
           model: res.getHeader("x-smartroute-model"),

@@ -1,0 +1,38 @@
+import type { Server } from "node:http";
+export interface Target {
+  id: string;
+  baseURL: string;
+  model: string;
+  apiKeyEnv?: string;
+  contextWindow: number;
+  maxOutputTokens: number;
+  /** USD per million input tokens. */
+  inputPrice: number;
+  /** USD per million output tokens. */
+  outputPrice: number;
+  stream?: boolean;
+  json?: boolean;
+  tools?: boolean;
+}
+export interface Client {
+  keyEnv: string;
+  allow: string[];
+  /** Process lifetime budget in millionths of a dollar. */
+  budgetMicros: number;
+  cacheSeconds?: number;
+}
+export type Verdict = "accept" | "retry" | "stop";
+export type AnswerCheck = (request: {
+  model: string;
+  messages: ReadonlyArray<{ role: string; content: string | null }>;
+  message: { content: string | null; tool_calls?: unknown[] };
+  signal: AbortSignal;
+}) => Verdict | Promise<Verdict>;
+export interface GatewayConfig {
+  targets: Target[];
+  clients?: Client[];
+  deadlineMs?: number;
+  checks?: Record<string, AnswerCheck>;
+  requiredCheck?: string;
+}
+export function createGateway(config: GatewayConfig): Server;

@@ -410,3 +410,73 @@ test("expired and oversized responses are never reused", () => {
   slot.complete("x".repeat(65537));
   assert.equal(get("a").state, "miss");
 });
+import { createGateway } from "smartroute/gateway";
+test("public gateway verifies responses across two real HTTP endpoints", async (t) => {
+  const calls = [];
+  const targets = [];
+  for (const [id, content] of [
+    ["small", "bad"],
+    ["strong", "good"],
+  ]) {
+    const baseURL = await listen(
+      t,
+      createServer((req, res) => {
+        calls.push(id);
+        res.setHeader("content-type", "application/json");
+        res.end(
+          JSON.stringify({
+            choices: [{ finish_reason: "stop", message: { role: "assistant", content } }],
+          }),
+        );
+      }),
+    );
+    targets.push({ ...meta, id, baseURL });
+  }
+  const baseURL = await listen(
+    t,
+    createGateway({
+      targets,
+      checks: { contract: ({ message }) => (message.content === "good" ? "accept" : "retry") },
+      requiredCheck: "contract",
+    }),
+  );
+  const client = new OpenAI({ baseURL, apiKey: "local", maxRetries: 0 });
+  const { data, response } = await client.chat.completions
+    .create({ model: "auto", messages })
+    .withResponse();
+  assert.deepEqual(calls, ["small", "strong"]);
+  assert.equal(response.headers.get("x-attempts"), "2");
+  assert.equal(data.choices[0].message.content, "good");
+  await assert.rejects(client.chat.completions.create({ model: "auto", messages, stream: true }));
+  assert.equal(calls.length, 2);
+});
+test("validator failures, terminal outcomes and deadlines withhold the answer", async (t) => {
+  for (const check of [
+    () => {
+      throw Error("private");
+    },
+    () => "stop",
+    () => new Promise(() => {}),
+  ]) {
+    let calls = 0;
+    const { ask } = await setup(t, {
+      deadline: 200,
+      checks: { safe: check },
+      requiredCheck: "safe",
+      send: () => {
+        calls++;
+        return usageReply();
+      },
+    });
+    const r = await ask();
+    assert.equal(r.status, 502);
+    assert.doesNotMatch(await r.text(), /private|"ok"/);
+    assert.equal(calls, 1);
+  }
+});
+test("unknown checks fail closed, invalid answers never enter the cache", async (t) => {
+  const { ask } = await setup(t, { checks: { always: () => "retry" }, send: () => usageReply() });
+  assert.equal((await ask({}, { "x-smartroute-check": "missing" })).status, 400);
+  const r = await ask({}, { "x-smartroute-check": "always" });
+  assert.equal((await r.json()).error.code, "no_verified_answer");
+});

@@ -24,6 +24,12 @@ try {
     "-e",
     'import {tryRoute} from "smartroute"; if(typeof tryRoute !== "function") process.exit(1)',
   );
+  run(
+    process.execPath,
+    "--input-type=module",
+    "-e",
+    'import {createGateway} from "smartroute/gateway"; if(typeof createGateway !== "function") process.exit(1)',
+  );
   const cli = join(dir, "node_modules/.bin/smartroute");
   assert.ok(JSON.parse(run(cli, "--json", "hello")).model);
   run(cli, "replay", "node_modules/smartroute/fixtures/gemini.jsonl", "fresh");
