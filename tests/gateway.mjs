@@ -490,3 +490,38 @@ test("task preferences apply only after hard filters and don't override eco", as
   assert.deepEqual((await preview({ model: "local" })).candidates, ["desk"]);
   assert.deepEqual((await preview({}, { "x-smartroute-max-usd": "0" })).candidates, ["desk"]);
 });
+test("the full deadline remains available once streaming starts", async (t) => {
+  const { ask } = await setup(t, {
+    deadline: 600,
+    send: async () =>
+      new Response(
+        new ReadableStream({
+          start(c) {
+            const bytes = new TextEncoder();
+            c.enqueue(bytes.encode(frame({ content: "initial" })));
+            setTimeout(() => {
+              c.enqueue(bytes.encode(frame({}, "stop") + "data: [DONE]\n\n"));
+              c.close();
+            }, 450);
+          },
+        }),
+        { headers: { "content-type": "text/event-stream" } },
+      ),
+  });
+  const r = await ask({ stream: true });
+  assert.match(await r.text(), /DONE/);
+});
+test("never silently ignore sampling controls or conflicting limits", async (t) => {
+  let payload;
+  const { ask } = await setup(t, {
+    send: (m, b) => {
+      payload = JSON.parse(JSON.stringify(b));
+      return usageReply();
+    },
+  });
+  await ask({ max_completion_tokens: 96, top_p: 0.8, stop: ["END"] });
+  assert.deepEqual(payload, { messages, max_tokens: 96, top_p: 0.8, stop: ["END"] });
+  for (const bad of [{ top_p: 2 }, { logprobs: true }, { max_completion_tokens: 64, max_tokens: 128 }])
+    assert.equal((await ask(bad)).status, 400);
+  assert.equal((await ask({}, { origin: "https://example.org" })).status, 403);
+});

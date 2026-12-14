@@ -2,7 +2,7 @@ import { once } from "node:events";
 
 // An upstream may emit a role-only frame before a 200 response fails. Keep that
 // frame private until the first content or refusal. Never combine two answers.
-export async function relay(response, res, signal, headers, onUsage = () => {}) {
+export async function relay(response, res, signal, headers, onUsage = () => {}, onCommit = () => {}) {
   if (
     !response.body ||
     !response.headers.get("content-type")?.toLowerCase().startsWith("text/event-stream")
@@ -56,6 +56,8 @@ export async function relay(response, res, signal, headers, onUsage = () => {}) 
           prefix += wire;
           if (prefix.length > 65536) throw Error("Oversized SSE prelude");
           if (!terminal && !choice?.delta?.content) continue;
+          signal.throwIfAborted();
+          onCommit();
           res.writeHead(200, {
             "content-type": "text/event-stream; charset=utf-8",
             "cache-control": "no-store",

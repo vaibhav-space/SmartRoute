@@ -92,6 +92,7 @@ export function gateway({
   const buckets = [10, 50, 100, 500, 1000, 5000, Infinity].map((le) => ({ le, n: 0 }));
   let total = 0;
   return createServer(async (req, res) => {
+    if (req.headers.origin !== undefined) return json(res, 403, { error: "browser_origin_denied" });
     const account = identify?.(req.headers.authorization);
     if (identify && !account)
       return json(res, 401, { error: { code: "invalid_client", message: "Client key required" } });
@@ -152,7 +153,30 @@ export function gateway({
         if (Buffer.byteLength(raw) > 16384) return json(res, 413, { error: "too_large" });
       }
       const body = JSON.parse(raw);
-      const messages = body?.messages;
+      if (!body || typeof body !== "object" || Array.isArray(body))
+        return json(res, 400, { error: "invalid_request" });
+      if (body.max_completion_tokens !== undefined) {
+        if (body.max_tokens !== undefined) return json(res, 400, { error: "conflicting_token_limits" });
+        body.max_tokens = body.max_completion_tokens;
+        delete body.max_completion_tokens;
+      }
+      const supported = [
+        "messages",
+        "model",
+        "stream",
+        "stream_options",
+        "temperature",
+        "n",
+        "max_tokens",
+        "response_format",
+        "tool_choice",
+        "tools",
+        "top_p",
+        "stop",
+      ];
+      if (Object.keys(body).some((k) => !supported.includes(k)))
+        return json(res, 400, { error: "unsupported_parameter" });
+      const messages = body.messages;
       const requestedCheck = req.headers["x-smartroute-check"];
       const name = requiredCheck ?? requestedCheck;
       if (
@@ -181,6 +205,17 @@ export function gateway({
         return json(res, 404, { error: "unknown_model" });
 
       if (
+        (body.top_p !== undefined &&
+          (!Number.isFinite(body.top_p) || body.top_p < 0 || body.top_p > 1)) ||
+        (body.stop !== undefined &&
+          typeof body.stop !== "string" &&
+          !(
+            Array.isArray(body.stop) &&
+            body.stop.length <= 4 &&
+            body.stop.every((s) => typeof s === "string")
+          )) ||
+        (body.stream_options !== undefined &&
+          (!body.stream || typeof body.stream_options?.include_usage !== "boolean")) ||
         !validMessages(messages) ||
         !validTools(body) ||
         (body.stream !== undefined && typeof body.stream !== "boolean") ||
@@ -224,6 +259,8 @@ export function gateway({
           : {}),
         ...(body.tools ? { tools: body.tools, tool_choice: body.tool_choice } : {}),
         max_tokens: body.max_tokens ?? 128,
+        ...(body.top_p !== undefined ? { top_p: body.top_p } : {}),
+        ...(body.stop !== undefined ? { stop: body.stop } : {}),
         ...(body.temperature !== undefined ? { temperature: body.temperature } : {}),
         ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
       };
@@ -297,9 +334,16 @@ export function gateway({
           attributes: [{ key: "gen_ai.request.model", value: { stringValue: model } }],
         };
         spans.push(span);
+        // Reserve time for a fallback only until the first event is visible.
+        const early = new AbortController();
+        const timer =
+          !index && chain.length > 1
+            ? setTimeout(() => early.abort(), Math.max(1, Math.floor(remaining * 0.6)))
+            : undefined;
         const signal = AbortSignal.any([
           controller.signal,
-          AbortSignal.timeout(index ? remaining : Math.max(1, Math.floor(remaining * 0.6))),
+          early.signal,
+          AbortSignal.timeout(remaining),
         ]);
         let reason = "transport",
           pause = 0;
@@ -321,6 +365,7 @@ export function gateway({
                 (u) => {
                   usage = u;
                 },
+                () => clearTimeout(timer),
               );
               breaker.recordSuccess(model);
               return;
@@ -335,6 +380,10 @@ export function gateway({
               classifyResponseFailure({ text: message?.content }).reason === "refusal"
             ) {
               reason = "refusal";
+              if (message?.tool_calls?.length)
+                return json(res, 502, {
+                  error: { code: "conflicting_refusal", message: "Refusal with tool calls" },
+                });
               breaker.recordSuccess(model);
               return json(res, 200, result);
             }
@@ -407,6 +456,7 @@ export function gateway({
             return;
           }
         } finally {
+          clearTimeout(timer);
           if (settle) {
             const charged = settle(
               targets.find((t) => t.id === model),
