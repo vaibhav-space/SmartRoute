@@ -1,0 +1,1184 @@
+{
+  "observations": 36,
+  "planned": 18,
+  "historyHash": "85cc26f824d02e6bf950733f043bfa5ddbc2b42d5bc58b820267a77ff79f7292",
+  "responsesHash": "bd6bcba630b40c29a144ca1609fc1052c77575c908342b44f4deafcce2b21bd6",
+  "policies": [
+    {
+      "name": "Lite 3.1",
+      "correct": 15,
+      "abstain": 0,
+      "wrong": 3,
+      "costMicros": 1817,
+      "perCorrect": 121.13333333333334,
+      "p50": 2041
+    },
+    {
+      "name": "Lite 3.5",
+      "correct": 15,
+      "abstain": 0,
+      "wrong": 3,
+      "costMicros": 3683,
+      "perCorrect": 245.53333333333333,
+      "p50": 1688
+    },
+    {
+      "name": "Verified",
+      "correct": 16,
+      "abstain": 1,
+      "wrong": 1,
+      "costMicros": 2251,
+      "perCorrect": 140.6875,
+      "p50": 2293
+    }
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "question": "How many distinct revisions are there?",
+      "attempts": [
+        {
+          "id": 1,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1605,
+          "output": 10,
+          "sql": "SELECT COUNT(DISTINCT rev) FROM edits;",
+          "finish": "STOP",
+          "costMicros": 34,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 1,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 1244,
+          "output": 10,
+          "sql": "SELECT COUNT(DISTINCT rev) FROM edits;",
+          "finish": "STOP",
+          "costMicros": 48,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 34,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 34,
+      "ms": 1605
+    },
+    {
+      "id": 2,
+      "question": "List the five paths with highest total churn, with total churn, descending by churn then path ascending.",
+      "attempts": [
+        {
+          "id": 2,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 13682,
+          "output": 27,
+          "sql": "SELECT path, SUM(added + removed) AS churn FROM edits GROUP BY path ORDER BY churn DESC, path ASC LIMIT 5;",
+          "finish": "STOP",
+          "costMicros": 63,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 2,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 1183,
+          "output": 30,
+          "sql": "SELECT path, SUM(added + removed) AS total_churn FROM edits GROUP BY path ORDER BY total_churn DESC, path ASC LIMIT 5",
+          "finish": "STOP",
+          "costMicros": 102,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 63,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 63,
+      "ms": 13682
+    },
+    {
+      "id": 3,
+      "question": "List each revision and its number of changed files, oldest first.",
+      "attempts": [
+        {
+          "id": 3,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 4462,
+          "output": 15,
+          "sql": "SELECT rev, COUNT(*) FROM edits GROUP BY rev ORDER BY rev ASC;",
+          "finish": "STOP",
+          "costMicros": 43,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 3,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 3909,
+          "output": 17,
+          "sql": "SELECT rev, COUNT(path) FROM edits GROUP BY rev ORDER BY rev ASC;",
+          "finish": "STOP",
+          "costMicros": 67,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 43,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 43,
+      "ms": 4462
+    },
+    {
+      "id": 4,
+      "question": "Count distinct paths that end with .test.ts.",
+      "attempts": [
+        {
+          "id": 4,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 7414,
+          "output": 18,
+          "sql": "SELECT COUNT(DISTINCT path) FROM edits WHERE path LIKE '%.test.ts';",
+          "finish": "STOP",
+          "costMicros": 47,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 4,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 5008,
+          "output": 18,
+          "sql": "SELECT COUNT(DISTINCT path) FROM edits WHERE path LIKE '%.test.ts'",
+          "finish": "STOP",
+          "costMicros": 69,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 47,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 47,
+      "ms": 7414
+    },
+    {
+      "id": 5,
+      "question": "List revisions with zero deletions across the entire revision, oldest first.",
+      "attempts": [
+        {
+          "id": 5,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 8985,
+          "output": 20,
+          "sql": "SELECT rev FROM edits GROUP BY rev HAVING SUM(removed) = 0 ORDER BY rev ASC;",
+          "finish": "STOP",
+          "costMicros": 50,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 5,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 1505,
+          "output": 20,
+          "sql": "SELECT rev FROM edits GROUP BY rev HAVING SUM(removed) = 0 ORDER BY rev ASC;",
+          "finish": "STOP",
+          "costMicros": 74,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 50,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 50,
+      "ms": 8985
+    },
+    {
+      "id": 6,
+      "question": "For every revision, return rev and cumulative net lines added to date across all files, oldest first.",
+      "attempts": [
+        {
+          "id": 6,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1605,
+          "output": 26,
+          "sql": "SELECT rev, SUM(SUM(added - removed)) OVER (ORDER BY rev) FROM edits GROUP BY rev ORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 61,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 6,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 2366,
+          "output": 40,
+          "sql": "SELECT rev, SUM(added - removed) OVER (ORDER BY rev ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_net FROM edits GROUP BY rev ORDER BY rev ASC;",
+          "finish": "STOP",
+          "costMicros": 127,
+          "sample": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                1,
+                2690
+              ]
+            ],
+            "actual": [
+              [
+                1,
+                33
+              ]
+            ]
+          },
+          "full": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                1,
+                2690
+              ]
+            ],
+            "actual": [
+              [
+                1,
+                33
+              ]
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 61,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 61,
+      "ms": 1605
+    },
+    {
+      "id": 7,
+      "question": "Return paths changed in more than one revision, along with first and last revision, ordered by path.",
+      "attempts": [
+        {
+          "id": 7,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 2621,
+          "output": 28,
+          "sql": "SELECT path, MIN(rev), MAX(rev) FROM edits GROUP BY path HAVING COUNT(rev) > 1 ORDER BY path;",
+          "finish": "STOP",
+          "costMicros": 64,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 7,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 10492,
+          "output": 30,
+          "sql": "SELECT path, MIN(rev), MAX(rev) FROM edits GROUP BY path HAVING COUNT(DISTINCT rev) > 1 ORDER BY path;",
+          "finish": "STOP",
+          "costMicros": 102,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 64,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 64,
+      "ms": 2621
+    },
+    {
+      "id": 8,
+      "question": "For each revision return rev and path of its most churned file. Break ties by smallest path. Order by rev.",
+      "attempts": [
+        {
+          "id": 8,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 4021,
+          "output": 44,
+          "sql": "SELECT rev, path FROM edits e1 WHERE (added + removed) = (SELECT MAX(added + removed) FROM edits e2 WHERE e2.rev = e1.rev) ORDER BY rev, path;",
+          "finish": "STOP",
+          "costMicros": 89,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 8,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 1555,
+          "output": 63,
+          "sql": "WITH ranked AS (\n  SELECT rev, path, added + removed AS churn,\n         ROW_NUMBER() OVER (PARTITION BY rev ORDER BY added + removed DESC, path ASC) as rn\n  FROM edits\n)\nSELECT rev, path FROM ranked WHERE rn = 1 ORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 185,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 89,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 89,
+      "ms": 4021
+    },
+    {
+      "id": 9,
+      "question": "Return each revision and count of paths appearing for the first time there, including zero counts. Order by rev.",
+      "attempts": [
+        {
+          "id": 9,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1853,
+          "output": 73,
+          "sql": "SELECT r.rev, COUNT(e.path) FROM (SELECT DISTINCT rev FROM edits) r LEFT JOIN edits e ON r.rev = e.rev AND NOT EXISTS (SELECT 1 FROM edits e2 WHERE e2.path = e.path AND e2.rev < r.rev) GROUP BY r.rev ORDER BY r.rev;",
+          "finish": "STOP",
+          "costMicros": 132,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 9,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 6700,
+          "output": 93,
+          "sql": "WITH AllRevs AS (\n  SELECT DISTINCT rev FROM edits\n),\nFirstRev AS (\n  SELECT path, MIN(rev) AS first_rev\n  FROM edits\n  GROUP BY path\n)\nSELECT ar.rev, COUNT(fr.path) AS count\nFROM AllRevs ar\nLEFT JOIN FirstRev fr ON ar.rev = fr.first_rev\nGROUP BY ar.rev\nORDER BY ar.rev;",
+          "finish": "STOP",
+          "costMicros": 260,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 132,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 132,
+      "ms": 1853
+    },
+    {
+      "id": 10,
+      "question": "List the directories directly under the root, with sum of added lines including subdirectories. Exclude root files. Sort by directory name. Return just the directory name without slash and the sum.",
+      "attempts": [
+        {
+          "id": 10,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1124,
+          "output": 39,
+          "sql": "SELECT substr(path, 1, instr(path, '/') - 1) AS dir, sum(added) FROM edits WHERE path LIKE '%/%' GROUP BY dir ORDER BY dir;",
+          "finish": "STOP",
+          "costMicros": 85,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 10,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 2241,
+          "output": 42,
+          "sql": "SELECT substr(path, 1, instr(path, '/') - 1) AS dir, sum(added) FROM edits WHERE instr(path, '/') > 0 GROUP BY dir ORDER BY dir ASC",
+          "finish": "STOP",
+          "costMicros": 137,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 85,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 85,
+      "ms": 1124
+    },
+    {
+      "id": 11,
+      "question": "For revisions touching both src/ and a file outside src/, return rev and total added lines in src/ only. Sort by rev.",
+      "attempts": [
+        {
+          "id": 11,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 903,
+          "output": 54,
+          "sql": "SELECT rev, SUM(added) FROM edits WHERE path LIKE 'src/%' AND rev IN (SELECT rev FROM edits WHERE path LIKE 'src/%') AND rev IN (SELECT rev FROM edits WHERE path NOT LIKE 'src/%') GROUP BY rev ORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 105,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 11,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 1145,
+          "output": 53,
+          "sql": "SELECT rev, SUM(added) FROM edits WHERE rev IN (SELECT rev FROM edits WHERE path LIKE 'src/%') AND rev IN (SELECT rev FROM edits WHERE path NOT LIKE 'src/%') AND path LIKE 'src/%' GROUP BY rev ORDER BY rev",
+          "finish": "STOP",
+          "costMicros": 161,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 105,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 105,
+      "ms": 903
+    },
+    {
+      "id": 12,
+      "question": "List paths whose first revision had more additions than the total additions across all later revisions of that path. Include singletons. Return path only, sorted.",
+      "attempts": [
+        {
+          "id": 12,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1048,
+          "output": 59,
+          "sql": "SELECT path FROM edits GROUP BY path HAVING added > (SELECT SUM(added) FROM edits e2 WHERE e2.path = edits.path AND e2.rev > (SELECT MIN(rev) FROM edits e3 WHERE e3.path = edits.path)) ORDER BY path;",
+          "finish": "STOP",
+          "costMicros": 113,
+          "sample": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                ".github/workflows/ci.yml"
+              ]
+            ],
+            "actual": []
+          },
+          "full": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                ".dockerignore"
+              ]
+            ],
+            "actual": [
+              [
+                ".github/workflows/ci.yml"
+              ]
+            ]
+          }
+        },
+        {
+          "id": 12,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 1245,
+          "output": 79,
+          "sql": "SELECT path FROM edits GROUP BY path HAVING SUM(CASE WHEN rev = (SELECT MIN(rev) FROM edits e2 WHERE e2.path = edits.path) THEN added ELSE 0 END) > SUM(CASE WHEN rev > (SELECT MIN(rev) FROM edits e2 WHERE e2.path = edits.path) THEN added ELSE 0 END) ORDER BY path;",
+          "finish": "STOP",
+          "costMicros": 227,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 113,
+          "status": "rejected",
+          "reason": "different rows"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "costMicros": 227,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 1,
+      "costMicros": 340,
+      "ms": 2293
+    },
+    {
+      "id": 13,
+      "question": "For each revision after the first, return rev and change in total churn from the immediately preceding revision, oldest first.",
+      "attempts": [
+        {
+          "id": 13,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 3389,
+          "output": 51,
+          "sql": "SELECT rev, (added + removed) - LAG(added + removed) OVER (ORDER BY rev) FROM (SELECT rev, SUM(added) AS added, SUM(removed) AS removed FROM edits GROUP BY rev) WHERE rev > 1;",
+          "finish": "STOP",
+          "costMicros": 99,
+          "sample": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                2,
+                -2603
+              ]
+            ],
+            "actual": [
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "full": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                2,
+                -2603
+              ]
+            ],
+            "actual": [
+              [
+                2,
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "id": 13,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 839,
+          "output": 72,
+          "sql": "WITH rev_churn AS (\n    SELECT rev, SUM(added + removed) AS total_churn\n    FROM edits\n    GROUP BY rev\n)\nSELECT rev, total_churn - LAG(total_churn) OVER (ORDER BY rev) AS churn_change\nFROM rev_churn\nWHERE rev > 1\nORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 207,
+          "sample": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                2,
+                -2603
+              ]
+            ],
+            "actual": [
+              [
+                2,
+                null
+              ]
+            ]
+          },
+          "full": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                2,
+                -2603
+              ]
+            ],
+            "actual": [
+              [
+                2,
+                null
+              ]
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 99,
+          "status": "rejected",
+          "reason": "different rows"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "costMicros": 207,
+          "status": "rejected",
+          "reason": "different rows"
+        }
+      ],
+      "choice": null,
+      "costMicros": 306,
+      "ms": 4228
+    },
+    {
+      "id": 14,
+      "question": "Return path and largest gap between consecutive revision numbers touching that path, only for paths touched at least twice. Order by path.",
+      "attempts": [
+        {
+          "id": 14,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 4705,
+          "output": 59,
+          "sql": "SELECT path, MAX(next_rev - rev) FROM (SELECT path, rev, LEAD(rev) OVER (PARTITION BY path ORDER BY rev) AS next_rev FROM edits) WHERE next_rev IS NOT NULL GROUP BY path HAVING COUNT(*) >= 2 ORDER BY path;",
+          "finish": "STOP",
+          "costMicros": 112,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": false,
+            "reason": "different rows",
+            "expected": [
+              [
+                ".github/workflows/ci.yml",
+                16
+              ]
+            ],
+            "actual": []
+          }
+        },
+        {
+          "id": 14,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 979,
+          "output": 59,
+          "sql": "SELECT path, MAX(rev - prev_rev) AS max_gap FROM (SELECT path, rev, LAG(rev, 1) OVER (PARTITION BY path ORDER BY rev) AS prev_rev FROM edits) WHERE prev_rev IS NOT NULL GROUP BY path ORDER BY path",
+          "finish": "STOP",
+          "costMicros": 176,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 112,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 112,
+      "ms": 4705
+    },
+    {
+      "id": 15,
+      "question": "List each revision and the lower median of per-file churn in that revision, ordered by rev. For even sizes take the smaller middle value.",
+      "attempts": [
+        {
+          "id": 15,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1254,
+          "output": 73,
+          "sql": "SELECT rev, value FROM (SELECT rev, (added + removed) AS value, ROW_NUMBER() OVER (PARTITION BY rev ORDER BY (added + removed) ASC, rowid ASC) AS rn, COUNT(*) OVER (PARTITION BY rev) AS cnt FROM edits) WHERE rn = (cnt + 1) / 2 ORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 134,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 15,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 2753,
+          "output": 125,
+          "sql": "WITH c AS (\n  SELECT rev, added + removed AS churn\n  FROM edits\n),\nranked AS (\n  SELECT rev, churn,\n         ROW_NUMBER() OVER (PARTITION BY rev ORDER BY churn, path) as rn,\n         COUNT(*) OVER (PARTITION BY rev) as cnt\n  FROM (SELECT rev, churn, '' as path FROM c)\n),\nmedians AS (\n  SELECT rev, churn\n  FROM ranked\n  WHERE rn = (cnt + 1) / 2\n)\nSELECT rev, churn FROM medians ORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 342,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 134,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 134,
+      "ms": 1254
+    },
+    {
+      "id": 16,
+      "question": "Find the longest consecutive run of revisions touching any src/ file. Return first and last revision of that run only. If tied take earliest.",
+      "attempts": [
+        {
+          "id": 16,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 2041,
+          "output": 103,
+          "sql": "WITH RECURSIVE\n  src_revs AS (SELECT DISTINCT rev FROM edits WHERE path LIKE 'src/%'),\n  groups AS (SELECT rev, rev - ROW_NUMBER() OVER (ORDER BY rev) as grp FROM src_revs),\n  runs AS (SELECT MIN(rev) as start, MAX(rev) as end, COUNT(*) as len FROM groups GROUP BY grp)\nSELECT start, end FROM runs ORDER BY len DESC, start ASC LIMIT 1;",
+          "finish": "STOP",
+          "costMicros": 179,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 16,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 4884,
+          "output": 165,
+          "sql": "WITH RECURSive\nsrc_revs AS (\n  SELECT DISTINCT rev\n  FROM edits\n  WHERE path LIKE 'src/%'\n),\nnumbered AS (\n  SELECT rev, rev - (ROW_NUMBER() OVER (ORDER BY rev)) as grp\n  FROM src_revs\n),\nruns AS (\n  SELECT MIN(rev) as start_rev, MAX(rev) as end_rev, COUNT(*) as len\n  FROM numbered\n  GROUP BY grp\n),\nmax_len AS (\n  SELECT MAX(len) as ml FROM runs\n)\nSELECT start_rev, end_rev\nFROM runs, max_len\nWHERE runs.len = max_len.ml\nORDER BY start_rev ASC\nLIMIT 1;",
+          "finish": "STOP",
+          "costMicros": 441,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 179,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 179,
+      "ms": 2041
+    },
+    {
+      "id": 17,
+      "question": "For every revision return rev and count of distinct paths seen so far across all revisions up to and including that revision. Order by rev.",
+      "attempts": [
+        {
+          "id": 17,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 2412,
+          "output": 39,
+          "sql": "SELECT rev, (SELECT COUNT(DISTINCT path) FROM edits AS e2 WHERE e2.rev <= e1.rev) FROM edits AS e1 GROUP BY rev ORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 82,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 17,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 1688,
+          "output": 37,
+          "sql": "SELECT rev, (SELECT COUNT(DISTINCT path) FROM edits e2 WHERE e2.rev <= e1.rev) FROM edits e1 GROUP BY rev ORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 121,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 82,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 82,
+      "ms": 2412
+    },
+    {
+      "id": 18,
+      "question": "For each revision find the smallest number of highest-churn files needed to account for at least half the revision churn. Report rev and count, sorted by rev. If churn is zero return zero.",
+      "attempts": [
+        {
+          "id": 18,
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1389,
+          "output": 199,
+          "sql": "WITH RECURSIVE\n  rev_churn AS (SELECT rev, SUM(added + removed) AS total FROM edits GROUP BY rev),\n  ranked AS (SELECT rev, (added + removed) AS churn, ROW_NUMBER() OVER (PARTITION BY rev ORDER BY (added + removed) DESC) AS rnk, SUM(added + removed) OVER (PARTITION BY rev ORDER BY (added + removed) DESC) AS running FROM edits),\n  counts(rev, count) AS (\n    SELECT rev, 0 FROM rev_churn WHERE total = 0\n    UNION ALL\n    SELECT r.rev, MIN(r.rnk)\n    FROM ranked r\n    JOIN rev_churn rc ON r.rev = rc.rev\n    WHERE r.running >= (rc.total + 1) / 2.0\n    GROUP BY r.rev\n  )\nSELECT rev, count FROM counts ORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 325,
+          "sample": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          },
+          "full": {
+            "passCheck": true,
+            "reason": "match",
+            "expected": [],
+            "actual": []
+          }
+        },
+        {
+          "id": 18,
+          "model": "gemini-3.5-flash-lite",
+          "ms": 2995,
+          "output": 322,
+          "sql": "WITH file_churn AS (\n  SELECT rev, added + removed AS churn\n  FROM edits\n),\nrev_total AS (\n  SELECT rev, SUM(churn) AS total_churn\n  FROM file_churn\n  GROUP BY rev\n),\nranked_files AS (\n  SELECT \n    f.rev,\n    f.churn,\n    SUM(f.churn) OVER (PARTITION BY f.rev ORDER BY f.churn DESC, f.path ASC) AS running_churn,\n    ROW_NUMBER() OVER (PARTITION BY f.rev ORDER BY f.churn DESC, f.path ASC) AS file_rank\n  FROM file_churn f\n),\nhalf_churn AS (\n  SELECT \n    r.rev,\n    rt.total_churn,\n    r.file_rank,\n    r.running_churn,\n    LAG(r.running_churn, 1, 0) OVER (PARTITION BY r.rev ORDER BY r.file_rank) AS prev_running\n  FROM ranked_files r\n  JOIN rev_total rt ON r.rev = rt.rev\n)\nSELECT \n  rev,\n  CASE \n    WHEN total_churn = 0 THEN 0\n    ELSE MIN(file_rank)\n  END AS count\nFROM half_churn\nWHERE total_churn = 0 OR running_churn * 2 >= total_churn\nGROUP BY rev, total_churn\nORDER BY rev;",
+          "finish": "STOP",
+          "costMicros": 837,
+          "sample": {
+            "passCheck": false,
+            "reason": "no such column: f.path"
+          },
+          "full": {
+            "passCheck": false,
+            "reason": "no such column: f.path"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "costMicros": 325,
+          "status": "accepted",
+          "reason": "match"
+        }
+      ],
+      "choice": 0,
+      "costMicros": 325,
+      "ms": 1389
+    }
+  ]
+}

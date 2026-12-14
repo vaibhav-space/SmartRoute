@@ -21,9 +21,14 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: npm ci
       - run: npm run check
       - run: npm run demo
+      - run: npm run sql
+      - run: git diff --exit-code -- reports/sql.json reports/sql.html
       - run: git diff --exit-code -- reports/gemini.md reports/paired.md
       - run: node tests/package.mjs
       # Consumers install this package straight from a commit tarball, which

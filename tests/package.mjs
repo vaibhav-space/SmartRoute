@@ -9,13 +9,31 @@ try {
   const [archive] = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", dir]));
   const run = (cmd, ...args) => execFileSync(cmd, args, { cwd: dir, encoding: "utf8" });
   writeFileSync(join(dir, "package.json"), '{"private":true,"type":"module"}');
-  run("npm", "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", "./"+archive.filename);
-  run(process.execPath, "--input-type=module", "-e", 'import {tryRoute} from "smartroute"; if(typeof tryRoute !== "function") process.exit(1)');
+  run(
+    "npm",
+    "install",
+    "--offline",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    "./" + archive.filename,
+  );
+  run(
+    process.execPath,
+    "--input-type=module",
+    "-e",
+    'import {tryRoute} from "smartroute"; if(typeof tryRoute !== "function") process.exit(1)',
+  );
   const cli = join(dir, "node_modules/.bin/smartroute");
   assert.ok(JSON.parse(run(cli, "--json", "hello")).model);
   run(cli, "replay", "node_modules/smartroute/fixtures/gemini.jsonl", "fresh");
   assert.equal(readFileSync(join(dir, "fresh.md"), "utf8"), readFileSync("reports/gemini.md", "utf8"));
+  run(cli, "sql", "verified");
+  assert.deepEqual(
+    JSON.parse(readFileSync(join(dir, "verified.json"))),
+    JSON.parse(readFileSync("reports/sql.json")),
+  );
   console.log("Offline tarball installation, ESM import and CLI replay passed");
 } finally {
-  rmSync(dir, {recursive:true,force:true});
+  rmSync(dir, { recursive: true, force: true });
 }

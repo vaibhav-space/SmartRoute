@@ -9,3 +9,4 @@ report.html
 report.md
 report.json
 fixtures/*.local.jsonl
+fixtures/sql/*.local.jsonl

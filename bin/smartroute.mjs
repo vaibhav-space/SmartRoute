@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 const [cmd, ...args] = process.argv.slice(2);
-if (cmd === "replay") {
+if (cmd === "sql") {
+  const { run } = await import("../lab/sql/audit.mjs");
+  await run(args);
+} else if (cmd === "sql-live") {
+  const { live } = await import("../lab/sql/live.mjs");
+  console.log(JSON.stringify(await live(Number(args[0])), null, 2));
+} else if (cmd === "replay") {
   const { run } = await import("../lab/replay.mjs");
   run(args);
 } else if (cmd === "serve") {
@@ -9,7 +15,7 @@ if (cmd === "replay") {
 } else {
   if (cmd === "--help" || cmd === "-h")
     console.log(
-      "  smartroute replay [simulation|file.jsonl] [output-prefix] [quality-floor] [model1,model2,...]\n  smartroute serve",
+      "  smartroute sql [output-prefix] (Python 3.11+)\n  smartroute sql-live <question-number> (paid, GEMINI_API_KEY)\n  smartroute replay [simulation|file.jsonl] [output-prefix] [quality-floor] [model1,model2,...]\n  smartroute serve",
     );
   await import("../dist/cli.js");
 }
