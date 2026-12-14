@@ -30,6 +30,32 @@ try {
     "-e",
     'import {createGateway} from "smartroute/gateway"; if(typeof createGateway !== "function") process.exit(1)',
   );
+  writeFileSync(
+    join(dir, "consumer.mts"),
+    `
+    import {createGateway, type GatewayConfig} from "smartroute/gateway";
+    import {tryRoute} from "smartroute";
+    const config: GatewayConfig = {
+      targets:[{id:"test",baseURL:"http://127.0.0.1:11434/v1",model:"test",preferFor:["chat"],contextWindow:4096,maxOutputTokens:512,inputPrice:0,outputPrice:0}],
+      checks:{known:({message})=>message.content ? "accept" : "retry"}
+    };
+    createGateway(config).close();
+    void tryRoute;
+  `,
+  );
+  run(
+    process.execPath,
+    join(process.cwd(), "node_modules/typescript/bin/tsc"),
+    "--noEmit",
+    "--strict",
+    "--module",
+    "NodeNext",
+    "--target",
+    "ES2022",
+    "--typeRoots",
+    join(process.cwd(), "node_modules/@types"),
+    "consumer.mts",
+  );
   const cli = join(dir, "node_modules/.bin/smartroute");
   assert.ok(JSON.parse(run(cli, "--json", "hello")).model);
   run(cli, "replay", "node_modules/smartroute/fixtures/gemini.jsonl", "fresh");

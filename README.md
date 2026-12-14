@@ -1,5 +1,38 @@
 # SmartRoute
 
+**Route OpenAI SDK requests between local and hosted models. Check answers, share duplicate calls and track what each client spends.**
+
+[Gateway guide](GATEWAY.md) · [JavaScript](examples/chat.mjs) · [Python](examples/chat.py) · [Model configuration](examples/providers.json) · [Source and license](#license-and-scope)
+
+## Start in your terminal
+
+Use Node 20.19+ from a checkout. The CLI and library ship compiled with zero runtime npm dependencies.
+
+```sh
+# Pick one. The local command expects an existing local model server.
+node bin/smartroute.mjs serve --local llama3.2
+node bin/smartroute.mjs serve --gemini  # uses GEMINI_API_KEY, may incur charges
+```
+
+Point your OpenAI client at `http://127.0.0.1:8787/v1`. Use model `auto`, `eco`, `local` or a specific target ID. Preview a routing decision before paying for inference.
+
+```sh
+curl -s http://127.0.0.1:8787/v1/route -H 'Content-Type: application/json' \
+  -d '{"model":"auto","messages":[{"role":"user","content":"Review this diff."}]}'
+```
+
+| When you need to… | Use |
+|---|---|
+| Keep a prompt on a loopback endpoint through failover | `X-SmartRoute-Scope: local` |
+| Spend less on concurrent duplicate requests | [Opt-in per-client request sharing](examples/shared.mjs) |
+| Find out why an agent retried or spent money | [Client budgets and request receipts](GATEWAY.md#give-an-agent-a-budget) |
+| Check IDs or business rules before accepting output | [Application-defined checks](examples/checked.mjs) |
+| Handle partial answers and tool calls | [Streaming and tool contracts](GATEWAY.md#protocol-boundaries) |
+
+The gateway defaults to a loopback listener. Configure client credentials before sharing it. See [how to run multiple providers](GATEWAY.md). The core selector also works without an HTTP server.
+
+## A real routing experiment
+
 **Two Gemini models got 15 of 18 SQL questions right. They missed different questions.**
 
 SmartRoute tried the cheaper model first, checked the returned rows, and paid for a second answer twice. It recovered one failure, abstained once, and let one wrong answer through. You can inspect every query and rerun the checks locally.
@@ -99,9 +132,7 @@ curl -s http://127.0.0.1:8787/metrics
 
 Use a fresh server for each fault mode. Options are `none`, `invalid`, `429`, `timeout`, `refusal` and `outage`. Faults target the first attempt of every request except outage, which affects both attempts. Under repeated faults every model can eventually open its circuit.
 
-The gateway accepts non-streaming text chat and optional JSON object output. It chooses the model, fixes the output limit at 128 tokens and rejects tool execution. The host demo validates a proposed action before running a read-only lookup. The gateway allows two attempts within an eight-second inference deadline. Explicit refusals stop retries. In-memory circuits and probe leases are per process. Metrics use Prometheus exposition text and opt-in attempt traces use OTLP-style JSON on stdout.
-
-For local live testing set `GEMINI_API_KEY` in your environment and run `SMARTROUTE_LIVE=1 npm run serve`. This sends messages to Google and may incur costs. The demo server has no authentication. Keep it on loopback. To use training outcomes set `SMARTROUTE_TRAINING=fixtures/gemini.jsonl` and send an `X-Task-Kind` header matching a training label. Without a matching label, routing uses portfolio scores.
+See [the gateway guide](GATEWAY.md) for real endpoints, streaming, function tools, client credentials, per-client budgets and the optional training policy. The default mock mode remains available for offline failure testing.
 
 A mock container can be built with `docker build -t smartroute .` and run with `docker run --rm -p 127.0.0.1:8787:8787 smartroute`.
 
@@ -349,4 +380,4 @@ SMARTROUTE_API_KEY=… SMARTROUTE_BASE_URL=… SMARTROUTE_CATALOG_URL=… npm ru
 
 ## License and scope
 
-SmartRoute is maintained by [Vaibhav](https://github.com/vaibhav-space/SmartRoute) under the [MIT License](LICENSE). It implements a deterministic classifier, token estimator, portfolio router and catalog, plus strict eligibility diagnostics, policy replay, an evaluation dataset and viewer, and a fault-testing gateway.
+SmartRoute is maintained by [Vaibhav](https://github.com/vaibhav-space/SmartRoute) under the [MIT License](LICENSE). It implements a deterministic classifier, token estimator, portfolio router and catalog, plus strict eligibility diagnostics, policy replay, an evaluation dataset and viewer, a multi-provider gateway, and application-level verification.

@@ -1,7 +1,7 @@
 {
   "name": "smartroute",
-  "version": "0.5.0",
-  "description": "SmartRoute \u2014 deterministic, constraint-first automatic LLM model selection.",
+  "version": "0.6.0",
+  "description": "Local-first LLM routing for OpenAI clients with verified fallback, streaming, request sharing and per-client budgets.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -30,7 +30,9 @@
     "ENGINEERING_PLAN.md",
     "fixtures/sql/history.json",
     "fixtures/sql/responses.jsonl",
-    "SQL_REPLAY.md"
+    "SQL_REPLAY.md",
+    "GATEWAY.md",
+    "examples"
   ],
   "scripts": {
     "build": "tsup",
