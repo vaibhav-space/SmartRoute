@@ -2,6 +2,20 @@ import { accounts } from "./accounts.mjs";
 import { DEFAULT_ROUTING_CONFIG, tryRoute, estimateTokens } from "../dist/index.js";
 import { models, rates } from "./workload.mjs";
 
+const tasks = new Set([
+  "chat",
+  "extraction",
+  "code_edit",
+  "code_agent",
+  "tool_agent",
+  "tool_agent_parallel",
+  "debug",
+  "reasoning",
+  "reasoning_mcq",
+  "reasoning_math",
+  "long_context",
+  "vision",
+]);
 export const defaults = models.map((id) => ({
   id,
   model: id,
@@ -34,6 +48,11 @@ export function providers(config, env = process.env) {
       ![t.inputPrice, t.outputPrice].every((n) => Number.isFinite(n) && n >= 0)
     )
       throw Error("Invalid metadata for " + t.id);
+    if (
+      t.preferFor !== undefined &&
+      (!Array.isArray(t.preferFor) || t.preferFor.some((k) => !tasks.has(k)))
+    )
+      throw Error("Unknown preferred task for " + t.id);
     const base = new URL(t.baseURL);
     const local = ["127.0.0.1", "[::1]"].includes(base.hostname);
     if (
@@ -59,6 +78,7 @@ export function providers(config, env = process.env) {
       inputPrice,
       outputPrice,
       local,
+      preferFor: [...(t.preferFor ?? [])],
       json: t.json === true,
       tools: t.tools === true,
       stream: t.stream === true,
@@ -142,10 +162,21 @@ export function plan({ body, prompt, targets, breaker, scope, cap, policy, kind 
     };
   const { tier, taskType, candidates } = result.decision;
   const estimates = Object.fromEntries(eligible.map((t) => [t.id, t.cost]));
-  if (requested === "eco") candidates.sort((a, b) => estimates[a] - estimates[b]);
-  else if (policy && candidates.length) {
+  const preferred = new Set(eligible.filter((t) => t.preferFor?.includes(taskType)).map((t) => t.id));
+  let strategy = "portfolio";
+  if (!["auto", "eco", "local"].includes(requested)) strategy = "pinned";
+  else if (requested === "eco") {
+    strategy = "estimated_cost";
+    candidates.sort((a, b) => estimates[a] - estimates[b]);
+  } else if (preferred.size) {
+    strategy = "task_preference";
+    candidates.sort((a, b) => Number(preferred.has(b)) - Number(preferred.has(a)));
+  } else if (policy && candidates.length) {
     const pick = policy(kind, candidates).model;
-    if (candidates.includes(pick)) candidates.unshift(...candidates.splice(candidates.indexOf(pick), 1));
+    if (candidates.includes(pick)) {
+      strategy = "training";
+      candidates.unshift(...candidates.splice(candidates.indexOf(pick), 1));
+    }
   }
-  return { tier, taskType, estimatedInputTokens: input, candidates, estimates, rejected };
+  return { tier, taskType, strategy, estimatedInputTokens: input, candidates, estimates, rejected };
 }

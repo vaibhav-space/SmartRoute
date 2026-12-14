@@ -480,3 +480,13 @@ test("unknown checks fail closed, invalid answers never enter the cache", async 
   const r = await ask({}, { "x-smartroute-check": "always" });
   assert.equal((await r.json()).error.code, "no_verified_answer");
 });
+test("task preferences apply only after hard filters and don't override eco", async (t) => {
+  const { ask } = await setup(t, providers({ targets: [meta, { ...remote, preferFor: ["chat"] }] }));
+  const preview = async (body = {}, headers = {}) => (await ask(body, headers, "/route")).json();
+  const suggested = await preview();
+  assert.equal(suggested.strategy, "task_preference");
+  assert.deepEqual(suggested.candidates, ["cloud", "desk"]);
+  assert.deepEqual((await preview({ model: "eco" })).candidates, ["desk", "cloud"]);
+  assert.deepEqual((await preview({ model: "local" })).candidates, ["desk"]);
+  assert.deepEqual((await preview({}, { "x-smartroute-max-usd": "0" })).candidates, ["desk"]);
+});

@@ -13,6 +13,7 @@ export interface Target {
   stream?: boolean;
   json?: boolean;
   tools?: boolean;
+  preferFor?: import("../dist/index.js").TaskType[];
 }
 export interface Client {
   keyEnv: string;

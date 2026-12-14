@@ -469,6 +469,7 @@ export function gateway({
           ms: Math.round(elapsed),
           cache: ticket?.state ?? "bypass",
           check: decision.check,
+          strategy: decision.strategy,
           tier: decision.tier,
           taskType: decision.taskType,
           model: res.getHeader("x-smartroute-model"),
@@ -483,8 +484,18 @@ export function gateway({
     }
   });
 }
-export function start() {
-  const live = process.env.SMARTROUTE_LIVE === "1";
+export function start(args = []) {
+  const [mode, value] = args;
+  const live = mode === "--gemini" || process.env.SMARTROUTE_LIVE === "1";
+  const local = mode === "--local";
+  if (
+    args.length &&
+    !(
+      (["--config", "--local"].includes(mode) && args.length === 2 && value) ||
+      (mode === "--gemini" && args.length === 1)
+    )
+  )
+    throw Error("Usage: smartroute serve [--config FILE | --local MODEL | --gemini]");
   const training = process.env.SMARTROUTE_TRAINING;
   const policy = training
     ? fit(
@@ -496,11 +507,29 @@ export function start() {
         models,
       )
     : undefined;
-  const file = process.env.SMARTROUTE_CONFIG;
-  if (file && live) throw Error("Choose SMARTROUTE_CONFIG or SMARTROUTE_LIVE");
-  const configured = file ? providers(JSON.parse(readFileSync(file, "utf8"))) : null;
+  const file = mode === "--config" ? value : process.env.SMARTROUTE_CONFIG;
+  if ([!!file, live, local].filter(Boolean).length > 1) throw Error("Choose only one provider mode");
+  const configured = local
+    ? providers({
+        targets: [
+          {
+            id: "desktop",
+            model: value,
+            baseURL: "http://127.0.0.1:11434/v1",
+            contextWindow: 4096,
+            maxOutputTokens: 1024,
+            inputPrice: 0,
+            outputPrice: 0,
+            stream: true,
+          },
+        ],
+      })
+    : file
+      ? providers(JSON.parse(readFileSync(file, "utf8")))
+      : null;
   const server = gateway({
     policy,
+    deadline: local ? 120000 : 30000,
     ...(configured ?? {
       send: live ? gemini(process.env.GEMINI_API_KEY) : mock(process.env.SMARTROUTE_FAULT),
     }),
@@ -509,6 +538,10 @@ export function start() {
     },
   });
   server.listen(Number(process.env.PORT ?? 8787), process.env.SMARTROUTE_HOST ?? "127.0.0.1", () =>
-    console.log("SmartRoute", file ? "configured" : live ? "Gemini" : "local mock", server.address()),
+    console.log(
+      "SmartRoute",
+      local ? "loopback" : file ? "configured" : live ? "Gemini" : "local mock",
+      server.address(),
+    ),
   );
 }

@@ -11,11 +11,11 @@ if (cmd === "sql") {
   run(args);
 } else if (cmd === "serve") {
   const { start } = await import("../lab/gateway.mjs");
-  start();
+  start(args);
 } else {
   if (cmd === "--help" || cmd === "-h")
     console.log(
-      "  smartroute sql [output-prefix] (Python 3.11+)\n  smartroute sql-live <question-number> (paid, GEMINI_API_KEY)\n  smartroute replay [simulation|file.jsonl] [output-prefix] [quality-floor] [model1,model2,...]\n  smartroute serve",
+      "  smartroute sql [output-prefix] (Python 3.11+)\n  smartroute sql-live <question-number> (paid, GEMINI_API_KEY)\n  smartroute replay [simulation|file.jsonl] [output-prefix] [quality-floor] [model1,model2,...]\n  smartroute serve [--config FILE | --local MODEL | --gemini]",
     );
   await import("../dist/cli.js");
 }
