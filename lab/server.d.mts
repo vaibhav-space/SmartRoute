@@ -36,11 +36,12 @@ export type AnswerCheck = (request: {
 export interface GatewayConfig {
   targets: Target[];
   clients?: Client[];
+  maxConcurrent?: number;
   deadlineMs?: number;
   checks?: Record<string, AnswerCheck>;
   requiredCheck?: string;
 }
-export function createGateway(config: GatewayConfig): Server;
+export function createGateway(config: GatewayConfig): Server & { drain(): Promise<void> };
 
 export function discover(options?: {
   baseURL?: string;

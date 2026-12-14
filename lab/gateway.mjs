@@ -89,15 +89,51 @@ export function gateway({
   breaker = new CircuitBreaker(),
   onTrace = () => {},
   policy,
+  maxConcurrent = 64,
 } = {}) {
-  const metrics = { requests: 0, attempts: 0, retries: 0, exhausted: 0, cancelled: 0 };
+  if (!Number.isSafeInteger(maxConcurrent) || maxConcurrent < 1) throw Error("Invalid maxConcurrent");
+  let active = 0,
+    draining = false;
+  const pending = new Set();
+  const metrics = { overloaded: 0, requests: 0, attempts: 0, retries: 0, exhausted: 0, cancelled: 0 };
   const buckets = [10, 50, 100, 500, 1000, 5000, Infinity].map((le) => ({ le, n: 0 }));
   let total = 0;
-  return createServer(async (req, res) => {
+  const server = createServer({ headersTimeout: 10000, requestTimeout: 30000 }, (req, res) => {
+    res.once("finish", () => {
+      if (draining) setImmediate(() => server.closeIdleConnections());
+    });
+    const work = handle(req, res)
+      .catch(() => {
+        if (!res.headersSent) json(res, 500, { error: "internal_error" });
+        else res.destroy();
+      })
+      .finally(() => pending.delete(work));
+    pending.add(work);
+  });
+  let closing;
+  server.drain = () => {
+    draining = true;
+    return (closing ??= new Promise((resolve) => server.close(resolve))
+      .then(() => Promise.allSettled([...pending]))
+      .then(() => {}));
+  };
+  return server;
+  async function handle(req, res) {
+    res.setHeader("cache-control", "no-store");
+    if (req.method === "GET" && req.url === "/healthz") return json(res, 200, { live: true });
+    if (draining) return json(res, 503, { error: "draining" });
     if (req.headers.origin !== undefined) return json(res, 403, { error: "browser_origin_denied" });
     const account = identify?.(req.headers.authorization);
     if (identify && !account)
       return json(res, 401, { error: { code: "invalid_client", message: "Client key required" } });
+    if (req.method === "GET" && req.url === "/readyz") {
+      try {
+        await account?.snapshot();
+        return json(res, draining ? 503 : 200, { ready: !draining });
+      } catch {
+        return json(res, 503, { ready: false });
+      }
+    }
     const targets = account?.targets ?? allTargets;
     if (req.method === "GET" && req.url === "/v1/outcomes") {
       if (!account?.learning) return json(res, 404, { error: "learning_disabled" });
@@ -129,6 +165,8 @@ export function gateway({
       res.setHeader("content-type", "text/plain; version=0.0.4");
       return res.end(
         [
+          "smartroute_in_flight " + active,
+          "smartroute_concurrency_limit " + maxConcurrent,
           ...Object.entries(metrics).map(([k, v]) => "smartroute_" + k + "_total " + v),
           ...buckets.map(
             (b) =>
@@ -155,6 +193,12 @@ export function gateway({
       !["/v1/chat/completions", "/v1/route", "/v1/feedback"].includes(req.url)
     )
       return json(res, 404, { error: "not_found" });
+    if (active >= maxConcurrent) {
+      metrics.overloaded++;
+      res.setHeader("retry-after", "1");
+      return json(res, 503, { error: { code: "overloaded", message: "Gateway capacity reached" } });
+    }
+    active++;
     const traceId = hex(16),
       start = performance.now(),
       spans = [];
@@ -537,6 +581,7 @@ export function gateway({
         return json(res, 503, { error: { code: "ledger_unavailable" } });
       if (!controller.signal.aborted && !res.headersSent) json(res, 400, { error: "invalid_request" });
     } finally {
+      active--;
       ticket?.complete?.(cached);
       if (controller.signal.aborted) metrics.cancelled++;
       const elapsed = performance.now() - start;
@@ -571,9 +616,18 @@ export function gateway({
       for (const b of buckets) if (elapsed <= b.le) b.n++;
       onTrace({ resourceSpans: [{ scopeSpans: [{ scope: { name: "smartroute" }, spans }] }] });
     }
-  });
+  }
+}
+function supervise(server, deadline) {
+  const stop = () => {
+    const timer = setTimeout(() => process.exit(1), deadline + 10000);
+    server.drain().then(() => clearTimeout(timer));
+  };
+  process.once("SIGTERM", stop);
+  process.once("SIGINT", stop);
 }
 export async function start(args = []) {
+  const maxConcurrent = Number(process.env.SMARTROUTE_MAX_CONCURRENT ?? 64);
   const [mode, value] = args;
   if (mode === "--discover") {
     if (process.env.SMARTROUTE_CONFIG || process.env.SMARTROUTE_LIVE === "1" || args.length > 2)
@@ -583,7 +637,8 @@ export async function start(args = []) {
       throw Error("Automatic serving requires loopback. Use discover to review other hosts.");
     const { discover } = await import("./discover.mjs");
     const config = await discover({ baseURL });
-    const server = gateway({ ...providers(config), deadline: 120000 });
+    const server = gateway({ ...providers(config), deadline: 120000, maxConcurrent });
+    supervise(server, 120000);
     return server.listen(Number(process.env.PORT ?? 8787), "127.0.0.1", () =>
       console.log(
         "SmartRoute loopback",
@@ -635,6 +690,7 @@ export async function start(args = []) {
       : null;
   const server = gateway({
     policy,
+    maxConcurrent,
     deadline: local ? 120000 : 30000,
     ...(configured ?? {
       send: live ? gemini(process.env.GEMINI_API_KEY) : mock(process.env.SMARTROUTE_FAULT),
@@ -643,6 +699,7 @@ export async function start(args = []) {
       if (process.env.SMARTROUTE_TRACE === "1") console.log(JSON.stringify(t));
     },
   });
+  supervise(server, local ? 120000 : 30000);
   server.listen(Number(process.env.PORT ?? 8787), process.env.SMARTROUTE_HOST ?? "127.0.0.1", () =>
     console.log(
       "SmartRoute",

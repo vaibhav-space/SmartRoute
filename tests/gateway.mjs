@@ -560,3 +560,45 @@ for (const learning of ["active", "shadow"])
     assert.deepEqual((await preview("local")).candidates, ["desk"]);
     assert.equal((await preview("eco")).candidates[0], "desk");
   });
+
+test(
+  "shed overload before dispatch, keep probes responsive and drain admitted work",
+  { timeout: 5000 },
+  async (t) => {
+    assert.throws(() => gateway({ maxConcurrent: 0 }), /maxConcurrent/);
+    let release,
+      started,
+      calls = 0;
+    const hold = new Promise((resolve) => (release = resolve));
+    const entered = new Promise((resolve) => (started = resolve));
+    const server = gateway({
+      maxConcurrent: 1,
+      send: async (...args) => {
+        calls++;
+        started();
+        await hold;
+        return mock()(...args);
+      },
+    });
+    const url = await listen(t, server);
+    const ask = () =>
+      fetch(url + "/chat/completions", { method: "POST", body: JSON.stringify({ messages }) });
+    const pending = ask();
+    await entered;
+    const rejected = await ask();
+    assert.equal(rejected.status, 503);
+    assert.equal(rejected.headers.get("retry-after"), "1");
+    assert.equal((await rejected.json()).error.code, "overloaded");
+    assert.equal((await fetch(new URL("/readyz", url))).status, 200);
+    const metrics = await (await fetch(new URL("/metrics", url))).text();
+    assert.match(metrics, /smartroute_in_flight 1/);
+    assert.match(metrics, /smartroute_overloaded_total 1/);
+    const done = server.drain();
+    assert.equal(server.drain(), done);
+    assert.equal(server.listening, false);
+    release();
+    assert.equal((await pending).status, 200);
+    await done;
+    assert.equal(calls, 1);
+  },
+);

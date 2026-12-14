@@ -2,7 +2,14 @@ import { providers } from "./targets.mjs";
 import { gateway } from "./gateway.mjs";
 
 /** Node entry point. Constructing the server never binds a port. */
-export function createGateway({ targets, clients, checks = {}, requiredCheck, deadlineMs = 30000 }) {
+export function createGateway({
+  targets,
+  clients,
+  maxConcurrent,
+  checks = {},
+  requiredCheck,
+  deadlineMs = 30000,
+}) {
   if (!Number.isSafeInteger(deadlineMs) || deadlineMs < 100 || deadlineMs > 300000)
     throw Error("Deadline must be 100–300000ms");
   if (
@@ -18,6 +25,7 @@ export function createGateway({ targets, clients, checks = {}, requiredCheck, de
     throw Error("Unknown required check");
   return gateway({
     ...providers({ targets, clients }),
+    maxConcurrent,
     deadline: deadlineMs,
     checks: { ...checks },
     requiredCheck,
