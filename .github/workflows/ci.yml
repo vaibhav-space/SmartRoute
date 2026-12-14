@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - run: npm run check
+      - run: npm run fleet
+        if: matrix.node != 20
       - run: npm run demo
       - run: npm run sql
       - run: git diff --exit-code -- reports/sql.json reports/sql.html

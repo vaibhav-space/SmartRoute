@@ -21,7 +21,7 @@ if (cmd === "mcp") {
 } else {
   if (cmd === "--help" || cmd === "-h")
     console.log(
-      "  smartroute sql [output-prefix] (Python 3.11+)\n  smartroute sql-live <question-number> (paid, GEMINI_API_KEY)\n  smartroute replay [simulation|file.jsonl] [output-prefix] [quality-floor] [model1,model2,...]\n  smartroute serve [--config FILE | --local MODEL | --gemini]",
+      "  smartroute sql [output-prefix] (Python 3.11+)\n  smartroute sql-live <question-number> (paid, GEMINI_API_KEY)\n  smartroute replay [simulation|file.jsonl] [output-prefix] [quality-floor] [model1,model2,...]\n  smartroute serve [--config FILE | --local MODEL | --gemini | --discover [BASE_URL]]\n  smartroute discover [BASE_URL] [openai|ollama] [KEY_ENV]\n  smartroute ledger FILE (Node 22.13+)\n  smartroute mcp [--allow-inference] [--allow-feedback]",
     );
   await import("../dist/cli.js");
 }

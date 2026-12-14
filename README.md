@@ -4,6 +4,10 @@
 
 [Gateway guide](GATEWAY.md) · [JavaScript](examples/chat.mjs) · [Python](examples/chat.py) · [Model configuration](examples/providers.json) · [Source and license](#license-and-scope)
 
+## Watch two gateways learn from the same results
+
+Run `npm ci && npm run fleet` from a checkout with Node 22.13+. Two MCP clients share one budget across two gateways. Replay 30 recorded Gemini answers, grade each one and see which model a second gateway would choose for math. No API key required. [Run it with your own models](FLEET.md).
+
 ## Start in your terminal
 
 Use Node 20.19+ from a checkout. The CLI and library ship compiled with zero runtime npm dependencies.

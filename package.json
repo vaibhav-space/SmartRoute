@@ -1,6 +1,6 @@
 {
   "name": "smartroute",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Local-first LLM routing for OpenAI clients with verified fallback, streaming, request sharing and per-client budgets.",
   "type": "module",
   "main": "dist/index.js",
@@ -32,7 +32,8 @@
     "fixtures/sql/responses.jsonl",
     "SQL_REPLAY.md",
     "GATEWAY.md",
-    "examples"
+    "examples",
+    "FLEET.md"
   ],
   "scripts": {
     "build": "tsup",
@@ -46,7 +47,8 @@
     "load": "node lab/load.mjs",
     "serve": "node bin/smartroute.mjs serve",
     "sql": "node bin/smartroute.mjs sql reports/sql",
-    "showcase": "node showcase/render.mjs"
+    "showcase": "node showcase/render.mjs",
+    "fleet": "node examples/fleet.mjs"
   },
   "keywords": [
     "llm",

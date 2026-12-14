@@ -66,7 +66,7 @@ The first client has a $0.05 process-lifetime allocation. The second can only us
 2. On completion, provider prompt and completion tokens determine the charge rounded up to a microdollar. Without usable counts, including ambiguous disconnects and some HTTP errors, the ledger keeps the full reservation. Request stream_options.include_usage for providers that support it.
 3. GET /v1/budget returns spent, reserved, remaining, attempts, missing usage and overruns. Budget exhaustion returns HTTP 429 with client_budget. Turn off SDK retries for this case.
 
-All balances, receipts, cache entries and breakers are in memory. Restarting resets them. Multiple replicas have independent allocations. Estimates can be wrong, hidden reasoning may be billed separately, and an overrun cannot undo charges. This is a local admission control mechanism, not a billing service.
+With budgetMicros each process has an independent in-memory allocation. [Configure a shared ledger](FLEET.md) for persistent balances and outcome histories. Receipts, cache entries and breakers remain process-local. Estimates can be wrong, hidden reasoning may be billed separately, and an overrun cannot undo charges. This is a local admission control mechanism, not a billing service.
 
 ## Inspect a failure or an unexpected bill
 

@@ -18,8 +18,7 @@ export interface Target {
 export type Client = {
   keyEnv: string;
   allow: string[];
-  /** Process lifetime budget in millionths of a dollar. */
-
+  /** Optional per-client cache lifetime in seconds. */
   cacheSeconds?: number;
   learning?: "shadow" | "active";
   minimum?: number;
