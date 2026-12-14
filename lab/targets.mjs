@@ -100,7 +100,7 @@ export function plan({ body, prompt, targets, breaker, scope, cap, policy, kind 
             ? "unavailable"
             : body.stream && !t.stream
               ? "stream"
-              : body.tools && !t.tools
+              : (body.tools || body.messages?.some((m) => m.role === "tool")) && !t.tools
                 ? "tools"
                 : body.response_format && !t.json
                   ? "json"

@@ -1,3 +1,5 @@
+import { relay, mockStream } from "./stream.mjs";
+import { validMessages, validTools, validOutput } from "./tools.mjs";
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
@@ -34,6 +36,7 @@ export function mock(fault = "none") {
         : mode === "refusal"
           ? "I cannot help with that."
           : JSON.stringify(example?.expected ?? { mock: true });
+    if (body.stream) return mockStream(model, content);
     return Response.json({
       id: "mock-" + hex(6),
       created: Math.floor(Date.now() / 1000),
@@ -134,13 +137,11 @@ export function gateway({
         return json(res, 404, { error: "unknown_model" });
 
       if (
-        !Array.isArray(messages) ||
-        !messages.length ||
-        messages.some(
-          (m) => !["system", "user", "assistant"].includes(m?.role) || typeof m.content !== "string",
-        ) ||
-        body.stream ||
-        body.tools ||
+        !validMessages(messages) ||
+        !validTools(body) ||
+        (body.stream !== undefined && typeof body.stream !== "boolean") ||
+        (body.stream && (body.tools || body.response_format)) ||
+        (body.tools && body.response_format) ||
         (body.n !== undefined && body.n !== 1) ||
         (body.response_format && body.response_format.type !== "json_object") ||
         (body.temperature !== undefined &&
@@ -149,7 +150,10 @@ export function gateway({
           (!Number.isSafeInteger(body.max_tokens) || body.max_tokens < 1))
       )
         return json(res, 400, { error: "unsupported_request" });
-      const prompt = messages.map((m) => m.content).join("\n");
+      const prompt =
+        body.tools || messages.some((m) => m.tool_calls || m.role === "tool")
+          ? JSON.stringify({ messages, tools: body.tools })
+          : messages.map((m) => m.content).join("\n");
       const route = plan({
         body,
         prompt,
@@ -163,7 +167,19 @@ export function gateway({
       const chain = route.candidates;
       if (req.url === "/v1/route") return json(res, 200, route);
       const outbound = {
-        messages: messages.map(({ role, content }) => ({ role, content })),
+        messages: messages.map(({ role, content, tool_call_id, tool_calls }) => ({
+          role,
+          content,
+          tool_call_id,
+          tool_calls,
+        })),
+        ...(body.stream
+          ? {
+              stream: true,
+              ...(body.stream_options?.include_usage ? { stream_options: { include_usage: true } } : {}),
+            }
+          : {}),
+        ...(body.tools ? { tools: body.tools, tool_choice: body.tool_choice } : {}),
         max_tokens: body.max_tokens ?? 128,
         ...(body.temperature !== undefined ? { temperature: body.temperature } : {}),
         ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
@@ -195,6 +211,15 @@ export function gateway({
           reason = "http_" + r.status;
           if (r.ok) {
             reason = "malformed";
+            if (body.stream) {
+              reason = await relay(r, res, signal, {
+                "x-smartroute-model": model,
+                "x-attempts": String(spans.length),
+                "x-smartroute-estimated-usd": String(route.estimates[model]),
+              });
+              breaker.recordSuccess(model);
+              return;
+            }
             const result = await r.json();
             const choice = result.choices?.[0],
               message = choice?.message;
@@ -207,9 +232,11 @@ export function gateway({
               breaker.recordSuccess(model);
               return json(res, 200, result);
             }
+            if (!validOutput(message?.tool_calls, body) || message?.function_call)
+              throw Error("Tool contract violation");
             if (
-              typeof message?.content === "string" &&
-              message.content.trim() &&
+              (message?.tool_calls?.length ||
+                (typeof message?.content === "string" && message.content.trim())) &&
               choice.finish_reason !== "length"
             ) {
               if (body.response_format) {
@@ -232,6 +259,16 @@ export function gateway({
           }
         } catch {
           if (signal.aborted) reason = "timeout";
+          if (res.headersSent) {
+            if (!controller.signal.aborted) {
+              reason = "stream_interrupted";
+              breaker.recordFailure(model);
+              res.end(
+                'data: {"error":{"message":"Upstream stream interrupted","code":"stream_interrupted"}}\n\n',
+              );
+            }
+            return;
+          }
         } finally {
           span.endTimeUnixNano = nanos();
           span.attributes.push({ key: "smartroute.outcome", value: { stringValue: reason } });

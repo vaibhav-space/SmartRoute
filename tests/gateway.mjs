@@ -111,3 +111,106 @@ test("reject invalid provider configuration", () => {
     assert.throws(() => providers({ targets }, {}));
   }
 });
+const tools = [
+  {
+    type: "function",
+    function: {
+      name: "weather",
+      parameters: { type: "object", properties: { city: { type: "string" } }, required: ["city"] },
+    },
+  },
+];
+const call = { id: "a", type: "function", function: { name: "weather", arguments: '{"city":"Pune"}' } };
+test("SDK tool call and result round trip, invalid arguments trigger fallback", async (t) => {
+  let count = 0;
+  const { client } = await setup(t, {
+    send: async (model, body) => {
+      count++;
+      if (count === 3) {
+        assert.equal(body.messages.at(-1).tool_call_id, "a");
+        return mock()(model, body);
+      }
+      return Response.json({
+        choices: [
+          {
+            finish_reason: "tool_calls",
+            message: {
+              role: "assistant",
+              content: null,
+              tool_calls: [
+                count === 1 ? { ...call, function: { name: "weather", arguments: "{}" } } : call,
+              ],
+            },
+          },
+        ],
+      });
+    },
+  });
+  const r = await client.chat.completions.create({
+    model: "auto",
+    messages,
+    tools,
+    tool_choice: "required",
+  });
+  const msg = r.choices[0].message;
+  assert.equal(msg.tool_calls[0].function.arguments, call.function.arguments);
+  await client.chat.completions.create({
+    model: "auto",
+    messages: [...messages, msg, { role: "tool", tool_call_id: "a", content: "28 C" }],
+  });
+  assert.equal(count, 3);
+});
+test("invalid tool contracts never dispatch", async (t) => {
+  const { ask } = await setup(t, { send: () => assert.fail() });
+  for (const x of [
+    { tools, tool_choice: { type: "function", function: { name: "unknown" } } },
+    { tools, stream: true },
+    { messages: [{ role: "tool", tool_call_id: "a", content: "x" }] },
+  ])
+    assert.equal((await ask(x)).status, 400);
+});
+const frame = (delta, finish_reason = null) =>
+  "data: " + JSON.stringify({ choices: [{ index: 0, delta, finish_reason }] }) + "\r\n\r\n";
+function sse(wire) {
+  const bytes = new TextEncoder().encode(wire);
+  return new Response(
+    new ReadableStream({
+      start(c) {
+        for (const b of bytes) c.enqueue(Uint8Array.of(b));
+        c.close();
+      },
+    }),
+    { headers: { "content-type": "text/event-stream" } },
+  );
+}
+test("SDK receives one stream across a broken role-only prelude, split UTF-8 and CRLF", async (t) => {
+  let count = 0;
+  const { client } = await setup(t, {
+    send: () =>
+      sse(
+        frame({ role: "assistant" }) +
+          (++count === 1
+            ? ""
+            : frame({ content: "Pune 🌤" }) + frame({}, "stop") + "data: [DONE]\r\n\r\n"),
+      ),
+  });
+  const stream = await client.chat.completions.create({ model: "auto", messages, stream: true });
+  const chunks = [];
+  for await (const c of stream) chunks.push(c.choices[0].delta);
+  assert.deepEqual(chunks, [{ role: "assistant" }, { content: "Pune 🌤" }, {}]);
+  assert.equal(count, 2);
+});
+test("a partial answer cannot be retried or silently completed", async (t) => {
+  let count = 0;
+  const { ask } = await setup(t, {
+    send: () => {
+      count++;
+      return sse(frame({ content: "partial" }));
+    },
+  });
+  const data = await (await ask({ stream: true })).text();
+  assert.match(data, /partial/);
+  assert.match(data, /stream_interrupted/);
+  assert.doesNotMatch(data, /DONE/);
+  assert.equal(count, 1);
+});
