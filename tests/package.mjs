@@ -1,0 +1,21 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import assert from "node:assert/strict";
+
+const dir = mkdtempSync(join(tmpdir(), "smartroute-install-"));
+try {
+  const [archive] = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", dir]));
+  const run = (cmd, ...args) => execFileSync(cmd, args, { cwd: dir, encoding: "utf8" });
+  writeFileSync(join(dir, "package.json"), '{"private":true,"type":"module"}');
+  run("npm", "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", "./"+archive.filename);
+  run(process.execPath, "--input-type=module", "-e", 'import {tryRoute} from "smartroute"; if(typeof tryRoute !== "function") process.exit(1)');
+  const cli = join(dir, "node_modules/.bin/smartroute");
+  assert.ok(JSON.parse(run(cli, "--json", "hello")).model);
+  run(cli, "replay", "node_modules/smartroute/fixtures/gemini.jsonl", "fresh");
+  assert.equal(readFileSync(join(dir, "fresh.md"), "utf8"), readFileSync("reports/gemini.md", "utf8"));
+  console.log("Offline tarball installation, ESM import and CLI replay passed");
+} finally {
+  rmSync(dir, {recursive:true,force:true});
+}

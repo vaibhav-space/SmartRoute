@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22]
+        node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
@@ -24,7 +24,7 @@ jobs:
       - run: npm run check
       - run: npm run demo
       - run: git diff --exit-code -- reports/gemini.md reports/paired.md
-      - run: npm pack --dry-run
+      - run: node tests/package.mjs
       # Consumers install this package straight from a commit tarball, which
       # runs no build step — they execute the dist/ committed here. `npm run
       # check` rebuilds it but never asserts the result matches what is
@@ -33,4 +33,7 @@ jobs:
       # One matrix leg is enough: the build output does not vary by Node major.
       - name: Verify committed dist matches source
         if: matrix.node == 20
-        run: git diff --exit-code -- dist
+        run: |
+          git diff --stat -- dist >> "$GITHUB_STEP_SUMMARY"
+          git diff --summary -- dist >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code -- dist
