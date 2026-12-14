@@ -329,3 +329,84 @@ test("retry checks remaining balance after an unmetered provider failure", async
   assert.equal(r.status, 429);
   assert.equal(attempts, 1);
 });
+import { responseCache } from "../lab/cache.mjs";
+const cached = { ...auth, "x-smartroute-cache": "use" };
+const cachedConfig = () =>
+  providers(
+    {
+      targets: [remote],
+      clients: ["A", "B"].map((keyEnv) => ({
+        keyEnv,
+        allow: ["cloud"],
+        budgetMicros: 1000,
+        cacheSeconds: 60,
+      })),
+    },
+    { A: "first", B: "second" },
+  );
+test("concurrent exact requests share one charge, scoped receipts contain no prompt", async (t) => {
+  let calls = 0;
+  const { client, ask } = await setup(t, {
+    ...cachedConfig(),
+    send: async () => {
+      calls++;
+      await new Promise((r) => setTimeout(r, 60));
+      return usageReply({ prompt_tokens: 9, completion_tokens: 2 });
+    },
+  });
+  const responses = await Promise.all(Array.from({ length: 20 }, () => ask({ temperature: 0 }, cached)));
+  assert.equal(calls, 1);
+  assert.ok(responses.every((r) => r.ok));
+  const first = responses.find((r) => r.headers.get("x-smartroute-cache") === "miss");
+  assert.ok(responses.some((r) => r.headers.get("x-smartroute-cache") === "joined"));
+  const url = client.baseURL + "/receipts/" + first.headers.get("x-trace-id");
+  const receipt = await (await fetch(url, { headers: auth })).json();
+  assert.equal(receipt.spentMicros, 13);
+  assert.equal(receipt.attempts[0].outcome, "success");
+  assert.ok(!JSON.stringify(receipt).includes("joke"));
+  assert.equal((await fetch(url, { headers: { authorization: "Bearer second" } })).status, 404);
+  const hit = await ask({ temperature: 0 }, cached);
+  assert.equal(hit.headers.get("x-smartroute-cache"), "hit");
+  const saved = await (
+    await fetch(client.baseURL + "/receipts/" + hit.headers.get("x-trace-id"), { headers: auth })
+  ).json();
+  assert.equal(saved.spentMicros, 0);
+  assert.equal(
+    (await ask({ temperature: 0 }, { ...cached, authorization: "Bearer second" })).headers.get(
+      "x-smartroute-cache",
+    ),
+    "miss",
+  );
+  assert.equal(calls, 2);
+});
+test("no caching for tools, streams, nondeterministic settings or failed responses", async (t) => {
+  let calls = 0;
+  const { ask } = await setup(t, {
+    ...cachedConfig(),
+    send: () => {
+      calls++;
+      return new Response(null, { status: 502 });
+    },
+  });
+  for (const body of [
+    {},
+    { temperature: 0, tools },
+    { temperature: 0, stream: true },
+    { temperature: 1 },
+  ])
+    assert.equal((await ask(body, cached)).status, 400);
+  for (let i = 0; i < 2; i++)
+    assert.equal((await ask({ temperature: 0 }, cached)).headers.get("x-smartroute-cache"), "miss");
+  assert.equal(calls, 2);
+});
+test("expired and oversized responses are never reused", () => {
+  let time = 0;
+  const get = responseCache(1, () => time);
+  get("a").complete("x");
+  assert.equal(get("a").state, "hit");
+  time = 1000;
+  const slot = get("a");
+  assert.equal(slot.state, "miss");
+  slot.complete("x".repeat(65537));
+  assert.equal(get("a").state, "miss");
+});

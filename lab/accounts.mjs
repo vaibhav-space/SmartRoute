@@ -1,3 +1,4 @@
+import { responseCache } from "./cache.mjs";
 import { createHash } from "node:crypto";
 const digest = (key) => createHash("sha256").update(key).digest("hex");
 const tokens = (n) => Number.isSafeInteger(n) && n >= 0;
@@ -10,7 +11,7 @@ export function accounts(clients, targets, env = process.env) {
   if (clients === undefined) return undefined;
   if (!Array.isArray(clients) || !clients.length) throw Error("Expected configured clients");
   const records = new Map();
-  for (const { keyEnv, allow, budgetMicros } of clients) {
+  for (const { keyEnv, allow, budgetMicros, cacheSeconds } of clients) {
     const key = env[keyEnv];
     if (typeof key !== "string" || !key.trim() || key !== key.trim() || records.has(digest(key)))
       throw Error("Missing or duplicate client key");
@@ -27,7 +28,14 @@ export function accounts(clients, targets, env = process.env) {
       attempts = 0,
       overruns = 0;
     const remaining = () => Math.max(0, budgetMicros - spent - held);
+    const receipts = new Map();
     records.set(digest(key), {
+      cache: responseCache(cacheSeconds),
+      receipt: (id) => receipts.get(id),
+      remember: (r) => {
+        if (receipts.size >= 100) receipts.delete(receipts.keys().next().value);
+        receipts.set(r.traceId, r);
+      },
       targets: targets.filter((t) => allow.includes(t.id)),
       snapshot: () => ({
         limitMicros: budgetMicros,

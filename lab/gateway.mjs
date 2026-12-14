@@ -80,6 +80,11 @@ export function gateway({
     if (identify && !account)
       return json(res, 401, { error: { code: "invalid_client", message: "Client key required" } });
     const targets = account?.targets ?? allTargets;
+    if (req.method === "GET" && req.url.startsWith("/v1/receipts/")) {
+      const saved = account?.receipt(req.url.slice("/v1/receipts/".length));
+      res.setHeader("cache-control", "no-store");
+      return saved ? json(res, 200, saved) : json(res, 404, { error: "receipt_not_found" });
+    }
     if (req.method === "GET" && req.url === "/v1/budget")
       return account
         ? json(res, 200, account.snapshot())
@@ -121,6 +126,8 @@ export function gateway({
     });
     res.setHeader("x-trace-id", traceId);
     metrics.requests++;
+    let ticket, decision, cached;
+
     try {
       let raw = "";
       req.setEncoding("utf8");
@@ -194,6 +201,42 @@ export function gateway({
         ...(body.temperature !== undefined ? { temperature: body.temperature } : {}),
         ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
       };
+      decision = route;
+      const cacheHeader = req.headers["x-smartroute-cache"];
+      if (cacheHeader !== undefined && cacheHeader !== "bypass") {
+        if (
+          cacheHeader !== "use" ||
+          !account?.cache ||
+          body.stream ||
+          body.tools ||
+          body.temperature !== 0 ||
+          messages.some((m) => m.role === "tool" || m.tool_calls)
+        )
+          return json(res, 400, {
+            error: "cache_requires_enabled_client_and_plain_temperature_zero_request",
+          });
+        if (req.url !== "/v1/route" && route.candidates.length) {
+          ticket = account.cache([
+            body.model ?? "auto",
+            scope,
+            cap,
+            req.headers["x-task-kind"],
+            route.candidates,
+            outbound,
+          ]);
+          res.setHeader("x-smartroute-cache", ticket.state);
+          if (ticket.state === "busy") return json(res, 503, { error: "cache_busy" });
+          if (ticket.state !== "miss") {
+            const value = ticket.value ?? (await ticket.pending);
+            if (controller.signal.aborted) return;
+            if (!value) return json(res, 503, { error: "shared_attempt_failed" });
+            res.setHeader("x-attempts", "0");
+            res.setHeader("x-smartroute-model", value.model);
+            res.setHeader("x-smartroute-estimated-usd", "0");
+            return json(res, 200, value.result);
+          }
+        }
+      }
       if (account) applyBudget(route, account, outbound);
       const chain = route.candidates;
       if (req.url === "/v1/route") return json(res, 200, route);
@@ -280,6 +323,8 @@ export function gateway({
               }
               res.setHeader("x-smartroute-model", model);
               res.setHeader("x-smartroute-estimated-usd", String(route.estimates[model]));
+              if (ticket && choice.finish_reason === "stop" && !message.tool_calls?.length)
+                cached = { model, result };
               reason = "success";
               breaker.recordSuccess(model);
               res.setHeader("x-attempts", spans.length);
@@ -342,8 +387,33 @@ export function gateway({
     } catch {
       if (!controller.signal.aborted && !res.headersSent) json(res, 400, { error: "invalid_request" });
     } finally {
+      ticket?.complete?.(cached);
       if (controller.signal.aborted) metrics.cancelled++;
       const elapsed = performance.now() - start;
+      if (account && decision && req.url === "/v1/chat/completions") {
+        const attempts = spans.map((span) => {
+          const attrs = Object.fromEntries(
+            span.attributes.map((a) => [a.key, a.value.stringValue ?? Number(a.value.intValue)]),
+          );
+          return {
+            model: attrs["gen_ai.request.model"],
+            outcome: attrs["smartroute.outcome"],
+            costMicros: attrs["smartroute.cost_micros"],
+          };
+        });
+        account.remember({
+          traceId,
+          status: controller.signal.aborted ? 499 : res.statusCode,
+          ms: Math.round(elapsed),
+          cache: ticket?.state ?? "bypass",
+          tier: decision.tier,
+          taskType: decision.taskType,
+          model: res.getHeader("x-smartroute-model"),
+          rejected: decision.rejected,
+          attempts,
+          spentMicros: attempts.reduce((s, a) => s + a.costMicros, 0),
+        });
+      }
       total += elapsed;
       for (const b of buckets) if (elapsed <= b.le) b.n++;
       onTrace({ resourceSpans: [{ scopeSpans: [{ scope: { name: "smartroute" }, spans }] }] });
