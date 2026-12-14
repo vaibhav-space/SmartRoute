@@ -2,7 +2,7 @@ import { once } from "node:events";
 
 // An upstream may emit a role-only frame before a 200 response fails. Keep that
 // frame private until the first content or refusal. Never combine two answers.
-export async function relay(response, res, signal, headers) {
+export async function relay(response, res, signal, headers, onUsage = () => {}) {
   if (
     !response.body ||
     !response.headers.get("content-type")?.toLowerCase().startsWith("text/event-stream")
@@ -46,6 +46,7 @@ export async function relay(response, res, signal, headers) {
         }
         const frame = JSON.parse(data);
         if (!Array.isArray(frame.choices) || frame.error) throw Error("Invalid SSE");
+        if (frame.usage) onUsage(frame.usage);
         const choice = frame.choices[0];
         if (choice?.delta?.tool_calls || choice?.delta?.function_call) throw Error("Unexpected tool");
         if (choice?.finish_reason) finished = true;

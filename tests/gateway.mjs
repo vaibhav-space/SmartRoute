@@ -214,3 +214,118 @@ test("a partial answer cannot be retried or silently completed", async (t) => {
   assert.doesNotMatch(data, /DONE/);
   assert.equal(count, 1);
 });
+const restricted = (budgetMicros) =>
+  providers(
+    {
+      targets: [meta, remote],
+      clients: [
+        { keyEnv: "A", allow: ["cloud"], budgetMicros },
+        { keyEnv: "B", allow: ["desk"], budgetMicros: 0 },
+      ],
+    },
+    { A: "first", B: "second" },
+  );
+const auth = { authorization: "Bearer first" };
+const usageReply = (usage) =>
+  Response.json({
+    choices: [{ message: { role: "assistant", content: "ok" }, finish_reason: "stop" }],
+    usage,
+  });
+test("client keys isolate discovery, routes and spend", async (t) => {
+  const { ask } = await setup(t, {
+    ...restricted(1000),
+    send: () => usageReply({ prompt_tokens: 12, completion_tokens: 3 }),
+  });
+  assert.equal((await ask()).status, 401);
+  assert.equal((await ask({ model: "desk" }, auth)).status, 404);
+  assert.equal((await ask({ model: "local" }, auth)).status, 503);
+  assert.equal((await ask({}, auth)).status, 200);
+  assert.equal((await ask({ model: "cloud" }, { authorization: "Bearer second" })).status, 404);
+});
+test("parallel requests cannot double-spend a reservation", async (t) => {
+  let release, entered;
+  const gate = new Promise((r) => {
+    release = r;
+  });
+  const started = new Promise((r) => {
+    entered = r;
+  });
+  const { ask, client } = await setup(t, {
+    ...restricted(420),
+    send: async () => {
+      entered();
+      await gate;
+      return usageReply({ prompt_tokens: 10, completion_tokens: 6 });
+    },
+  });
+  const budget = async () => (await fetch(client.baseURL + "/budget", { headers: auth })).json();
+  const pending = ask({}, auth);
+  await started;
+  const during = await budget();
+  assert.ok(during.reservedMicros > 210);
+  const results = await Promise.all(Array.from({ length: 30 }, () => ask({}, auth)));
+  release();
+  assert.equal((await pending).status, 200);
+  assert.ok(results.every((r) => r.status === 429));
+  assert.deepEqual(await budget(), {
+    limitMicros: 420,
+    spentMicros: 22,
+    reservedMicros: 0,
+    remainingMicros: 398,
+    attempts: 1,
+    unknownUsage: 0,
+    overruns: 0,
+  });
+});
+test("failed requests without usage keep their reservation, overages close the budget", async (t) => {
+  for (const usage of [undefined, { prompt_tokens: 900, completion_tokens: 200 }]) {
+    const { ask, client } = await setup(t, { ...restricted(420), send: () => usageReply(usage) });
+    await ask({}, auth);
+    const budget = await (await fetch(client.baseURL + "/budget", { headers: auth })).json();
+    assert.equal(usage ? budget.overruns : budget.unknownUsage, 1);
+    assert.equal((await ask({}, auth)).status, 429);
+  }
+});
+test("stream usage is reconciled at completion", async (t) => {
+  const cfg = providers(
+    {
+      targets: [{ ...remote, stream: true }],
+      clients: [{ keyEnv: "A", allow: ["cloud"], budgetMicros: 1000 }],
+    },
+    { A: "first" },
+  );
+  const { ask, client } = await setup(t, {
+    ...cfg,
+    send: () =>
+      sse(
+        frame({ content: "ok" }) +
+          frame({}, "stop") +
+          'data: {"choices":[],"usage":{"prompt_tokens":11,"completion_tokens":2}}\n\ndata: [DONE]\n\n',
+      ),
+  });
+  await (await ask({ stream: true, stream_options: { include_usage: true } }, auth)).text();
+  assert.equal(
+    (await (await fetch(client.baseURL + "/budget", { headers: auth })).json()).spentMicros,
+    15,
+  );
+});
+test("retry checks remaining balance after an unmetered provider failure", async (t) => {
+  const cfg = providers(
+    {
+      targets: [remote, { ...remote, id: "backup" }],
+      clients: [{ keyEnv: "A", allow: ["cloud", "backup"], budgetMicros: 420 }],
+    },
+    { A: "first" },
+  );
+  let attempts = 0;
+  const { ask } = await setup(t, {
+    ...cfg,
+    send: () => {
+      attempts++;
+      return new Response(null, { status: 503 });
+    },
+  });
+  const r = await ask({}, auth);
+  assert.equal(r.status, 429);
+  assert.equal(attempts, 1);
+});

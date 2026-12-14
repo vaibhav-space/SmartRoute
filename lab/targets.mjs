@@ -1,3 +1,4 @@
+import { accounts } from "./accounts.mjs";
 import { DEFAULT_ROUTING_CONFIG, tryRoute, estimateTokens } from "../dist/index.js";
 import { models, rates } from "./workload.mjs";
 
@@ -65,6 +66,7 @@ export function providers(config, env = process.env) {
   });
   return {
     targets,
+    identify: accounts(config.clients, targets, env),
     send: (id, body, signal) => {
       const { url, key, model } = upstream.get(id);
       return fetch(url, {

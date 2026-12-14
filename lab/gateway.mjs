@@ -1,3 +1,4 @@
+import { applyBudget } from "./accounts.mjs";
 import { relay, mockStream } from "./stream.mjs";
 import { validMessages, validTools, validOutput } from "./tools.mjs";
 import { createServer } from "node:http";
@@ -64,7 +65,8 @@ export function gemini(key) {
 }
 export function gateway({
   send = mock(),
-  targets = defaults,
+  targets: allTargets = defaults,
+  identify,
   deadline = 8000,
   breaker = new CircuitBreaker(),
   onTrace = () => {},
@@ -74,6 +76,15 @@ export function gateway({
   const buckets = [10, 50, 100, 500, 1000, 5000, Infinity].map((le) => ({ le, n: 0 }));
   let total = 0;
   return createServer(async (req, res) => {
+    const account = identify?.(req.headers.authorization);
+    if (identify && !account)
+      return json(res, 401, { error: { code: "invalid_client", message: "Client key required" } });
+    const targets = account?.targets ?? allTargets;
+    if (req.method === "GET" && req.url === "/v1/budget")
+      return account
+        ? json(res, 200, account.snapshot())
+        : json(res, 404, { error: "budgets_disabled" });
+
     if (req.method === "GET" && req.url === "/metrics") {
       res.setHeader("content-type", "text/plain; version=0.0.4");
       return res.end(
@@ -164,8 +175,7 @@ export function gateway({
         policy,
         kind: req.headers["x-task-kind"],
       });
-      const chain = route.candidates;
-      if (req.url === "/v1/route") return json(res, 200, route);
+
       const outbound = {
         messages: messages.map(({ role, content, tool_call_id, tool_calls }) => ({
           role,
@@ -184,11 +194,26 @@ export function gateway({
         ...(body.temperature !== undefined ? { temperature: body.temperature } : {}),
         ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
       };
+      if (account) applyBudget(route, account, outbound);
+      const chain = route.candidates;
+      if (req.url === "/v1/route") return json(res, 200, route);
+      let blocked = Object.values(route.rejected).includes("client_budget");
       const end = performance.now() + deadline;
       for (const model of chain) {
         const remaining = Math.floor(end - performance.now());
         if (spans.length >= 2 || remaining < 1 || controller.signal.aborted) break;
+        if (account && route.reservations[model] > account.snapshot().remainingMicros) {
+          blocked = true;
+          continue;
+        }
         if (!breaker.tryAcquire(model, remaining + 50)) continue;
+        const settle = account?.reserve(route.reservations[model]);
+        if (account && !settle) {
+          blocked = true;
+          continue;
+        }
+        let usage;
+
         const index = spans.length;
         if (index) metrics.retries++;
         metrics.attempts++;
@@ -212,15 +237,24 @@ export function gateway({
           if (r.ok) {
             reason = "malformed";
             if (body.stream) {
-              reason = await relay(r, res, signal, {
-                "x-smartroute-model": model,
-                "x-attempts": String(spans.length),
-                "x-smartroute-estimated-usd": String(route.estimates[model]),
-              });
+              reason = await relay(
+                r,
+                res,
+                signal,
+                {
+                  "x-smartroute-model": model,
+                  "x-attempts": String(spans.length),
+                  "x-smartroute-estimated-usd": String(route.estimates[model]),
+                },
+                (u) => {
+                  usage = u;
+                },
+              );
               breaker.recordSuccess(model);
               return;
             }
             const result = await r.json();
+            usage = result.usage;
             const choice = result.choices?.[0],
               message = choice?.message;
             if (
@@ -270,6 +304,16 @@ export function gateway({
             return;
           }
         } finally {
+          if (settle) {
+            const charged = settle(
+              targets.find((t) => t.id === model),
+              usage,
+            );
+            span.attributes.push({
+              key: "smartroute.cost_micros",
+              value: { intValue: String(charged) },
+            });
+          }
           span.endTimeUnixNano = nanos();
           span.attributes.push({ key: "smartroute.outcome", value: { stringValue: reason } });
         }
@@ -280,6 +324,14 @@ export function gateway({
       }
       if (!controller.signal.aborted) {
         metrics.exhausted++;
+        if (blocked)
+          return json(res, 429, {
+            error: {
+              code: "client_budget",
+              message: "Insufficient remaining budget",
+              attempts: spans.length,
+            },
+          });
         json(res, 503, {
           error: {
             code: chain.length ? "attempts_exhausted" : "no_eligible_model",
