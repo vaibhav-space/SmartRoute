@@ -554,8 +554,25 @@ export function gateway({
     }
   });
 }
-export function start(args = []) {
+export async function start(args = []) {
   const [mode, value] = args;
+  if (mode === "--discover") {
+    if (process.env.SMARTROUTE_CONFIG || process.env.SMARTROUTE_LIVE === "1" || args.length > 2)
+      throw Error("Use --discover alone with a loopback /v1 URL");
+    const baseURL = value ?? "http://127.0.0.1:11434/v1";
+    if (!["127.0.0.1", "[::1]"].includes(new URL(baseURL).hostname))
+      throw Error("Automatic serving requires loopback. Use discover to review other hosts.");
+    const { discover } = await import("./discover.mjs");
+    const config = await discover({ baseURL });
+    const server = gateway({ ...providers(config), deadline: 120000 });
+    return server.listen(Number(process.env.PORT ?? 8787), "127.0.0.1", () =>
+      console.log(
+        "SmartRoute loopback",
+        server.address(),
+        config.targets.map((t) => t.id),
+      ),
+    );
+  }
   const live = mode === "--gemini" || process.env.SMARTROUTE_LIVE === "1";
   const local = mode === "--local";
   if (

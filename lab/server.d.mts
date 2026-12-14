@@ -40,3 +40,9 @@ export interface GatewayConfig {
   requiredCheck?: string;
 }
 export function createGateway(config: GatewayConfig): Server;
+
+export function discover(options?: {
+  baseURL?: string;
+  apiKeyEnv?: string;
+  format?: "openai" | "ollama";
+}): Promise<{ targets: Target[] }>;

@@ -23,3 +23,5 @@ export function createGateway({ targets, clients, checks = {}, requiredCheck, de
     requiredCheck,
   });
 }
+
+export { discover } from "./discover.mjs";

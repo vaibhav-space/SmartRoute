@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 const [cmd, ...args] = process.argv.slice(2);
-if (cmd === "ledger") {
+if (cmd === "discover") {
+  await (await import("../lab/discover.mjs")).command(args);
+} else if (cmd === "ledger") {
   (await import("../lab/ledger.mjs")).start(args[0]);
 } else if (cmd === "sql") {
   const { run } = await import("../lab/sql/audit.mjs");
@@ -13,7 +15,7 @@ if (cmd === "ledger") {
   run(args);
 } else if (cmd === "serve") {
   const { start } = await import("../lab/gateway.mjs");
-  start(args);
+  await start(args);
 } else {
   if (cmd === "--help" || cmd === "-h")
     console.log(
