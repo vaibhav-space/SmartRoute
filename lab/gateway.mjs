@@ -5,7 +5,8 @@ import { CircuitBreaker, classifyResponseFailure } from "../dist/index.js";
 import { models, task, grade } from "./workload.mjs";
 import { readFileSync } from "node:fs";
 
-import { select, fit } from "./policy.mjs";
+import { defaults, plan, providers } from "./targets.mjs";
+import { fit } from "./policy.mjs";
 
 const hex = (n) => randomBytes(n).toString("hex");
 const nanos = () => String(BigInt(Date.now()) * 1000000n);
@@ -50,11 +51,17 @@ export function gemini(key) {
       redirect: "error",
       headers: { authorization: "Bearer " + key, "content-type": "application/json" },
       signal,
-      body: JSON.stringify({ ...body, model, max_tokens: 128, reasoning_effort: "minimal" }),
+      body: JSON.stringify({
+        ...body,
+        model,
+        max_tokens: body.max_tokens ?? 128,
+        reasoning_effort: "minimal",
+      }),
     });
 }
 export function gateway({
   send = mock(),
+  targets = defaults,
   deadline = 8000,
   breaker = new CircuitBreaker(),
   onTrace = () => {},
@@ -79,7 +86,17 @@ export function gateway({
         ].join("\n"),
       );
     }
-    if (req.method !== "POST" || req.url !== "/v1/chat/completions")
+    if (req.method === "GET" && req.url === "/v1/models")
+      return json(res, 200, {
+        object: "list",
+        data: [
+          "auto",
+          "eco",
+          ...(targets.some((t) => t.local) ? ["local"] : []),
+          ...targets.map((t) => t.id),
+        ].map((id) => ({ id, object: "model", owned_by: "smartroute" })),
+      });
+    if (req.method !== "POST" || !["/v1/chat/completions", "/v1/route"].includes(req.url))
       return json(res, 404, { error: "not_found" });
     const traceId = hex(16),
       start = performance.now(),
@@ -99,6 +116,23 @@ export function gateway({
       }
       const body = JSON.parse(raw);
       const messages = body?.messages;
+      const scope = req.headers["x-smartroute-scope"];
+      const price = req.headers["x-smartroute-max-usd"];
+      const cap = price === undefined ? undefined : Number(price);
+      if (
+        (scope !== undefined && scope !== "local") ||
+        (price !== undefined && (!price.trim() || !Number.isFinite(cap) || cap < 0))
+      )
+        return json(res, 400, { error: "invalid_constraints" });
+      if (body?.model !== undefined && typeof body.model !== "string")
+        return json(res, 400, { error: "invalid_model" });
+      if (
+        body?.model &&
+        !["auto", "eco", "local"].includes(body.model) &&
+        !targets.some((t) => t.id === body.model)
+      )
+        return json(res, 404, { error: "unknown_model" });
+
       if (
         !Array.isArray(messages) ||
         !messages.length ||
@@ -109,16 +143,31 @@ export function gateway({
         body.tools ||
         (body.n !== undefined && body.n !== 1) ||
         (body.response_format && body.response_format.type !== "json_object") ||
-        (body.max_tokens !== undefined && body.max_tokens !== 128)
+        (body.temperature !== undefined &&
+          (!Number.isFinite(body.temperature) || body.temperature < 0 || body.temperature > 2)) ||
+        (body.max_tokens !== undefined &&
+          (!Number.isSafeInteger(body.max_tokens) || body.max_tokens < 1))
       )
         return json(res, 400, { error: "unsupported_request" });
       const prompt = messages.map((m) => m.content).join("\n");
-      const route = select(prompt, models, { circuitBreaker: breaker });
-      const chain = route.ok ? route.decision.candidates : [];
-      if (policy && chain.length) {
-        const pick = policy(req.headers["x-task-kind"], chain).model;
-        if (chain.includes(pick)) chain.unshift(...chain.splice(chain.indexOf(pick), 1));
-      }
+      const route = plan({
+        body,
+        prompt,
+        targets,
+        breaker,
+        scope,
+        cap,
+        policy,
+        kind: req.headers["x-task-kind"],
+      });
+      const chain = route.candidates;
+      if (req.url === "/v1/route") return json(res, 200, route);
+      const outbound = {
+        messages: messages.map(({ role, content }) => ({ role, content })),
+        max_tokens: body.max_tokens ?? 128,
+        ...(body.temperature !== undefined ? { temperature: body.temperature } : {}),
+        ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
+      };
       const end = performance.now() + deadline;
       for (const model of chain) {
         const remaining = Math.floor(end - performance.now());
@@ -142,15 +191,7 @@ export function gateway({
         let reason = "transport",
           pause = 0;
         try {
-          const r = await send(
-            model,
-            {
-              messages: messages.map(({ role, content }) => ({ role, content })),
-              ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
-            },
-            signal,
-            index,
-          );
+          const r = await send(model, outbound, signal, index);
           reason = "http_" + r.status;
           if (r.ok) {
             reason = "malformed";
@@ -176,6 +217,8 @@ export function gateway({
                 if (!parsed || Array.isArray(parsed) || typeof parsed !== "object")
                   throw Error("invalid object");
               }
+              res.setHeader("x-smartroute-model", model);
+              res.setHeader("x-smartroute-estimated-usd", String(route.estimates[model]));
               reason = "success";
               breaker.recordSuccess(model);
               res.setHeader("x-attempts", spans.length);
@@ -231,14 +274,19 @@ export function start() {
         models,
       )
     : undefined;
+  const file = process.env.SMARTROUTE_CONFIG;
+  if (file && live) throw Error("Choose SMARTROUTE_CONFIG or SMARTROUTE_LIVE");
+  const configured = file ? providers(JSON.parse(readFileSync(file, "utf8"))) : null;
   const server = gateway({
     policy,
-    send: live ? gemini(process.env.GEMINI_API_KEY) : mock(process.env.SMARTROUTE_FAULT),
+    ...(configured ?? {
+      send: live ? gemini(process.env.GEMINI_API_KEY) : mock(process.env.SMARTROUTE_FAULT),
+    }),
     onTrace: (t) => {
       if (process.env.SMARTROUTE_TRACE === "1") console.log(JSON.stringify(t));
     },
   });
   server.listen(Number(process.env.PORT ?? 8787), process.env.SMARTROUTE_HOST ?? "127.0.0.1", () =>
-    console.log("SmartRoute", live ? "Gemini" : "local mock", server.address()),
+    console.log("SmartRoute", file ? "configured" : live ? "Gemini" : "local mock", server.address()),
   );
 }
