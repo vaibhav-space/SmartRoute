@@ -474,40 +474,28 @@ declare class RulesStrategy implements RouterStrategy {
 declare function getStrategy(name: string): RouterStrategy;
 declare function registerStrategy(strategy: RouterStrategy): void;
 
+/**
+ * V3 portfolio router.
+ *
+ * This is deliberately local and deterministic: feature extraction, eligibility
+ * checks and scoring read only request data plus the in-process model registry.
+ * It is therefore safe for the hot path and provides a stable baseline
+ * before health telemetry or an optional judge are added.
+ */
+
+type PortfolioDecision = RoutingDecision & {
+    tierConfigs: Record<Tier, TierConfig>;
+    profile: RoutingDecision["profile"];
+    candidates: string[];
+    candidateScores: NonNullable<RoutingDecision["candidateScores"]>;
+    taskType: TaskType;
+    routerVersion: "smartroute-portfolio";
+};
 /** Candidate router used for Auto. Rules still set the capability tier; V3 ranks within it. */
 declare class PortfolioStrategy implements RouterStrategy {
     readonly name = "portfolio";
     private readonly rules;
-    route(prompt: string, systemPrompt: string | undefined, maxOutputTokens: number, options: RouterOptions): {
-        spiralDetected?: boolean;
-        spiralReasons?: SpiralReason[];
-        tierConfigs: Record<Tier, TierConfig>;
-        profile: "eco" | "auto" | "premium" | "agentic" | undefined;
-        candidates: string[];
-        candidateScores: {
-            model: string;
-            score: number;
-            quality: number;
-            cost: number;
-            speed: number;
-            reliability: number;
-        }[];
-        taskType: TaskType;
-        routerVersion: "smartroute-portfolio";
-        shadow?: {
-            strategy: string;
-            model: string | null;
-        };
-        model: string;
-        tier: Tier;
-        confidence: number;
-        method: "rules" | "llm" | "portfolio";
-        reasoning: string;
-        costEstimate: number;
-        baselineCost: number;
-        savings: number;
-        agenticScore?: number;
-    };
+    route(prompt: string, systemPrompt: string | undefined, maxOutputTokens: number, options: RouterOptions): PortfolioDecision;
 }
 
 /**

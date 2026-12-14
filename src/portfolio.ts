@@ -17,7 +17,7 @@ import {
   LIVE_MODEL_PROFILES,
   type ModelPerformanceProfile,
 } from "./model-profiles.js";
-import type { RouterOptions, RouterStrategy, TaskType, Tier, TierConfig } from "./types.js";
+import type { RoutingDecision, RouterOptions, RouterStrategy, TaskType, Tier, TierConfig } from "./types.js";
 import { inferToolRequirement } from "./tool-intent.js";
 import { estimateTokens, sampleForScan, scanLimit } from "./tokens.js";
 
@@ -980,6 +980,16 @@ function profileScore(
   return { quality, speed, tailSpeed, reliability, freshness };
 }
 
+// Explicit public types avoid platform-dependent union ordering in emitted declarations.
+type PortfolioDecision = RoutingDecision & {
+  tierConfigs: Record<Tier, TierConfig>;
+  profile: RoutingDecision["profile"];
+  candidates: string[];
+  candidateScores: NonNullable<RoutingDecision["candidateScores"]>;
+  taskType: TaskType;
+  routerVersion: "smartroute-portfolio";
+};
+
 /** Candidate router used for Auto. Rules still set the capability tier; V3 ranks within it. */
 export class PortfolioStrategy implements RouterStrategy {
   readonly name = "portfolio";
@@ -991,7 +1001,7 @@ export class PortfolioStrategy implements RouterStrategy {
     systemPrompt: string | undefined,
     maxOutputTokens: number,
     options: RouterOptions,
-  ) {
+  ): PortfolioDecision {
     const features = classifyTask(prompt, systemPrompt, options);
     const base = this.rules.classify(prompt, systemPrompt, maxOutputTokens, {
       ...options,
