@@ -4554,6 +4554,49 @@ function shouldEscalateResponse(response, decision, contract = {}, currentModel 
   };
 }
 
+// src/cascade.ts
+function money(value) {
+  if (!Number.isSafeInteger(value) || value < 0)
+    throw new RangeError("Expected nonnegative integer microdollars");
+  return value;
+}
+async function runCascade(options) {
+  const { candidates, maxAttempts, budgetMicros, reserveMicros, invoke, verify, signal } = options;
+  money(budgetMicros);
+  if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1)
+    throw new RangeError("Invalid attempt limit");
+  const steps = [];
+  let spentMicros = 0;
+  let skipped = false;
+  for (const model of new Set(candidates)) {
+    signal?.throwIfAborted();
+    if (steps.length >= maxAttempts) break;
+    const reserved = money(reserveMicros(model));
+    if (reserved > budgetMicros - spentMicros) {
+      skipped = true;
+      continue;
+    }
+    const { value, costMicros, terminal } = await invoke(model, signal);
+    spentMicros = money(spentMicros + money(costMicros));
+    signal?.throwIfAborted();
+    if (costMicros > reserved || terminal) {
+      const reason = costMicros > reserved ? "overrun" : "terminal";
+      steps.push({ model, costMicros, status: "terminal", reason });
+      return { ok: false, reason, steps, spentMicros };
+    }
+    const check = await verify(value);
+    signal?.throwIfAborted();
+    steps.push({
+      model,
+      costMicros,
+      status: check.pass === true ? "accepted" : "rejected",
+      reason: check.reason
+    });
+    if (check.pass === true) return { ok: true, model, value, steps, spentMicros };
+  }
+  return { ok: false, reason: skipped ? "budget" : "exhausted", steps, spentMicros };
+}
+
 // src/index.ts
 registerStrategy(new PortfolioStrategy());
 function route(prompt, systemPrompt, maxOutputTokens, options) {
@@ -4608,6 +4651,7 @@ export {
   parseModelCatalog,
   registerStrategy,
   route,
+  runCascade,
   shouldEscalateResponse,
   toRoutingCatalog,
   tryRoute

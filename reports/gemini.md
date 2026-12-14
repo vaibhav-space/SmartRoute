@@ -18,4 +18,4 @@ The quality floor is 80%. W/L counts use paired test tasks. Too few independent 
 
 Input SHA256 7ceeb068d757b2b9c480ce8f48b9b2b275f63c8a6d0bb2408f4deb9aad4075e1
 
-Policy SHA256 8fc9057b7738ff80571e402a1eb3b6a84c531f5b09560ec378473e044be1bf4e
+Policy SHA256 ebe5b255418c80311296cff558a613d9bd4e68d70def15c6ca008c8aca9d896c

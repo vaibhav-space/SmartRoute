@@ -105,3 +105,6 @@ export type {
 export type { ModelPricing } from "./selector.js";
 export type { ModelCapabilities } from "./model-capabilities.js";
 export type { ModelPerformanceProfile } from "./model-profiles.js";
+
+export { runCascade } from "./cascade.js";
+export type { Attempt, CascadeResult, Check, TraceStep } from "./cascade.js";

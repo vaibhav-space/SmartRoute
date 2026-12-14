@@ -12,6 +12,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node: [20, 22, 24]
     steps:
@@ -36,4 +37,7 @@ jobs:
         run: |
           git diff --stat -- dist >> "$GITHUB_STEP_SUMMARY"
           git diff --summary -- dist >> "$GITHUB_STEP_SUMMARY"
+          git diff --name-only -- dist | while read -r file; do
+            echo "::error file=$file::Build differs from checkout. $(git diff --numstat -- "$file") $(git diff -- "$file" | head -c 350 | tr '\n' ' ')"
+          done
           git diff --exit-code -- dist

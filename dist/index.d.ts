@@ -670,6 +670,48 @@ declare function classifyResponseFailure(response: ModelResponseInput, contract?
  */
 declare function shouldEscalateResponse(response: ModelResponseInput, decision: Pick<RoutingDecision, "model" | "candidates">, contract?: ResponseContract, currentModel?: string): EscalationDecision;
 
+/** A provider reports actual usage in integer millionths of a dollar. */
+type Attempt<T> = {
+    value: T;
+    costMicros: number;
+    terminal?: boolean;
+};
+type Check = {
+    pass: boolean;
+    reason: string;
+};
+type TraceStep = {
+    model: string;
+    status: "accepted" | "rejected" | "terminal";
+    reason: string;
+    costMicros: number;
+};
+type CascadeResult<T> = {
+    steps: TraceStep[];
+    spentMicros: number;
+} & ({
+    ok: true;
+    model: string;
+    value: T;
+} | {
+    ok: false;
+    reason: "exhausted" | "budget" | "terminal" | "overrun";
+});
+/**
+ * Try each eligible candidate at most once. Verify before returning any output.
+ * Reserve a host-supplied upper bound before dispatch. Errors propagate: an
+ * interrupted upstream may already have billed the caller. Use read-only work.
+ */
+declare function runCascade<T>(options: {
+    candidates: readonly string[];
+    maxAttempts: number;
+    budgetMicros: number;
+    reserveMicros: (model: string) => number;
+    invoke: (model: string, signal?: AbortSignal) => Promise<Attempt<T>>;
+    verify: (value: T) => Check | Promise<Check>;
+    signal?: AbortSignal;
+}): Promise<CascadeResult<T>>;
+
 /**
  * Smart Router Entry Point
  *
@@ -691,4 +733,4 @@ declare function tryRoute(...args: Parameters<typeof route>): {
     rejected: Record<string, string>;
 };
 
-export { type AgentTurnEvent, type CatalogModel, type CatalogPricing, type CatalogRoutingOptions, CircuitBreaker, type CircuitBreakerOptions, type CircuitState, DEFAULT_MODEL_CAPABILITIES, DEFAULT_ROUTING_CONFIG, type EscalationDecision, HISTORICAL_MODEL_PROFILES, LIVE_MODEL_PROFILES, MODEL_KINDS, type ModelCapabilities, type ModelCatalog, type ModelKind, type ModelPerformanceProfile, type ModelPricing, type ModelResponseInput, NoEligibleModelError, PortfolioStrategy, type ResponseContract, type ResponseFailureClassification, type ResponseFailureReason, type RouterOptions, type RouterStrategy, type RoutingCatalog, type RoutingConfig, type RoutingDecision, RulesStrategy, type SpiralDetectionResult, type SpiralReason, type SpiralThresholds, type TaskType, type Tier, applyUnavailableModels, calculateModelCost, classifyByRules, classifyResponseFailure, detectAgentSpiral, estimateTokens, filterByExcludeList, filterByToolCalling, filterByVision, filterCandidatesByCapacity, getFallbackChain, getFallbackChainFiltered, getStrategy, inferToolRequirement, parseModelCatalog, registerStrategy, route, shouldEscalateResponse, toRoutingCatalog, tryRoute };
+export { type AgentTurnEvent, type Attempt, type CascadeResult, type CatalogModel, type CatalogPricing, type CatalogRoutingOptions, type Check, CircuitBreaker, type CircuitBreakerOptions, type CircuitState, DEFAULT_MODEL_CAPABILITIES, DEFAULT_ROUTING_CONFIG, type EscalationDecision, HISTORICAL_MODEL_PROFILES, LIVE_MODEL_PROFILES, MODEL_KINDS, type ModelCapabilities, type ModelCatalog, type ModelKind, type ModelPerformanceProfile, type ModelPricing, type ModelResponseInput, NoEligibleModelError, PortfolioStrategy, type ResponseContract, type ResponseFailureClassification, type ResponseFailureReason, type RouterOptions, type RouterStrategy, type RoutingCatalog, type RoutingConfig, type RoutingDecision, RulesStrategy, type SpiralDetectionResult, type SpiralReason, type SpiralThresholds, type TaskType, type Tier, type TraceStep, applyUnavailableModels, calculateModelCost, classifyByRules, classifyResponseFailure, detectAgentSpiral, estimateTokens, filterByExcludeList, filterByToolCalling, filterByVision, filterCandidatesByCapacity, getFallbackChain, getFallbackChainFiltered, getStrategy, inferToolRequirement, parseModelCatalog, registerStrategy, route, runCascade, shouldEscalateResponse, toRoutingCatalog, tryRoute };
