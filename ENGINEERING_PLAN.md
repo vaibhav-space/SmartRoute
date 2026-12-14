@@ -50,7 +50,13 @@ These are design references from public repositories. No comparative performance
 
 SmartRoute maintains its own dependency-free deterministic filtering, ranking, and agent routing profiles under [vaibhav-space/SmartRoute](https://github.com/vaibhav-space/SmartRoute).
 
-## Launch status for 0.4.0
+## Release evidence for 0.5.0
+
+[SQL replay](SQL_REPLAY.md) adds a verified cascade, a fixed budget, 36 recorded Gemini answers and a live execution path. The [walkthrough](showcase/smartroute.mp4) covers the recovery, abstention and false acceptance. See the replay for observed costs, latency and the limits of the small sample.
+
+Next, freeze a second suite of independently authored SQL tasks before measuring a coverage check for empty samples. Compare the original gate and the new gate on the same paired answers. Report abstentions and false acceptances alongside spend. Keep the SQL and support results separate.
+
+## Historical launch status for 0.4.0
 
 The core fixes, generated tests, replay CLI, adaptive selection, local gateway, failure demo and interactive reports are implemented. See [the runbook](README.md) and [evaluation limits](EVALUATION.md). The audit above describes the starting revision.
 

@@ -1,12 +1,56 @@
 # SmartRoute
 
-**Replay LLM routing policies against recorded answers, inspect mistakes and test failover locally.**
+**Two Gemini models got 15 of 18 SQL questions right. They missed different questions.**
 
-A TypeScript routing library with zero runtime dependencies, an offline evaluation CLI and an optional Node.js gateway. The default demo uses recorded Gemini responses and a local fault simulator. It needs no API key.
+SmartRoute tried the cheaper model first, checked the returned rows, and paid for a second answer twice. It recovered one failure, abstained once, and let one wrong answer through. You can inspect every query and rerun the checks locally.
 
-## Run the demo
+[Watch the 30-second walkthrough](showcase/smartroute.mp4) · [Download the interactive replay](https://raw.githubusercontent.com/vaibhav-space/SmartRoute/main/reports/sql.html) · [Read the methodology](SQL_REPLAY.md)
 
-Use Node.js 20.19 or newer from the repository root.
+![SmartRoute compares actual Gemini SQL on question 12, including a failed check and a successful retry](reports/sql-preview.png)
+
+| Policy | Correct | Wrong | Abstained | Estimated spend | Median provider time |
+|---|---:|---:|---:|---:|---:|
+| Gemini 3.1 Flash-Lite | 15 | 3 | 0 | $0.001817 | 2.04 s |
+| Gemini 3.5 Flash-Lite | 15 | 3 | 0 | $0.003683 | 1.69 s |
+| **SmartRoute verified cascade** | **16** | **1** | **1** | **$0.002251** | **2.29 s** |
+
+On this small replay the cascade spent **39% less than always using 3.5 Flash-Lite** and took longer. Always using 3.1 was cheaper. Estimates include rejected answers. The test used 36 real Gemini responses, 18 questions and 106 file changes from this repository. [Question 14](SQL_REPLAY.md#three-decisions-worth-inspecting) explains how two empty results fooled the verifier.
+
+## Replay in one command
+
+With Node 20.19+ and Python 3.11+ installed, run this from a checkout. The compiled CLI is included.
+
+```sh
+node bin/smartroute.mjs sql
+```
+
+Open `sql-report.html` and use the arrow keys. The replay runs offline without a key, database server or npm install. To try one paid call chain with GEMINI_API_KEY set, run `node bin/smartroute.mjs sql-live 12`.
+
+## Inside the router
+
+The dependency-free TypeScript core picks eligible candidates locally. The optional [verified cascade](src/cascade.ts) takes a host-defined check, reserves a maximum estimated cost before each request, counts rejected attempts, and stops on terminal outcomes. The SQL example uses a Python reference implementation to verify results. This approach works when you have an independent check for the output.
+
+```ts
+import { runCascade } from "smartroute";
+
+// The host supplies invoke, verify and an upper cost estimate for each model.
+const result = await runCascade({
+  candidates: decision.candidates,
+  maxAttempts: 2,
+  budgetMicros: 2_000,
+  reserveMicros,
+  invoke,
+  verify,
+});
+if (result.ok) console.log(result.value);
+else console.log(result.reason, result.steps);
+```
+
+[Live implementation](lab/sql/live.mjs) · [Recorded responses](fixtures/sql/responses.jsonl) · [Tests](tests/sql.mjs) · [Package origin](#license-and-scope)
+
+## Support workflow and failover demo
+
+The support demo uses recorded Gemini responses and a local failure simulator. The full check also runs the Python SQL tests.
 
 ```sh
 npm ci
@@ -18,7 +62,7 @@ Open [the standalone report](reports/gemini.html) locally. Change the training q
 
 ![Recorded answers and the decisions made by four policies](reports/preview.png)
 
-## What the pilot found
+## Support pilot results
 
 Three Gemini models returned 81 answers for 30 synthetic support requests. Rate limits left 21 tasks with all three answers. We used 11 for training and 10 for evaluation. Here is the [three-model comparison](reports/gemini.md).
 
