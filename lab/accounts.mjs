@@ -1,3 +1,4 @@
+import { shared } from "./shared.mjs";
 import { responseCache } from "./cache.mjs";
 import { createHash } from "node:crypto";
 const digest = (key) => createHash("sha256").update(key).digest("hex");
@@ -11,12 +12,12 @@ export function accounts(clients, targets, env = process.env) {
   if (clients === undefined) return undefined;
   if (!Array.isArray(clients) || !clients.length) throw Error("Expected configured clients");
   const records = new Map();
-  for (const { keyEnv, allow, budgetMicros, cacheSeconds } of clients) {
+  for (const { keyEnv, allow, budgetMicros, cacheSeconds, ledger } of clients) {
     const key = env[keyEnv];
     if (typeof key !== "string" || !key.trim() || key !== key.trim() || records.has(digest(key)))
       throw Error("Missing or duplicate client key");
     if (
-      !tokens(budgetMicros) ||
+      (ledger ? budgetMicros !== undefined : !tokens(budgetMicros)) ||
       !Array.isArray(allow) ||
       !allow.length ||
       allow.some((id) => !targets.some((t) => t.id === id))
@@ -66,6 +67,7 @@ export function accounts(clients, targets, env = process.env) {
           return bill;
         };
       },
+      ...(ledger ? shared(ledger, env) : {}),
     });
   }
   return (header) =>
@@ -74,9 +76,9 @@ export function accounts(clients, targets, env = process.env) {
       : undefined;
 }
 
-export function applyBudget(plan, account, payload) {
+export async function applyBudget(plan, account, payload) {
   const input = Buffer.byteLength(JSON.stringify(payload)) + 32;
-  const remaining = account.snapshot().remainingMicros;
+  const remaining = (await account.snapshot()).remainingMicros;
   plan.reservations = {};
   plan.candidates = plan.candidates.filter((id) => {
     const target = account.targets.find((t) => t.id === id);

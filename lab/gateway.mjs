@@ -1,3 +1,4 @@
+import { LedgerUnavailable } from "./shared.mjs";
 import { applyBudget } from "./accounts.mjs";
 import { relay, mockStream } from "./stream.mjs";
 import { validMessages, validTools, validOutput } from "./tools.mjs";
@@ -102,11 +103,15 @@ export function gateway({
       res.setHeader("cache-control", "no-store");
       return saved ? json(res, 200, saved) : json(res, 404, { error: "receipt_not_found" });
     }
-    if (req.method === "GET" && req.url === "/v1/budget")
-      return account
-        ? json(res, 200, account.snapshot())
-        : json(res, 404, { error: "budgets_disabled" });
-
+    if (req.method === "GET" && req.url === "/v1/budget") {
+      try {
+        return account
+          ? json(res, 200, await account.snapshot())
+          : json(res, 404, { error: "budgets_disabled" });
+      } catch {
+        return json(res, 503, { error: "ledger_unavailable" });
+      }
+    }
     if (req.method === "GET" && req.url === "/metrics") {
       res.setHeader("content-type", "text/plain; version=0.0.4");
       return res.end(
@@ -302,26 +307,38 @@ export function gateway({
           }
         }
       }
-      if (account) applyBudget(route, account, outbound);
+      if (account) await applyBudget(route, account, outbound);
       const chain = route.candidates;
       if (req.url === "/v1/route") return json(res, 200, route);
       let rejectedByCheck = false;
       let blocked = Object.values(route.rejected).includes("client_budget");
       const end = performance.now() + deadline;
       for (const model of chain) {
-        const remaining = Math.floor(end - performance.now());
+        let remaining = Math.floor(end - performance.now());
         if (spans.length >= 2 || remaining < 1 || controller.signal.aborted) break;
-        if (account && route.reservations[model] > account.snapshot().remainingMicros) {
+        if (account && route.reservations[model] > (await account.snapshot()).remainingMicros) {
           blocked = true;
           continue;
         }
         if (!breaker.tryAcquire(model, remaining + 50)) continue;
-        const settle = account?.reserve(route.reservations[model]);
+        const settle = await account?.reserve(route.reservations[model]);
         if (account && !settle) {
           blocked = true;
           continue;
         }
-        let usage;
+        if (controller.signal.aborted || performance.now() >= end) {
+          if (settle)
+            await settle(
+              targets.find((t) => t.id === model),
+              { prompt_tokens: 0, completion_tokens: 0 },
+            );
+          break;
+        }
+        remaining = Math.max(1, Math.floor(end - performance.now()));
+        let usage, reply;
+        const respond = (status, result) => {
+          reply = { status, result };
+        };
 
         const index = spans.length;
         if (index) metrics.retries++;
@@ -381,11 +398,11 @@ export function gateway({
             ) {
               reason = "refusal";
               if (message?.tool_calls?.length)
-                return json(res, 502, {
+                return respond(502, {
                   error: { code: "conflicting_refusal", message: "Refusal with tool calls" },
                 });
               breaker.recordSuccess(model);
-              return json(res, 200, result);
+              return respond(200, result);
             }
             if (!validOutput(message?.tool_calls, body) || message?.function_call)
               throw Error("Tool contract violation");
@@ -412,7 +429,7 @@ export function gateway({
                   reason = "check_error";
                   breaker.recordSuccess(model);
                   if (controller.signal.aborted) return;
-                  return json(res, 502, { error: { code: reason, message: "Answer check failed" } });
+                  return respond(502, { error: { code: reason, message: "Answer check failed" } });
                 }
                 if (outcome !== "accept") {
                   reason =
@@ -423,7 +440,7 @@ export function gateway({
                         : "check_error";
                   breaker.recordSuccess(model);
                   if (outcome !== "retry")
-                    return json(res, 502, { error: { code: reason, message: "No answer approved" } });
+                    return respond(502, { error: { code: reason, message: "No answer approved" } });
                   rejectedByCheck = true;
                   continue;
                 }
@@ -435,12 +452,12 @@ export function gateway({
               reason = "success";
               breaker.recordSuccess(model);
               res.setHeader("x-attempts", spans.length);
-              return json(res, 200, result);
+              return respond(200, result);
             }
           } else {
             await r.body?.cancel();
             if (r.status !== 429 && r.status < 500)
-              return json(res, r.status, { error: "upstream_rejected" });
+              return respond(r.status, { error: "upstream_rejected" });
             pause = retryAfter(r.headers.get("retry-after"));
           }
         } catch {
@@ -458,7 +475,7 @@ export function gateway({
         } finally {
           clearTimeout(timer);
           if (settle) {
-            const charged = settle(
+            const charged = await settle(
               targets.find((t) => t.id === model),
               usage,
             );
@@ -467,6 +484,7 @@ export function gateway({
               value: { intValue: String(charged) },
             });
           }
+          if (reply && !controller.signal.aborted) json(res, reply.status, reply.result);
           span.endTimeUnixNano = nanos();
           span.attributes.push({ key: "smartroute.outcome", value: { stringValue: reason } });
         }
@@ -496,7 +514,9 @@ export function gateway({
           },
         });
       }
-    } catch {
+    } catch (err) {
+      if (err instanceof LedgerUnavailable && !res.headersSent)
+        return json(res, 503, { error: { code: "ledger_unavailable" } });
       if (!controller.signal.aborted && !res.headersSent) json(res, 400, { error: "invalid_request" });
     } finally {
       ticket?.complete?.(cached);

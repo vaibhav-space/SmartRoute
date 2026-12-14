@@ -15,13 +15,16 @@ export interface Target {
   tools?: boolean;
   preferFor?: import("../dist/index.js").TaskType[];
 }
-export interface Client {
+export type Client = {
   keyEnv: string;
   allow: string[];
   /** Process lifetime budget in millionths of a dollar. */
-  budgetMicros: number;
+
   cacheSeconds?: number;
-}
+} & (
+  | { budgetMicros: number; ledger?: never }
+  | { ledger: { url: string; account: string; keyEnv?: string }; budgetMicros?: never }
+);
 export type Verdict = "accept" | "retry" | "stop";
 export type AnswerCheck = (request: {
   model: string;

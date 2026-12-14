@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 const [cmd, ...args] = process.argv.slice(2);
-if (cmd === "sql") {
+if (cmd === "ledger") {
+  (await import("../lab/ledger.mjs")).start(args[0]);
+} else if (cmd === "sql") {
   const { run } = await import("../lab/sql/audit.mjs");
   await run(args);
 } else if (cmd === "sql-live") {

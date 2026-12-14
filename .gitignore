@@ -12,3 +12,8 @@ fixtures/*.local.jsonl
 fixtures/sql/*.local.jsonl
 /sql-report.json
 /sql-report.html
+
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.local.json
