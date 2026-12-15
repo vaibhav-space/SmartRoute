@@ -21,6 +21,7 @@ export type Client = {
   /** Optional per-client cache lifetime in seconds. */
   cacheSeconds?: number;
   learning?: "shadow" | "active";
+  learnFromChecks?: boolean;
   minimum?: number;
 } & (
   | { budgetMicros: number; ledger?: never }

@@ -13,8 +13,19 @@ export function accounts(clients, targets, env = process.env) {
   if (clients === undefined) return undefined;
   if (!Array.isArray(clients) || !clients.length) throw Error("Expected configured clients");
   const records = new Map();
-  for (const { keyEnv, allow, budgetMicros, cacheSeconds, ledger, learning, minimum = 5 } of clients) {
+  for (const {
+    keyEnv,
+    allow,
+    budgetMicros,
+    cacheSeconds,
+    ledger,
+    learning,
+    learnFromChecks = false,
+    minimum = 5,
+  } of clients) {
     if (
+      typeof learnFromChecks !== "boolean" ||
+      (learnFromChecks && !learning) ||
       ![undefined, "shadow", "active"].includes(learning) ||
       !Number.isSafeInteger(minimum) ||
       minimum < 2
@@ -39,6 +50,7 @@ export function accounts(clients, targets, env = process.env) {
     const receipts = new Map();
     records.set(digest(key), {
       learning,
+      learnFromChecks,
       minimum,
       ...memoryOutcomes(),
       cache: responseCache(cacheSeconds),

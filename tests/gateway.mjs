@@ -780,3 +780,70 @@ test("failed first attempts raise measured retry cost only with an application c
   assert.equal((await preview({})).candidates[0], "small");
   assert.equal((await preview({ "x-smartroute-check": "exact" })).adaptive.reason, "retry_cost");
 });
+
+test("automatic evidence learns from a failed first check and successful fallback without double rating", async (t) => {
+  const config = providers(
+    {
+      targets: levels,
+      adaptive: { order, mode: "active" },
+      clients: [
+        {
+          keyEnv: "A",
+          allow: order,
+          learning: "active",
+          learnFromChecks: true,
+          minimum: 2,
+          budgetMicros: 100000,
+        },
+      ],
+    },
+    { A: "first" },
+  );
+  const sent = [];
+  const { ask, client } = await setup(t, {
+    ...config,
+    send: (model) => {
+      sent.push(model);
+      return usageReply({ prompt_tokens: 10, completion_tokens: 5 });
+    },
+    checks: { exact: ({ model }) => (model === "strong" ? "accept" : "retry"), other: () => "stop" },
+  });
+  const checked = { ...auth, "x-smartroute-check": "exact" };
+  const body = conversation("What's the return window?");
+  for (let i = 0; i < 2; i++) {
+    const res = await ask(body, checked);
+    assert.equal(res.status, 200);
+    const traceId = res.headers.get("x-trace-id");
+    const receipt = await (
+      await fetch(client.baseURL + "/receipts/" + traceId, { headers: auth })
+    ).json();
+    assert.deepEqual(
+      receipt.attempts.map((a) => a.evidence),
+      ["fail", "pass"],
+    );
+    assert.equal(
+      (
+        await fetch(client.baseURL + "/feedback", {
+          headers: auth,
+          method: "POST",
+          body: JSON.stringify({ traceId, passed: true }),
+        })
+      ).status,
+      409,
+    );
+  }
+  const next = await (
+    await ask(conversation("How long do I have to send this back?"), checked, "/route")
+  ).json();
+  assert.equal(next.adaptive.reason, "outcomes");
+  assert.deepEqual(next.candidates, ["strong"]);
+  assert.equal((await ask(body, checked)).status, 200);
+  assert.deepEqual(sent, ["small", "strong", "small", "strong", "strong"]);
+  const unchecked = await (await ask(body, auth, "/route")).json();
+  assert.equal(unchecked.candidates[0], "small");
+  await ask(body, { ...auth, "x-smartroute-check": "other" });
+  const rows = (await (await fetch(client.baseURL + "/outcomes", { headers: auth })).json()).rows;
+  assert.equal(rows.length, 2);
+  assert.equal(rows.find((r) => r.model === "small").passed, 0);
+  assert.equal(rows.find((r) => r.model === "strong").passed, 3);
+});

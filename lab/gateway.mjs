@@ -210,7 +210,7 @@ export function gateway({
     });
     res.setHeader("x-trace-id", traceId);
     metrics.requests++;
-    let ticket, decision, cached;
+    let ticket, decision, cached, autoRated;
 
     try {
       let raw = "";
@@ -562,6 +562,36 @@ export function gateway({
               value: { intValue: String(charged) },
             });
           }
+          // Only the application's explicit verdict is evidence. Transport errors,
+          // safety stops, malformed replies and timeouts say nothing about correctness.
+          if (
+            account?.learnFromChecks &&
+            check &&
+            (reason === "success" || reason === "check_rejected")
+          ) {
+            const passed = reason === "success";
+            try {
+              const recorded = await account.feedback(
+                {
+                  traceId: passed ? traceId : hex(16),
+                  model,
+                  taskType: route.taskType,
+                  profile: route.profile,
+                },
+                passed,
+              );
+              if (passed) autoRated = recorded.accepted;
+              span.attributes.push({
+                key: "smartroute.evidence",
+                value: { stringValue: recorded.accepted ? (passed ? "pass" : "fail") : "duplicate" },
+              });
+            } catch {
+              span.attributes.push({
+                key: "smartroute.evidence",
+                value: { stringValue: "unavailable" },
+              });
+            }
+          }
           if (reply && !controller.signal.aborted) json(res, reply.status, reply.result);
           span.endTimeUnixNano = nanos();
           span.attributes.push({ key: "smartroute.outcome", value: { stringValue: reason } });
@@ -609,6 +639,7 @@ export function gateway({
           return {
             model: attrs["gen_ai.request.model"],
             outcome: attrs["smartroute.outcome"],
+            evidence: attrs["smartroute.evidence"],
             costMicros: attrs["smartroute.cost_micros"],
           };
         });
@@ -618,6 +649,7 @@ export function gateway({
           ms: Math.round(elapsed),
           cache: ticket?.state ?? "bypass",
           check: decision.check,
+          rated: autoRated || undefined,
           adaptive: decision.adaptive,
           profile: decision.profile,
           learning: decision.learning,

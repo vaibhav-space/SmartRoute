@@ -72,6 +72,7 @@ export async function feedback(account, body) {
     receipt.attempts.at(-1)?.outcome !== "success"
   )
     return [422, { error: "not_a_completed_inference" }];
+  if (receipt.rated !== undefined) return [409, { error: "already_rated" }];
   const result = await account.feedback(receipt, body.passed);
   return result.accepted ? [200, result] : [409, { error: "already_rated" }];
 }

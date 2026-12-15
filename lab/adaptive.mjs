@@ -29,10 +29,25 @@ export function adaptivePolicy(config, targets) {
     const eligible = [...route.candidates].sort((a, b) => rank.get(a) - rank.get(b));
     const strong = eligible.at(-1);
     const base = eligible.find((id) => rank.get(id) >= floor) ?? strong;
-    const first =
-      route.strategy === "outcomes" && rank.get(route.candidates[0]) >= rank.get(base)
-        ? route.candidates[0]
-        : base;
+    // Compare evidence against this policy's starting model, which can
+    // differ from the portfolio's original first candidate.
+    let first = base;
+    const learning = route.learning;
+    if (learning?.mode === "active") {
+      const current = learning.scores.find((s) => s.model === base);
+      if (current?.samples >= learning.minimum) {
+        const winners = learning.scores.filter(
+          (s) =>
+            rank.get(s.model) > rank.get(base) &&
+            s.samples >= learning.minimum &&
+            s.estimate >= current.estimate + 0.1,
+        );
+        winners.sort(
+          (a, b) => b.estimate - a.estimate || route.estimates[a.model] - route.estimates[b.model],
+        );
+        first = winners[0]?.model ?? base;
+      }
+    }
     const input = route.estimatedInputTokens;
     const direct = route.estimates[strong];
     const initial = route.estimates[first];
