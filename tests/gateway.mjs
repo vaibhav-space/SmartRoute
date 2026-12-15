@@ -962,6 +962,12 @@ test("skip unnecessary or forbidden automatic summarization", async (t) => {
     assert.equal((await send({ mode: "auto" }, { messages })).status, 200);
   }
   assert.equal(calls.length, 3);
+  const protectedHistory = history.map((m, i) =>
+    i === 1 ? { ...m, content: "Never ship overnight. " + m.content } : m,
+  );
+  assert.equal((await send({ mode: "auto" }, { messages: protectedHistory })).status, 200);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.at(-1).body.messages)), protectedHistory);
+  assert.equal(calls.length, 4);
   const restricted = await contextSetup(t, { allow: ["strong"] });
   assert.equal((await restricted.send({ mode: "auto" })).status, 200);
   assert.deepEqual(

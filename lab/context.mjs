@@ -111,6 +111,16 @@ export function contextPlan({ policy, option, outbound, model, route, targets, l
     )
   )
     return { info: plain("exact_context") };
+  if (
+    older.some(
+      (m) =>
+        m.role === "user" &&
+        /\b(?:never|must|mustn't|only|do not|don't|forbidden|prohibited|required|except|unless)\b/i.test(
+          m.content,
+        ),
+    )
+  )
+    return { info: plain("explicit_constraint") };
   const job = {
     messages: [
       {
