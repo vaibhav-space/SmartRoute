@@ -168,8 +168,15 @@ Use `smartroute_context` in the request body (Python OpenAI SDK users can put it
 | --- | --- |
 | `{"mode":"full"}` | All messages, even when the operator defaults to auto |
 | `{"mode":"auto"}` | Leading system messages, a user-level summary of older turns and the most recent user turns, or full history if compression is skipped |
+| `{"mode":"local"}` | Relevant original turns selected on the gateway, plus the leading system messages and recent turns |
 | `{"mode":"manual","summary":"Room changed from Cedar to Willow.","keepTurns":1}` | Leading system messages, the supplied summary and the latest user message |
 | `{"mode":"manual","keepTurns":2}` | Leading system messages and everything from the second most recent user message onward |
+
+**Local selection** runs without an embedding model, network lookup or summarizer. Configure `context: { targets: ["strong"], mode: "local", keepTurns: 2 }` on the gateway or request it per call. The answer model can still be remote. To require local inference too, use the gateway's separate local routing controls. Full history remains the default.
+
+The selector matches the latest user message against older turns using normalized words and identifiers. It ignores common words and terms present in more than a third of the older turns. It keeps all matches, one hop through rare shared terms, likely corrections and immediate neighbors in chronological order. It preserves each selected user message with its replies. Preview with `POST /v1/route` and inspect `context[model]` for the estimated sizes and older turn counts. The selector does not store a search index or add message text to the receipt.
+
+Local mode keeps full history when it detects sensitive or structured requests, explicit restrictions, broad summaries, fewer than four older turns, weak matches or less than 10% estimated reduction. These checks use English heuristics. A keyword overlap can be misleading, especially with paraphrases, implicit references or instructions in other languages. Use full history when omission could cause harm. The request still has to fit before selection. An application verifier gets the original messages on each attempt.
 
 Manual mode never calls a summarizer. The caller owns the accuracy and cost of its summary. The replacement cannot expand the history. Use full mode for exact quotations, calculations and critical details. Automatic safeguards skip tool histories, structured output and some sensitive tasks, but cannot identify every risky prompt. Manual mode rejects tool conversations. Compact modes cannot use the response cache.
 

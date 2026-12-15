@@ -16,6 +16,13 @@ function terms(text) {
 }
 export function selectTurns(older, question) {
   if (older.length < 2 || older[0].role !== "user") return;
+  // A partial transcript cannot reliably answer global questions.
+  if (
+    /\b(?:all|every|everything|entire|summari[sz]e|recap|total|count|how many|timeline|throughout|overview)\b/i.test(
+      question,
+    )
+  )
+    return;
   const turns = [];
   for (const m of older) {
     if (m.role === "user") turns.push([]);
@@ -32,9 +39,18 @@ export function selectTurns(older, question) {
     (w) => counts.has(w) && counts.get(w) <= turns.length / 3 && (w.length >= 4 || /\d/.test(w)),
   );
   if (!anchors.length) return;
+  // One bounded hop follows rare links such as project -> provider -> owner.
+  // Never recursively expand through generic words shared by the whole chat.
+  const linked = new Set();
+  for (const words of termsByTurn) {
+    if (!anchors.some((w) => words.has(w))) continue;
+    for (const word of words) {
+      if (word.length >= 4 && counts.get(word) === 2 && !query.has(word)) linked.add(word);
+    }
+  }
   const keep = new Set();
   for (const [i, words] of termsByTurn.entries()) {
-    const match = anchors.some((w) => words.has(w));
+    const match = anchors.some((w) => words.has(w)) || [...words].some((w) => linked.has(w));
     const update = turns[i].some((m) =>
       /\b(?:instead|changed|correction|revised|update|replace[sd]?|actually|cancelled|ignore|moved|no longer|not|avoid|always|never|must|only|unless|except|required|forbidden)\b/i.test(
         m.content,

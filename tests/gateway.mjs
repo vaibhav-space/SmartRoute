@@ -1113,3 +1113,17 @@ test("local applies on verified escalation and the verifier keeps original messa
   assert.ok(calls[1].body.messages.length < messages.length);
   assert.deepEqual(JSON.parse(JSON.stringify(calls[1].body.messages.slice(-3))), messages.slice(-3));
 });
+
+test("local follows a rare entity across distant turns and avoids global summaries", async (t) => {
+  const { send, calls } = await contextSetup(t, { context: { targets: ["strong"], keepTurns: 1 } });
+  const messages = selectionHistory("Who handles support for Poppy?");
+  messages[5].content = "Poppy uses Juniper for ticket handling.";
+  messages[17].content = "Juniper belongs to Adele.";
+  await send({ mode: "local" }, { messages });
+  const payload = calls.at(-1).body.messages;
+  assert.ok(payload.length < messages.length);
+  assert.match(JSON.stringify(payload), /Adele/);
+  messages.at(-1).content = "Summarize all activity related to Poppy.";
+  await send({ mode: "local" }, { messages });
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.at(-1).body.messages)), messages);
+});
