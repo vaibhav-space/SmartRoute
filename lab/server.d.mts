@@ -36,6 +36,13 @@ export type AnswerCheck = (request: {
 export interface GatewayConfig {
   targets: Target[];
   clients?: Client[];
+  /** Weakest to strongest, including every target once. Defaults to preview only. */
+  adaptive?: {
+    order: string[];
+    mode?: "shadow" | "active";
+    retryRate?: number;
+    maxRetryInputTokens?: number;
+  };
   maxConcurrent?: number;
   deadlineMs?: number;
   checks?: Record<string, AnswerCheck>;

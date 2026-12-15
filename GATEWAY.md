@@ -122,3 +122,24 @@ A check receives model, messages, candidate message and AbortSignal. It returns 
 - SMARTROUTE_MAX_CONCURRENT (library option maxConcurrent) defaults to 64 concurrent POST handlers per process including streams and settlement. Excess requests receive 503 overloaded and Retry-After of one second before dispatch. Monitor smartroute_in_flight, smartroute_concurrency_limit and smartroute_overloaded_total on /metrics. Size the limit for your provider quotas. Apply edge connection limits and per-tenant rate limits separately.
 - On SIGTERM or SIGINT the gateway CLI stops listening and waits for admitted work, including settlement. It forces exit after the configured request deadline plus ten seconds. Allow more than 40 seconds for standard mode or 130 for the local shortcuts. Embedded users can await server.drain(). Stop gateways before the coordinator.
 - Use TLS termination and authentication before exposing any listener. Restrict the coordinator to trusted gateways. Keep client secrets out of probe logs. A hard kill can leave a reservation held. See [recovery limitations](FLEET.md#share-a-budget).
+
+## Choose a model before the first request
+
+Add this optional field alongside targets in the gateway config. List every target once in increasing order of capability for your workload. The numbers below illustrate a deployment assumption. Measure your retry rate before enabling cost-based decisions.
+
+```json
+{
+  "adaptive": {
+    "order": ["small", "medium", "strong"],
+    "mode": "shadow",
+    "retryRate": 0.25,
+    "maxRetryInputTokens": 2048
+  }
+}
+```
+
+Preview POST /v1/route with auto. Inspect profile and adaptive in the decision or completed receipt. Shadow keeps the current route. Set mode to active to apply the suggestion. Without adaptive, existing portfolio ordering stays in effect. Pinned models, eco, explicit task preferences and training policies keep priority. Allowed models, endpoint locality, capabilities, health, context and budget constrain the candidates first.
+
+The difficulty profile starts simple work at the lowest configured level, medium work at the middle (lower middle for even counts), and complex or reasoning work at the highest. If the preferred level is unavailable, the gateway looks upward, then uses the strongest eligible model. Active scoped feedback can promote a stronger option. A retry can only go to the strongest eligible option. Starting there means one attempt even during a provider outage. This tradeoff avoids quality downgrades and can reduce availability.
+
+With a retry rate, the router compares first-attempt cost plus retry probability times the full second cost to going directly to the stronger model. Estimates use the input token estimate and requested output cap. They assume no KV cache sharing. Without a rate the preview reports the break-even probability when defined. The optional input limit skips the first attempt if a retry would resend more than that many estimated tokens. Neither control truncates the conversation. The HTTP body limit remains 16 KiB. These controls apply to adaptive decisions only.

@@ -84,6 +84,7 @@ export function gateway({
   send = mock(),
   targets: allTargets = defaults,
   identify,
+  adaptive,
   checks = {},
   requiredCheck,
   deadline = 8000,
@@ -332,7 +333,13 @@ export function gateway({
         ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
       };
       if (route.taskType) route.profile = profile(route, body, name);
+      // A cached response may still be served with an exhausted budget.
+      // For uncached work only compare models we can actually afford.
+      const cachedRequest = req.headers["x-smartroute-cache"] === "use" && req.url !== "/v1/route";
+      const uncached = account && cachedRequest ? structuredClone(route) : undefined;
+      if (account && !cachedRequest) await applyBudget(route, account, outbound);
       await learn(route, account, body.model);
+      adaptive?.(route);
       decision = route;
       if (check) route.check = name;
       const cacheHeader = req.headers["x-smartroute-cache"];
@@ -371,7 +378,14 @@ export function gateway({
           }
         }
       }
-      if (account) await applyBudget(route, account, outbound);
+      if (uncached) {
+        await applyBudget(uncached, account, outbound);
+        await learn(uncached, account, body.model);
+        adaptive?.(uncached);
+        delete route.learning;
+        delete route.adaptive;
+        Object.assign(route, uncached);
+      }
       const chain = route.candidates;
       if (req.url === "/v1/route") return json(res, 200, route);
       let rejectedByCheck = false;
@@ -604,6 +618,7 @@ export function gateway({
           ms: Math.round(elapsed),
           cache: ticket?.state ?? "bypass",
           check: decision.check,
+          adaptive: decision.adaptive,
           profile: decision.profile,
           learning: decision.learning,
           strategy: decision.strategy,

@@ -5,6 +5,7 @@ import { gateway } from "./gateway.mjs";
 export function createGateway({
   targets,
   clients,
+  adaptive,
   maxConcurrent,
   checks = {},
   requiredCheck,
@@ -24,7 +25,7 @@ export function createGateway({
   if (requiredCheck !== undefined && !Object.hasOwn(checks, requiredCheck))
     throw Error("Unknown required check");
   return gateway({
-    ...providers({ targets, clients }),
+    ...providers({ targets, clients, adaptive }),
     maxConcurrent,
     deadline: deadlineMs,
     checks: { ...checks },

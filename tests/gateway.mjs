@@ -641,3 +641,82 @@ test("100 easy return-window wins transfer to a paraphrase but never a complex r
     assert.ok(other.learning.scores.every((r) => r.samples === 0));
   }
 });
+
+const levels = [
+  { ...meta, id: "small", inputPrice: 0.9, outputPrice: 0.2 },
+  { ...remote, id: "mid", inputPrice: 0.95, outputPrice: 1 },
+  { ...remote, id: "strong" },
+];
+const order = levels.map((t) => t.id);
+const conversation = (content, history = "") => ({
+  messages: [...(history ? [{ role: "system", content: history }] : []), { role: "user", content }],
+});
+test("day-zero capability order assigns three levels, respects constraints and avoids downward retries", async (t) => {
+  const sent = [];
+  const { ask } = await setup(t, {
+    ...providers({ targets: levels, adaptive: { order, mode: "active" } }),
+    send: (model) => {
+      sent.push(model);
+      return new Response(null, { status: 503 });
+    },
+  });
+  const preview = async (content, model = "auto", headers = {}) =>
+    (await ask({ ...conversation(content), model }, headers, "/route")).json();
+  const simple = "How long do I have to send this back?";
+  const hard = "I paid with store credit and cash. How much will I get back?";
+  assert.deepEqual((await preview(simple)).candidates, ["small", "strong"]);
+  assert.deepEqual(
+    (await preview("Write a Python function to remove duplicate email addresses from a list."))
+      .candidates,
+    ["mid", "strong"],
+  );
+  assert.deepEqual((await preview(hard)).candidates, ["strong"]);
+  assert.deepEqual((await preview(hard, "local")).candidates, ["small"]);
+  assert.deepEqual((await preview(hard, "mid")).candidates, ["mid"]);
+  assert.equal((await preview(hard, "eco")).candidates[0], "small");
+  assert.ok(
+    !(await preview(hard, "auto", { "x-smartroute-max-usd": "0.0002" })).candidates.includes("strong"),
+  );
+  await ask(conversation(hard));
+  assert.deepEqual(sent, ["strong"]);
+});
+test("retry economics include chat history, never truncate, and never assume cache reuse", async (t) => {
+  const sent = [];
+  const { ask } = await setup(t, {
+    ...providers({ targets: levels, adaptive: { order, mode: "active", retryRate: 0.5 } }),
+    send: (model, body) => {
+      sent.push({ model, body });
+      return usageReply({ prompt_tokens: 20, completion_tokens: 2 });
+    },
+  });
+  const short = conversation("What's the return window?");
+  const long = conversation("What's the return window?", "Order history. ".repeat(500));
+  const preview = async (body) => (await ask(body, {}, "/route")).json();
+  const a = await preview(short),
+    b = await preview(long);
+  assert.equal(a.candidates[0], "small");
+  assert.equal(b.adaptive.reason, "retry_cost");
+  assert.equal(b.adaptive.cascadeUsd, b.adaptive.initialUsd + 0.5 * b.adaptive.directUsd);
+  assert.equal(b.adaptive.estimatedRetryInputTokens, 0);
+  assert.equal(b.candidates[0], "strong");
+  assert.equal((await ask(long)).status, 200);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(sent[0].body.messages)), long.messages);
+});
+test("adaptive shadow, invalid options and an explicit zero retry limit", async (t) => {
+  for (const opts of [
+    { order: ["mid", "mid", "small"] },
+    { order, retryRate: 1.1 },
+    { order, maxRetryInputTokens: -1 },
+  ])
+    assert.throws(() => providers({ targets: levels, adaptive: opts }), /adaptive/);
+  const { ask } = await setup(
+    t,
+    providers({ targets: levels, adaptive: { order, maxRetryInputTokens: 0 } }),
+  );
+  const r = await (await ask(conversation("What's the return window?"), {}, "/route")).json();
+  assert.equal(r.strategy, "portfolio");
+  assert.equal(r.adaptive.reason, "retry_input_limit");
+  assert.deepEqual(r.adaptive.suggested, ["strong"]);
+  assert.equal(r.candidates.length, 3);
+});
