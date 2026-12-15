@@ -602,3 +602,42 @@ test(
     assert.equal(calls, 1);
   },
 );
+
+test("100 easy return-window wins transfer to a paraphrase but never a complex refund or shipping", async (t) => {
+  const cfg = providers(
+    {
+      targets: [meta, remote],
+      clients: [
+        { keyEnv: "A", allow: ["desk", "cloud"], budgetMicros: 100000, learning: "active", minimum: 2 },
+      ],
+    },
+    { A: "first" },
+  );
+  const { ask, client } = await setup(t, {
+    ...cfg,
+    send: () => usageReply({ prompt_tokens: 10, completion_tokens: 4 }),
+  });
+  const request = (content, model = "auto") => ({ model, messages: [{ role: "user", content }] });
+  const preview = async (text) => (await ask(request(text), auth, "/route")).json();
+  for (let i = 0; i < 102; i++) {
+    const res = await ask(request("What's the return window?", i < 100 ? "desk" : "cloud"), auth);
+    const rated = await fetch(client.baseURL + "/feedback", {
+      headers: auth,
+      method: "POST",
+      body: JSON.stringify({ traceId: res.headers.get("x-trace-id"), passed: i < 100 }),
+    });
+    assert.equal(rated.status, 200);
+  }
+  const easy = await preview("How long do I have to send this back?");
+  assert.equal(easy.profile.topic, "return_window");
+  assert.equal(easy.learning.scores.find((r) => r.model === "desk").passed, 100);
+  for (const q of [
+    "I paid with store credit and cash. How much will I get back?",
+    "What's the shipping fee?",
+    "Can I return a final sale item after 45 days?",
+  ]) {
+    const other = await preview(q);
+    assert.notEqual(other.profile.scope, easy.profile.scope);
+    assert.ok(other.learning.scores.every((r) => r.samples === 0));
+  }
+});

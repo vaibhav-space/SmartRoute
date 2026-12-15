@@ -113,7 +113,11 @@ try {
   const items = live
     ? [{ prompt: "Copy the order ID AB-713. Reply with just the ID.", model: ids[0] }]
     : recorded;
-  const preview = { prompt: live ? items[0].prompt : "What is 12 + 7?" };
+  const preview = {
+    prompt: live
+      ? items[0].prompt
+      : "Sum the net total of 4 units at 146 cents each, after a 17% discount rounded DOWN on each unit’s discount, plus 39 cents shipping once.",
+  };
   const before = await second("preview_route", preview);
   for (const task of items) {
     const { answer, traceId } = await first("ask_model", { model: task.model, prompt: task.prompt });

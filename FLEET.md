@@ -2,16 +2,16 @@
 
 From a checkout with Node 22.13+ run `npm ci && npm run fleet`. [The example](examples/fleet.mjs) runs two official MCP clients over stdio, two HTTP gateways and a temporary SQLite coordinator. Only the provider is replayed. No API key is needed.
 
-The clients discover two models and pin requests to collect comparable results. Application checks grade 30 recorded Gemini answers from the training split. The first gateway rates each completed request. The second sees the same balance and scores. The example asserts that all reservations settled and compares two previews of “What is 12 + 7?”
+The clients discover two models and pin requests to collect comparable results. Application checks grade 30 recorded Gemini answers from the training split. The first gateway rates each completed request. The second sees the same balance and scores. The example asserts that all reservations settled and compares two previews of a discount calculation with per-unit rounding and shipping.
 
 | Math example | Result |
 |---|---|
 | Configured first choice | Gemini 3.5 Flash-Lite |
-| Checks passed | 3.5 passed 2/6 and 3.1 passed 4/6 |
+| Checks passed | 3.5 passed 0/3 and 3.1 passed 1/3 |
 | Shadow | Keeps 3.5 and suggests 3.1 |
 | Active | Selects 3.1 |
 
-This tiny sample illustrates a decision. It cannot establish general model quality. With GEMINI_API_KEY set, `npm run fleet -- --live` discovers the Gemini catalog and sends one paid ID extraction request with a fresh 1,000-microdollar allocation. One rating cannot trigger a switch. Both demos delete the temporary database on exit.
+Both models performed poorly on this tiny sample. A relative preference does not imply a reliable answer. It cannot establish general model quality. With GEMINI_API_KEY set, `npm run fleet -- --live` discovers the Gemini catalog and sends one paid ID extraction request with a fresh 1,000-microdollar allocation. One rating cannot trigger a switch. Both demos delete the temporary database on exit.
 
 ## Connect your models
 
@@ -66,4 +66,4 @@ curl -s http://127.0.0.1:8789/v1/outcomes -H "Authorization: Bearer $ASSISTANT_T
 
 Only successful, uncached inferences qualify. Duplicate ratings return 409. The gateway derives model and task from the receipt. With budgetMicros alone, outcomes are in memory.
 
-Inspect learning in POST /v1/route. Each score is (passes + 1) / (samples + 2). Both models need at least five samples per task by default (minimum is configurable down to two). A challenger needs a ten percentage point lead. Collect representative samples with pinned requests. There is no automatic exploration or time decay. Check for selection bias before switching learning to active and restarting. Active mode can reorder eligible portfolio candidates for auto and local. Pinned routes, eco, explicit preferences and trained strategies retain priority. Return to shadow to stop reordering, or omit learning to disable it.
+Inspect learning in POST /v1/route. A rating applies only to the same task type, topic, difficulty, context size (under 4,096 estimated input tokens or longer), check name and output mode. English return and shipping phrases receive specific labels. Other topics fall back to the classifier task type. This is a heuristic and can miss paraphrases. The receipt shows the profile. Upgrade the ledger before the gateways. Older rows without a scope remain visible but cannot influence scoped decisions. Each score is (passes + 1) / (samples + 2). Both models need at least five samples per task by default (minimum is configurable down to two). A challenger needs a ten percentage point lead. Collect representative samples with pinned requests. There is no automatic exploration or time decay. Check for selection bias before switching learning to active and restarting. Active mode can reorder eligible portfolio candidates for auto and local. Pinned routes, eco, explicit preferences and trained strategies retain priority. Return to shadow to stop reordering, or omit learning to disable it.

@@ -6,8 +6,9 @@ export function memoryOutcomes() {
     feedback(receipt, passed) {
       if (receipt.rated !== undefined) return { accepted: false };
       const { model, taskType } = receipt;
-      const key = JSON.stringify([model, taskType]);
-      const row = stats.get(key) ?? { model, taskType, samples: 0, passed: 0 };
+      const scope = receipt.profile.scope;
+      const key = JSON.stringify([model, taskType, scope]);
+      const row = stats.get(key) ?? { model, taskType, scope, samples: 0, passed: 0 };
       row.samples++;
       row.passed += Number(passed);
       stats.set(key, row);
@@ -24,9 +25,11 @@ export async function learn(route, account, alias) {
     !["auto", "local"].includes(alias ?? "auto")
   )
     return;
-  const evidence = await account.outcomes();
+  const evidence = await account.outcomes(route.profile.scope);
   const scores = route.candidates.map((model) => {
-    const row = evidence.find((r) => r.taskType === route.taskType && r.model === model);
+    const row = evidence.find(
+      (r) => r.scope === route.profile.scope && r.taskType === route.taskType && r.model === model,
+    );
     const { samples = 0, passed = 0 } = row ?? {};
     return { model, samples, passed, estimate: (passed + 1) / (samples + 2) };
   });
@@ -39,6 +42,7 @@ export async function learn(route, account, alias) {
   );
   const winner = current.samples >= minimum ? qualified[0] : undefined;
   route.learning = {
+    scope: route.profile.scope,
     mode: account.learning,
     minimum,
     scores,

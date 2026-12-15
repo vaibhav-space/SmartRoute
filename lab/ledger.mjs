@@ -29,6 +29,15 @@ export function ledger({ path, token, limits }) {
  UPDATE balances SET spentMicros=spentMicros+NEW.charge,reservedMicros=reservedMicros-NEW.reserve,
  unknownUsage=unknownUsage+(NEW.known=0),overruns=overruns+(NEW.charge>NEW.reserve) WHERE account=NEW.account;
  END;`);
+  // Old ratings have no reliable difficulty. Retain them for audit only.
+  if (
+    !db
+      .prepare("PRAGMA table_info(outcomes)")
+      .all()
+      .some((c) => c.name === "scope")
+  )
+    db.exec("ALTER TABLE outcomes ADD COLUMN scope TEXT NOT NULL DEFAULT ''");
+  db.exec("CREATE INDEX IF NOT EXISTS outcomes_by_scope ON outcomes(account,scope,task,model,passed)");
   const select = db.prepare("SELECT * FROM attempts WHERE account=? AND id=?");
   const totals = db.prepare(
     "SELECT attempts,spentMicros,reservedMicros,unknownUsage,overruns FROM balances WHERE account=?",
@@ -36,25 +45,30 @@ export function ledger({ path, token, limits }) {
   const insert = db.prepare("INSERT INTO attempts(account,id,reserve) VALUES(?,?,?)");
   const update = db.prepare("UPDATE attempts SET charge=?,known=? WHERE account=? AND id=?");
   const rate = db.prepare(
-    "INSERT OR IGNORE INTO outcomes(account,trace,model,task,passed) VALUES (?,?,?,?,?)",
+    "INSERT OR IGNORE INTO outcomes(account,trace,model,task,passed,scope) VALUES (?,?,?,?,?,?)",
   );
-  const read = db.prepare(
-    "SELECT model,task as taskType,count(*) samples,sum(passed) passed FROM outcomes WHERE account=? GROUP BY task,model ORDER BY task,model",
-  );
+  const query =
+    "SELECT model,task as taskType,scope,count(*) samples,sum(passed) passed FROM outcomes WHERE account=? ";
+  const group = " GROUP BY scope,task,model ORDER BY scope,task,model";
+  const read = db.prepare(query + group);
+  const subset = db.prepare(query + "AND scope=?" + group);
   function run({ account, op, id, amount }) {
     if (typeof account !== "string" || !Object.hasOwn(limits, account)) throw Error();
-    if (op === "outcomes") return { rows: read.all(account) };
+    if (op === "outcomes")
+      return { rows: id === undefined ? read.all(account) : subset.all(account, id) };
     if (op === "feedback") {
       if (
         !/^[a-f0-9]{32}$/.test(id) ||
         typeof amount?.passed !== "boolean" ||
         typeof amount.model !== "string" ||
-        typeof amount.taskType !== "string"
+        typeof amount.taskType !== "string" ||
+        (amount.scope !== undefined && (typeof amount.scope !== "string" || amount.scope.length > 200))
       )
         throw Error();
       return {
         accepted:
-          rate.run(account, id, amount.model, amount.taskType, Number(amount.passed)).changes === 1,
+          rate.run(account, id, amount.model, amount.taskType, Number(amount.passed), amount.scope ?? "")
+            .changes === 1,
       };
     }
     const limitMicros = limits[account];

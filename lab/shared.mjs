@@ -32,11 +32,11 @@ export function shared(spec, env) {
     }
   }
   return {
-    async outcomes() {
-      return (await rpc("outcomes")).rows;
+    async outcomes(scope) {
+      return (await rpc("outcomes", scope)).rows;
     },
-    feedback({ traceId, model, taskType }, passed) {
-      return rpc("feedback", traceId, { model, taskType, passed });
+    feedback({ traceId, model, taskType, profile }, passed) {
+      return rpc("feedback", traceId, { model, taskType, scope: profile.scope, passed });
     },
     async snapshot() {
       const r = await rpc("snapshot");

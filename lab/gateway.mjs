@@ -1,3 +1,4 @@
+import { profile } from "./profile.mjs";
 import { learn, feedback } from "./outcomes.mjs";
 import { LedgerUnavailable } from "./shared.mjs";
 import { applyBudget } from "./accounts.mjs";
@@ -330,6 +331,7 @@ export function gateway({
         ...(body.temperature !== undefined ? { temperature: body.temperature } : {}),
         ...(body.response_format ? { response_format: { type: "json_object" } } : {}),
       };
+      if (route.taskType) route.profile = profile(route, body, name);
       await learn(route, account, body.model);
       decision = route;
       if (check) route.check = name;
@@ -602,6 +604,7 @@ export function gateway({
           ms: Math.round(elapsed),
           cache: ticket?.state ?? "bypass",
           check: decision.check,
+          profile: decision.profile,
           learning: decision.learning,
           strategy: decision.strategy,
           tier: decision.tier,
