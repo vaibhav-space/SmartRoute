@@ -49,7 +49,7 @@ export interface GatewayConfig {
   context?: {
     targets: string[];
     summarizer?: string;
-    mode?: "full" | "auto";
+    mode?: "full" | "auto" | "local";
     keepTurns?: number;
     maxSummaryTokens?: number;
   };

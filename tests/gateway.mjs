@@ -1031,3 +1031,85 @@ test("summary admission preserves answer funds and a timed-out summarizer restor
   assert.equal(calls.length, 2);
   assert.deepEqual(JSON.parse(JSON.stringify(calls[1].messages)), history);
 });
+
+function selectionHistory(question = "Where is the Poppy conference?") {
+  const messages = [{ role: "system", content: "Preserve all names." }];
+  for (let i = 0; i < 12; i++) {
+    messages.push(
+      {
+        role: "user",
+        content:
+          i === 2
+            ? "Poppy conference is in Paris."
+            : i === 8
+              ? "Correction, Berlin instead."
+              : "Routine inventory notes ".repeat(6) + String.fromCharCode(65 + i),
+      },
+      { role: "assistant", content: "Recorded " + String.fromCharCode(65 + i) },
+    );
+  }
+  return [...messages, { role: "user", content: question }];
+}
+test("local selects original turns with revisions and neighbors, no writer or preview fee", async (t) => {
+  const { send, calls, read } = await contextSetup(t, {
+    context: { targets: ["strong"], mode: "local", keepTurns: 1 },
+    allow: ["strong"],
+  });
+  const messages = selectionHistory();
+  const preview = await (await send(undefined, { messages }, {}, "/route")).json();
+  assert.equal(preview.context.strong.mode, "local");
+  assert.equal(preview.context.strong.retainedTurns, 6);
+  assert.equal(calls.length, 0);
+  const res = await send(undefined, { messages });
+  assert.equal(res.status, 200);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[0].body.messages)), [
+    messages[0],
+    ...messages.slice(3, 9),
+    ...messages.slice(15, 21),
+    messages.at(-1),
+  ]);
+  const receipt = await read("/receipts/" + res.headers.get("x-trace-id"));
+  assert.deepEqual(receipt.context, preview.context);
+  assert.doesNotMatch(JSON.stringify(receipt.context), /Berlin|Paris|Poppy/);
+  assert.equal(calls.length, 1);
+  assert.equal(receipt.spentMicros, receipt.attempts[0].costMicros);
+  assert.equal((await send({ mode: "local", summary: "x" }, { messages })).status, 400);
+});
+test("local abstains on weak evidence, repeated words, restrictions and literal requests", async (t) => {
+  const { send, calls } = await contextSetup(t);
+  for (const q of [
+    "What about it?",
+    "What are the inventory notes?",
+    "Quote the Poppy conference location verbatim.",
+    "Where is the Poppy conference?",
+  ]) {
+    const messages = selectionHistory(q);
+    if (q.startsWith("Where")) messages[1].content = "Never use the old schedule.";
+    assert.equal((await send({ mode: "local" }, { messages })).status, 200);
+    assert.deepEqual(JSON.parse(JSON.stringify(calls.at(-1).body.messages)), messages);
+  }
+});
+test("local applies on verified escalation and the verifier keeps original messages", async (t) => {
+  const messages = selectionHistory();
+  const { send, calls } = await contextSetup(t, {
+    checks: {
+      review: ({ model, messages: original }) => {
+        assert.deepEqual(original, messages);
+        return model === "writer" ? "retry" : "accept";
+      },
+    },
+  });
+  const res = await send(
+    { mode: "local" },
+    { model: "eco", messages },
+    { "x-smartroute-check": "review" },
+  );
+  assert.equal(res.status, 200);
+  assert.deepEqual(
+    calls.map((c) => c.model),
+    ["writer", "strong"],
+  );
+  assert.equal(calls[0].body.messages.length, messages.length);
+  assert.ok(calls[1].body.messages.length < messages.length);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1].body.messages.slice(-3))), messages.slice(-3));
+});

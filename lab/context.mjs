@@ -1,3 +1,4 @@
+import { selectTurns } from "./select.mjs";
 import { estimateTokens, classifyResponseFailure } from "../dist/index.js";
 
 const tokens = (messages) => estimateTokens(JSON.stringify(messages));
@@ -18,7 +19,7 @@ export function contextPolicy(config, targets) {
     !Array.isArray(ids) ||
     !ids.length ||
     ids.some((id) => !targets.some((t) => t.id === id)) ||
-    !["full", "auto"].includes(mode) ||
+    !["full", "auto", "local"].includes(mode) ||
     !positive(keepTurns) ||
     !positive(maxSummaryTokens) ||
     (mode === "auto" && !source) ||
@@ -31,12 +32,13 @@ export function contextRequest(policy, option, body) {
   if (option === undefined) option = { mode: policy?.mode ?? "full" };
   if (
     !known(option, ["mode", "summary", "keepTurns"]) ||
-    !["auto", "manual", "full"].includes(option.mode)
+    !["auto", "manual", "full", "local"].includes(option.mode)
   )
     return;
   if (option.mode !== "manual" && Object.keys(option).length !== 1) return;
   if (option.mode === "full") return { mode: "full" };
   if (!policy) return;
+  if (option.mode === "local") return { mode: "local" };
   if (option.mode === "auto") return policy.summarizer ? { mode: "auto" } : undefined;
   if (option.summary !== undefined && (typeof option.summary !== "string" || !option.summary.trim()))
     return;
@@ -92,15 +94,6 @@ export function contextPlan({ policy, option, outbound, model, route, targets, l
       return { invalid: true };
     return { info: { mode: "manual", before, after: tokens(messages) }, messages };
   }
-  const target = targets.find((t) => t.id === model);
-  const source = targets.find((t) => t.id === policy.summarizer);
-  if (
-    !source ||
-    source.id === model ||
-    ((local || target.local) && !source.local) ||
-    !breaker.isAvailable(source.id)
-  )
-    return { info: plain("summarizer_ineligible") };
   if (!older.length) return { info: plain("short_history") };
   if (
     outbound.response_format ||
@@ -121,6 +114,37 @@ export function contextPlan({ policy, option, outbound, model, route, targets, l
     )
   )
     return { info: plain("explicit_constraint") };
+  if (option.mode === "local") {
+    const picked = selectTurns(older, outbound.messages.at(-1).content);
+    if (!picked) return { info: plain("insufficient_evidence") };
+    const start = outbound.messages.indexOf(older[0]);
+    const messages = [
+      ...outbound.messages.slice(0, start),
+      ...picked.messages,
+      ...outbound.messages.slice(start + older.length),
+    ];
+    const after = tokens(messages);
+    if (after > before * 0.9) return { info: plain("low_reduction") };
+    return {
+      messages,
+      info: {
+        mode: "local",
+        before,
+        after,
+        retainedTurns: picked.retainedTurns,
+        olderTurns: picked.olderTurns,
+      },
+    };
+  }
+  const target = targets.find((t) => t.id === model);
+  const source = targets.find((t) => t.id === policy.summarizer);
+  if (
+    !source ||
+    source.id === model ||
+    ((local || target.local) && !source.local) ||
+    !breaker.isAvailable(source.id)
+  )
+    return { info: plain("summarizer_ineligible") };
   const job = {
     messages: [
       {
