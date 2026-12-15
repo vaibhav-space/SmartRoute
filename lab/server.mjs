@@ -6,6 +6,7 @@ export function createGateway({
   targets,
   clients,
   adaptive,
+  context,
   maxConcurrent,
   checks = {},
   requiredCheck,
@@ -25,7 +26,7 @@ export function createGateway({
   if (requiredCheck !== undefined && !Object.hasOwn(checks, requiredCheck))
     throw Error("Unknown required check");
   return gateway({
-    ...providers({ targets, clients, adaptive }),
+    ...providers({ targets, clients, adaptive, context }),
     maxConcurrent,
     deadline: deadlineMs,
     checks: { ...checks },

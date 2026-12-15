@@ -847,3 +847,181 @@ test("automatic evidence learns from a failed first check and successful fallbac
   assert.equal(rows.find((r) => r.model === "small").passed, 0);
   assert.equal(rows.find((r) => r.model === "strong").passed, 3);
 });
+
+const history = [
+  { role: "system", content: "Use the product guide." },
+  { role: "user", content: "Tell me about color options. ".repeat(80) },
+  { role: "assistant", content: "The client wants a compact desk in green." },
+  { role: "user", content: "Show me the matching chairs." },
+  { role: "assistant", content: "There are two options." },
+  { role: "user", content: "What would you recommend?" },
+];
+const compact = { targets: ["strong"], summarizer: "writer", maxSummaryTokens: 64, keepTurns: 2 };
+const contextTargets = [
+  { ...meta, id: "writer", inputPrice: 0.02, outputPrice: 0.1 },
+  { ...remote, id: "strong", inputPrice: 5, outputPrice: 10 },
+];
+function contextSetup(
+  t,
+  { context = compact, allow = ["writer", "strong"], budgetMicros = 100000, respond, checks } = {},
+) {
+  const calls = [];
+  const cfg = providers(
+    { targets: contextTargets, context, clients: [{ keyEnv: "A", allow, budgetMicros }] },
+    { A: "first" },
+  );
+  return setup(t, {
+    ...cfg,
+    checks,
+    send: async (model, body, signal) => {
+      calls.push({ model, body });
+      return respond?.(model, body, signal) ?? usageReply({ prompt_tokens: 80, completion_tokens: 10 });
+    },
+  }).then(({ ask, client }) => ({
+    calls,
+    send: (option, overrides = {}, headers = {}, path) =>
+      ask(
+        { model: "strong", messages: history, smartroute_context: option, ...overrides },
+        { ...auth, ...headers },
+        path,
+      ),
+    read: async (path) => (await fetch(client.baseURL + path, { headers: auth })).json(),
+  }));
+}
+test("full default, manual summary and caller-selected turns never invoke the summarizer", async (t) => {
+  const { send, calls } = await contextSetup(t);
+  assert.equal((await send()).status, 200);
+  assert.equal((await send({ mode: "manual", summary: "Green desk" })).status, 200);
+  assert.equal((await send({ mode: "manual", keepTurns: 1 })).status, 200);
+  assert.equal(calls.length, 3);
+  const turns = (i) => JSON.parse(JSON.stringify(calls[i].body.messages));
+  assert.deepEqual(turns(0), history);
+  assert.deepEqual(turns(1).slice(-3), history.slice(-3));
+  assert.equal(turns(1)[1].role, "user");
+  assert.match(turns(1)[1].content, /Green desk/);
+  assert.deepEqual(turns(2), [history[0], history.at(-1)]);
+  assert.equal((await send({ mode: "manual", keepTurns: 0 })).status, 400);
+  assert.equal((await send({ mode: "manual", summary: "x".repeat(3000) })).status, 400);
+  assert.equal((await send({ mode: "auto", summary: "ignored" })).status, 400);
+  assert.equal(calls.length, 3);
+});
+test("auto preview is free, preserves system and recent turns and accounts for the extra call", async (t) => {
+  const { send, calls, read } = await contextSetup(t);
+  const option = { mode: "auto" };
+  const preview = await (await send(option, {}, {}, "/route")).json();
+  assert.equal(preview.context.strong.mode, "auto");
+  assert.ok(preview.context.strong.estimatedSavingsUsd > 0);
+  assert.equal(calls.length, 0);
+  const res = await send(option);
+  assert.equal(res.status, 200);
+  assert.deepEqual(
+    calls.map((c) => c.model),
+    ["writer", "strong"],
+  );
+  assert.doesNotMatch(JSON.stringify(calls[0].body), /product guide|matching chairs/);
+  const delivered = JSON.parse(JSON.stringify(calls[1].body.messages));
+  assert.deepEqual(delivered[0], history[0]);
+  assert.deepEqual(delivered.slice(-3), history.slice(-3));
+  assert.equal(delivered[1].role, "user");
+  assert.doesNotMatch(JSON.stringify(delivered), /color options/);
+  const receipt = await read("/receipts/" + res.headers.get("x-trace-id"));
+  const budget = await read("/budget");
+  assert.equal(budget.attempts, 2);
+  assert.equal(budget.reservedMicros, 0);
+  assert.equal(receipt.context.strong.costMicros, 3);
+  assert.equal(receipt.spentMicros, 503);
+  assert.equal(receipt.spentMicros, budget.spentMicros);
+  assert.doesNotMatch(JSON.stringify(receipt), /color options|product guide/);
+});
+test("summary failure falls back to the intact conversation, and full overrides automatic mode", async (t) => {
+  const { send, calls, read } = await contextSetup(t, {
+    context: { ...compact, mode: "auto" },
+    respond: (id) => (id === "writer" ? new Response(null, { status: 503 }) : undefined),
+  });
+  const res = await send();
+  assert.equal(res.status, 200);
+  assert.equal(
+    (await read("/receipts/" + res.headers.get("x-trace-id"))).context.strong.reason,
+    "summary_failed",
+  );
+  assert.equal((await send({ mode: "full" })).status, 200);
+  assert.deepEqual(
+    calls.map((c) => c.model),
+    ["writer", "strong", "strong"],
+  );
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1].body.messages)), history);
+  assert.equal((await read("/budget")).reservedMicros, 0);
+});
+test("skip unnecessary or forbidden automatic summarization", async (t) => {
+  const { send, calls } = await contextSetup(t);
+  for (const messages of [
+    history.slice(-1),
+    [...history.slice(0, -1), { role: "user", content: "Calculate my refund after a partial return." }],
+    [...history.slice(0, -1), { role: "user", content: "Quote my first message verbatim." }],
+  ]) {
+    assert.equal((await send({ mode: "auto" }, { messages })).status, 200);
+  }
+  assert.equal(calls.length, 3);
+  const restricted = await contextSetup(t, { allow: ["strong"] });
+  assert.equal((await restricted.send({ mode: "auto" })).status, 200);
+  assert.deepEqual(
+    restricted.calls.map((c) => c.model),
+    ["strong"],
+  );
+});
+test("verified fallback summarizes only for the destination, leaving the checker original messages", async (t) => {
+  const checks = {
+    exact: ({ messages, model }) => {
+      assert.deepEqual(messages, history);
+      return model === "writer" ? "retry" : "accept";
+    },
+  };
+  const { send, calls } = await contextSetup(t, { checks });
+  const res = await send({ mode: "auto" }, { model: "eco" }, { "x-smartroute-check": "exact" });
+  assert.equal(res.status, 200);
+  assert.deepEqual(
+    calls.map((c) => c.model),
+    ["writer", "writer", "strong"],
+  );
+  assert.equal(calls[0].body.messages.length, 6);
+  assert.equal(calls[2].body.messages.length, 5);
+});
+
+test("summary admission preserves answer funds and a timed-out summarizer restores old turns", async (t) => {
+  const { send } = await contextSetup(t);
+  const preview = await (await send({ mode: "auto" }, {}, {}, "/route")).json();
+  const limited = await contextSetup(t, { budgetMicros: preview.reservations.strong });
+  const res = await limited.send({ mode: "auto" });
+  assert.equal(res.status, 200);
+  assert.deepEqual(
+    limited.calls.map((c) => c.model),
+    ["strong"],
+  );
+  assert.equal(
+    (await limited.read("/receipts/" + res.headers.get("x-trace-id"))).context.strong.reason,
+    "summary_budget",
+  );
+  assert.equal((await limited.read("/budget")).reservedMicros, 0);
+  const cfg = providers({ targets: contextTargets, context: compact });
+  const calls = [];
+  const slow = await setup(t, {
+    ...cfg,
+    deadline: 900,
+    send: async (model, body, signal) => {
+      calls.push(body);
+      if (model === "writer")
+        await new Promise((_, reject) =>
+          signal.addEventListener("abort", () => reject(signal.reason), { once: true }),
+        );
+      return usageReply({ prompt_tokens: 2, completion_tokens: 1 });
+    },
+  });
+  const result = await slow.ask({
+    model: "strong",
+    messages: history,
+    smartroute_context: { mode: "auto" },
+  });
+  assert.equal(result.status, 200);
+  assert.equal(calls.length, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1].messages)), history);
+});

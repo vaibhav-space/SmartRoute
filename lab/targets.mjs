@@ -1,3 +1,4 @@
+import { contextPolicy } from "./context.mjs";
 import { adaptivePolicy } from "./adaptive.mjs";
 import { accounts } from "./accounts.mjs";
 import { DEFAULT_ROUTING_CONFIG, tryRoute, estimateTokens } from "../dist/index.js";
@@ -87,6 +88,7 @@ export function providers(config, env = process.env) {
   });
   return {
     targets,
+    context: contextPolicy(config.context, targets),
     adaptive: adaptivePolicy(config.adaptive, targets),
     identify: accounts(config.clients, targets, env),
     send: (id, body, signal) => {

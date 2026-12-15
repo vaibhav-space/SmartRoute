@@ -1,3 +1,4 @@
+import { contextRequest, contextPlan, materialize } from "./context.mjs";
 import { profile } from "./profile.mjs";
 import { learn, feedback } from "./outcomes.mjs";
 import { LedgerUnavailable } from "./shared.mjs";
@@ -85,6 +86,7 @@ export function gateway({
   targets: allTargets = defaults,
   identify,
   adaptive,
+  context,
   checks = {},
   requiredCheck,
   deadline = 8000,
@@ -97,7 +99,15 @@ export function gateway({
   let active = 0,
     draining = false;
   const pending = new Set();
-  const metrics = { overloaded: 0, requests: 0, attempts: 0, retries: 0, exhausted: 0, cancelled: 0 };
+  const metrics = {
+    summaries: 0,
+    overloaded: 0,
+    requests: 0,
+    attempts: 0,
+    retries: 0,
+    exhausted: 0,
+    cancelled: 0,
+  };
   const buckets = [10, 50, 100, 500, 1000, 5000, Infinity].map((le) => ({ le, n: 0 }));
   let total = 0;
   const server = createServer({ headersTimeout: 10000, requestTimeout: 30000 }, (req, res) => {
@@ -230,6 +240,7 @@ export function gateway({
       }
       const supported = [
         "messages",
+        "smartroute_context",
         "model",
         "stream",
         "stream_options",
@@ -297,6 +308,8 @@ export function gateway({
           (!Number.isSafeInteger(body.max_tokens) || body.max_tokens < 1))
       )
         return json(res, 400, { error: "unsupported_request" });
+      const option = contextRequest(context, body.smartroute_context, body);
+      if (!option) return json(res, 400, { error: "invalid_context" });
       const prompt =
         body.tools || messages.some((m) => m.tool_calls || m.role === "tool")
           ? JSON.stringify({ messages, tools: body.tools })
@@ -346,6 +359,7 @@ export function gateway({
       if (cacheHeader !== undefined && cacheHeader !== "bypass") {
         if (
           check ||
+          option.mode !== "full" ||
           cacheHeader !== "use" ||
           !account?.cache ||
           body.stream ||
@@ -387,6 +401,27 @@ export function gateway({
         Object.assign(route, uncached);
       }
       const chain = route.candidates;
+      const plans = new Map();
+      if (option.mode !== "full") {
+        route.context = {};
+        for (const model of chain) {
+          const plan = contextPlan({
+            policy: context,
+            option,
+            outbound,
+            model,
+            route,
+            targets,
+            local: scope === "local" || body.model === "local",
+            breaker,
+            cap,
+          });
+          if (plan.invalid) return json(res, 400, { error: "manual_context_must_shorten_history" });
+          plans.set(model, plan);
+          route.context[model] = plan.info;
+        }
+      }
+      let summaryUsed = false;
       if (req.url === "/v1/route") return json(res, 200, route);
       let rejectedByCheck = false;
       let blocked = Object.values(route.rejected).includes("client_budget");
@@ -413,7 +448,9 @@ export function gateway({
           break;
         }
         remaining = Math.max(1, Math.floor(end - performance.now()));
-        let usage, reply;
+        let usage,
+          reply,
+          dispatched = false;
         const respond = (status, result) => {
           reply = { status, result };
         };
@@ -443,7 +480,30 @@ export function gateway({
         let reason = "transport",
           pause = 0;
         try {
-          const r = await send(model, outbound, signal, index);
+          const prepared = plans.get(model);
+          let payload = outbound;
+          if (prepared?.job && summaryUsed) {
+            prepared.info.mode = "full";
+            prepared.info.reason = "summary_limit";
+          } else if (prepared) {
+            payload = await materialize(prepared, outbound, {
+              account,
+              send,
+              signal,
+              remaining,
+              breaker,
+            });
+            if (prepared.info.called) {
+              summaryUsed = true;
+              metrics.summaries++;
+            }
+          }
+          if (signal.aborted) {
+            usage = { prompt_tokens: 0, completion_tokens: 0 };
+            signal.throwIfAborted();
+          }
+          dispatched = true;
+          const r = await send(model, payload, signal, index);
           reason = "http_" + r.status;
           if (r.ok) {
             reason = "malformed";
@@ -538,7 +598,9 @@ export function gateway({
               return respond(r.status, { error: "upstream_rejected" });
             pause = retryAfter(r.headers.get("retry-after"));
           }
-        } catch {
+        } catch (error) {
+          if (!dispatched) usage = { prompt_tokens: 0, completion_tokens: 0 };
+          if (error instanceof LedgerUnavailable) throw error;
           if (signal.aborted) reason = "timeout";
           if (res.headersSent) {
             if (!controller.signal.aborted) {
@@ -561,6 +623,18 @@ export function gateway({
               key: "smartroute.cost_micros",
               value: { intValue: String(charged) },
             });
+          }
+          if (
+            Number.isSafeInteger(usage?.prompt_tokens) &&
+            Number.isSafeInteger(usage?.completion_tokens)
+          ) {
+            span.attributes.push(
+              { key: "gen_ai.usage.input_tokens", value: { intValue: String(usage.prompt_tokens) } },
+              {
+                key: "gen_ai.usage.output_tokens",
+                value: { intValue: String(usage.completion_tokens) },
+              },
+            );
           }
           // Only the application's explicit verdict is evidence. Transport errors,
           // safety stops, malformed replies and timeouts say nothing about correctness.
@@ -639,6 +713,8 @@ export function gateway({
           return {
             model: attrs["gen_ai.request.model"],
             outcome: attrs["smartroute.outcome"],
+            inputTokens: attrs["gen_ai.usage.input_tokens"],
+            outputTokens: attrs["gen_ai.usage.output_tokens"],
             evidence: attrs["smartroute.evidence"],
             costMicros: attrs["smartroute.cost_micros"],
           };
@@ -650,6 +726,7 @@ export function gateway({
           cache: ticket?.state ?? "bypass",
           check: decision.check,
           rated: autoRated || undefined,
+          context: decision.context,
           adaptive: decision.adaptive,
           profile: decision.profile,
           learning: decision.learning,
@@ -659,7 +736,9 @@ export function gateway({
           model: res.getHeader("x-smartroute-model"),
           rejected: decision.rejected,
           attempts,
-          spentMicros: attempts.reduce((s, a) => s + a.costMicros, 0),
+          spentMicros:
+            attempts.reduce((s, a) => s + a.costMicros, 0) +
+            Object.values(decision.context ?? {}).reduce((s, a) => s + (a.costMicros ?? 0), 0),
         });
       }
       total += elapsed;

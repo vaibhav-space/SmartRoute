@@ -45,6 +45,14 @@ export interface GatewayConfig {
     retryRate?: number;
     maxRetryInputTokens?: number;
   };
+  /** Models receiving compacted history. Default mode is full. */
+  context?: {
+    targets: string[];
+    summarizer?: string;
+    mode?: "full" | "auto";
+    keepTurns?: number;
+    maxSummaryTokens?: number;
+  };
   maxConcurrent?: number;
   deadlineMs?: number;
   checks?: Record<string, AnswerCheck>;
