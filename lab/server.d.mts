@@ -40,6 +40,7 @@ export interface GatewayConfig {
   adaptive?: {
     order: string[];
     mode?: "shadow" | "active";
+    pair?: PairRouter;
     retryRate?: number;
     maxRetryInputTokens?: number;
   };
@@ -55,3 +56,28 @@ export function discover(options?: {
   apiKeyEnv?: string;
   format?: "openai" | "ollama";
 }): Promise<{ targets: Target[] }>;
+
+export interface PairRouter {
+  readonly weak: string;
+  readonly strong: string;
+  readonly samples: number;
+  predict(
+    text: string,
+    signal?: AbortSignal,
+  ): Promise<{
+    matched: number;
+    decision: "abstain" | "promote" | "keep";
+    lift?: number;
+    weakFailureRate?: number;
+  }>;
+}
+export function trainPairRouter(options: {
+  weak: string;
+  strong: string;
+  rows: ReadonlyArray<{ prompt: string; split: string; model: string; passed: boolean }>;
+  embed: (text: string, signal?: AbortSignal) => ArrayLike<number> | Promise<ArrayLike<number>>;
+  minimum?: number;
+  neighbors?: number;
+  similarity?: number;
+  threshold?: number;
+}): Promise<PairRouter>;

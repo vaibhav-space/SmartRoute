@@ -1,9 +1,15 @@
 // Capability is deployment-specific. Price alone says nothing about quality.
 export function adaptivePolicy(config, targets) {
   if (config === undefined) return;
-  const { order, mode = "shadow", retryRate, maxRetryInputTokens } = config ?? {};
+  const { pair, order, mode = "shadow", retryRate, maxRetryInputTokens } = config ?? {};
   if (
     !Array.isArray(order) ||
+    (pair !== undefined &&
+      (!pair ||
+        typeof pair.predict !== "function" ||
+        !order?.includes(pair.weak) ||
+        !order?.includes(pair.strong) ||
+        order.indexOf(pair.strong) <= order.indexOf(pair.weak))) ||
     order.length < 2 ||
     order.length !== targets.length ||
     new Set(order).size !== order.length ||
@@ -16,7 +22,7 @@ export function adaptivePolicy(config, targets) {
     throw Error("Invalid adaptive routing policy");
   const rank = new Map(order.map((model, i) => [model, i]));
   const last = order.length - 1;
-  return function decide(route) {
+  return async function decide(route, body, signal) {
     if (!["portfolio", "outcomes"].includes(route.strategy) || route.candidates.length < 2) return;
     const { difficulty } = route.profile;
     const floor = difficulty === "SIMPLE" ? 0 : difficulty === "MEDIUM" ? Math.floor(last / 2) : last;
@@ -33,13 +39,45 @@ export function adaptivePolicy(config, targets) {
     // Never infer retry rates from explicit ratings of delivered answers. Those
     // miss rejected first attempts. Without a prior, report break-even only.
     const retry = first !== strong;
-    const cascade = retry && retryRate !== undefined ? initial + retryRate * direct : undefined;
+    let prediction;
+    const lastMessage = body.messages.at(-1);
+    if (
+      pair &&
+      first === pair.weak &&
+      strong === pair.strong &&
+      lastMessage.role === "user" &&
+      typeof lastMessage.content === "string" &&
+      !body.tools &&
+      input <= (maxRetryInputTokens ?? Infinity)
+    ) {
+      const timeout = AbortSignal.any([signal, AbortSignal.timeout(800)]);
+      let stop;
+      try {
+        timeout.throwIfAborted();
+        const expired = new Promise((_, reject) => {
+          stop = () => reject(timeout.reason);
+          timeout.addEventListener("abort", stop, { once: true });
+        });
+        prediction = await Promise.race([pair.predict(lastMessage.content, timeout), expired]);
+      } catch {
+        prediction = { decision: "unavailable" };
+      } finally {
+        if (stop) timeout.removeEventListener("abort", stop);
+      }
+    }
+    // Failure of a check only triggers a retry when a validator is installed.
+    const rate =
+      route.check && prediction?.weakFailureRate !== undefined ? prediction.weakFailureRate : retryRate;
+    const cascade = retry && rate !== undefined ? initial + rate * direct : undefined;
     let reason =
       first !== base ? "outcomes" : rank.get(strong) < floor ? "best_available" : "difficulty";
     let selected = first;
     if (retry && input > maxRetryInputTokens) {
       selected = strong;
       reason = "retry_input_limit";
+    } else if (prediction?.decision === "promote") {
+      selected = strong;
+      reason = "paired_evidence";
     } else if (retry && cascade !== undefined && cascade >= direct) {
       selected = strong;
       reason = "retry_cost";
@@ -54,7 +92,8 @@ export function adaptivePolicy(config, targets) {
       strong,
       initialUsd: initial,
       directUsd: direct,
-      retryRate,
+      prediction,
+      retryRate: rate,
       cascadeUsd: cascade,
       breakEvenRetryRate: retry && direct > 0 ? Math.max(0, 1 - initial / direct) : undefined,
       estimatedInputTokens: input,

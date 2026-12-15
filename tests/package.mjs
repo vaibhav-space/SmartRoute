@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 const dir = mkdtempSync(join(tmpdir(), "smartroute-install-"));
 try {
   const [archive] = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", dir]));
+  assert.ok(!archive.files.some((f) => f.path.includes("node_modules/") || f.path.endsWith(".onnx")));
   const run = (cmd, ...args) => execFileSync(cmd, args, { cwd: dir, encoding: "utf8" });
   writeFileSync(join(dir, "package.json"), '{"private":true,"type":"module"}');
   run(
@@ -33,13 +34,16 @@ try {
   writeFileSync(
     join(dir, "consumer.mts"),
     `
-    import {createGateway, type GatewayConfig} from "smartroute/gateway";
+    import {createGateway,trainPairRouter,type GatewayConfig} from "smartroute/gateway";
     import {tryRoute} from "smartroute";
     const config: GatewayConfig = {
       targets:[{id:"test",baseURL:"http://127.0.0.1:11434/v1",model:"test",preferFor:["chat"],contextWindow:4096,maxOutputTokens:512,inputPrice:0,outputPrice:0}],
       checks:{known:({message})=>message.content ? "accept" : "retry"}
     };
     createGateway(config).close();
+    const pair=await trainPairRouter({weak:"small",strong:"big",rows:[],embed:async () => new Float32Array(384)});
+    const adaptive:GatewayConfig["adaptive"]={order:["small","big"],pair,mode:"active"}
+    void adaptive;
     void tryRoute;
   `,
   );

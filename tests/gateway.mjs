@@ -720,3 +720,63 @@ test("adaptive shadow, invalid options and an explicit zero retry limit", async 
   assert.deepEqual(r.adaptive.suggested, ["strong"]);
   assert.equal(r.candidates.length, 3);
 });
+
+test("matched verdicts promote on paraphrase, abstain on novel input, and never see held-out text", async (t) => {
+  const { trainPairRouter } = await import("../lab/server.mjs");
+  const texts = ["lost my tracking id", "where is my package", "parcel missing", "held out"];
+  const rows = texts.flatMap((prompt, i) =>
+    ["small", "strong"].map((model) => ({
+      prompt,
+      model,
+      passed: model === "strong",
+      split: i < 3 ? "train" : "test",
+    })),
+  );
+  const seen = [];
+  const embed = (text) => {
+    seen.push(text);
+    if (text === "invalid") return [0, 0];
+    return text === "hello" ? [0, 1] : [1, 0];
+  };
+  const pair = await trainPairRouter({ weak: "small", strong: "strong", rows, embed });
+  assert.deepEqual(seen, texts.slice(0, 3));
+  await assert.rejects(
+    trainPairRouter({ weak: "small", strong: "strong", rows: [...rows, rows[0]], embed }),
+    /Duplicate/,
+  );
+  const sent = [];
+  const { ask } = await setup(t, {
+    ...providers({ targets: levels, adaptive: { order, mode: "active", pair } }),
+    send: (model) => {
+      sent.push(model);
+      return usageReply({ prompt_tokens: 2, completion_tokens: 1 });
+    },
+  });
+  const preview = async (text) => (await ask(conversation(text), {}, "/route")).json();
+  const r = await preview("Where is my parcel?");
+  assert.equal(r.adaptive.prediction.matched, 3);
+  assert.equal(r.adaptive.reason, "paired_evidence");
+  assert.deepEqual(r.candidates, ["strong"]);
+  assert.equal((await preview("hello")).adaptive.prediction.decision, "abstain");
+  assert.equal((await preview("invalid")).adaptive.prediction.decision, "unavailable");
+  assert.equal((await ask(conversation("Where is my parcel?"))).status, 200);
+  assert.deepEqual(sent, ["strong"]);
+  const n = seen.length;
+  await ask({ ...conversation("Where is my parcel?"), model: "small" }, {}, "/route");
+  assert.equal(seen.length, n);
+});
+
+test("failed first attempts raise measured retry cost only with an application check", async (t) => {
+  const pair = {
+    weak: "small",
+    strong: "strong",
+    predict: async () => ({ decision: "keep", weakFailureRate: 1, matched: 4, lift: 0 }),
+  };
+  const { ask } = await setup(t, {
+    ...providers({ targets: levels, adaptive: { order, mode: "active", pair } }),
+    checks: { exact: () => "retry" },
+  });
+  const preview = async (headers) => (await ask(conversation("Hello"), headers, "/route")).json();
+  assert.equal((await preview({})).candidates[0], "small");
+  assert.equal((await preview({ "x-smartroute-check": "exact" })).adaptive.reason, "retry_cost");
+});
