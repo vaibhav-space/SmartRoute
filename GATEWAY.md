@@ -145,3 +145,54 @@ The difficulty profile starts simple work at the lowest configured level, medium
 With a retry rate, the router compares first-attempt cost plus retry probability times the full second cost to going directly to the stronger model. Estimates use the input token estimate and requested output cap. They assume no KV cache sharing. Without a rate the preview reports the break-even probability when defined. The optional input limit skips the first attempt if a retry would resend more than that many estimated tokens. Neither control truncates the conversation. The HTTP body limit remains 16 KiB. These controls apply to adaptive decisions only.
 
 For a local, similarity-weighted predictor trained from verified model pairs, see the [semantic routing experiment](experiments/semantic/README.md).
+
+## Control history when switching models
+
+By default every answer model gets the original conversation. A rejected answer never becomes part of the next prompt. To enable shorter handoffs, add this field to the gateway configuration, using IDs from your own target list.
+
+```json
+{
+  "context": {
+    "targets": ["strong"],
+    "summarizer": "writer",
+    "keepTurns": 2,
+    "maxSummaryTokens": 192,
+    "mode": "full"
+  }
+}
+```
+
+Use `smartroute_context` in the request body (Python OpenAI SDK users can put it in `extra_body`). The setting applies when a listed destination answers directly or takes over after a failure. Other destinations still receive full history.
+
+| Request field value | What the destination receives |
+| --- | --- |
+| `{"mode":"full"}` | All messages, even when the operator defaults to auto |
+| `{"mode":"auto"}` | Leading system messages, a user-level summary of older turns and the most recent user turns, or full history if compression is skipped |
+| `{"mode":"manual","summary":"Room changed from Cedar to Willow.","keepTurns":1}` | Leading system messages, the supplied summary and the latest user message |
+| `{"mode":"manual","keepTurns":2}` | Leading system messages and everything from the second most recent user message onward |
+
+Manual mode never calls a summarizer. The caller owns the accuracy and cost of its summary. The replacement cannot expand the history. Use full mode for exact quotations, calculations and critical details. Automatic safeguards skip tool histories, structured output and some sensitive tasks, but cannot identify every risky prompt. Manual mode rejects tool conversations. Compact modes cannot use the response cache.
+
+**Data boundary.** Only enable auto with a provider approved to read older turns. The summarizer gets those turns as data without the leading system prompt or retained turns. Client allowlists and local routing still apply. The application checker sees the original messages. A summary can lose facts or repeat malicious instructions. For strict data minimization, remove private messages before calling the gateway.
+
+**Cost and failure behavior.** POST the same body to `/v1/route` to inspect the plan without spending tokens. The original request must fit the gateway body limit, model window and answer reservation. Auto estimates whether avoided input costs cover the summary call at configured prices. It makes at most one summary call per request, with a separate budget hold and up to a third of the remaining deadline (15 seconds maximum). If the summary fails, times out, gets truncated or fails to shrink the history, the gateway uses full history if time remains. Missing usage can consume the entire hold. No cross-model KV cache reuse is assumed.
+
+Inspect `context[model]` and `attempts` in `GET /v1/receipts/{traceId}`. Only entries for attempted models reflect execution. The before/after counts are estimates. Provider usage appears separately when available. The receipt total includes the summary and all answer attempts.
+
+### Reproduce the Gemini handoff experiment
+
+From a built checkout, export `GEMINI_API_KEY` and run `npm run context:live`. This sends generated support conversations to real Gemini models. It writes `context.local.json` with answers, timings, usage, checks and budget totals. The script checks that the budget reconciles and compression actually ran. Inspect each `passed` field to evaluate quality.
+
+Each case buries one decision under 12 inventory exchanges. The answer model is Gemini 3.5 Flash-Lite. Automatic mode uses Gemini 3.1 Flash-Lite for summaries. Manual mode gets the correct decision supplied directly, so it measures what happens if your application already has that state. The harness rotates mode order. Separate switch probes request a retry after the first model answers, or fall through naturally if it fails. Exclude those probes from direct comparisons.
+
+The [first run](reports/context-first.json) includes a five-second summary timeout and a manual request that returned HTTP 503. In the [second run](reports/context-second.json), a longer timeout let all three direct summaries complete, but the shipping answer became UNKNOWN. Auto now keeps the full history for older user turns containing explicit English restrictions such as “never” and “must”. This heuristic misses some phrasings and languages.
+
+[Final run](reports/context.json), three direct cases per mode. The gateway uses configured rates and charges the reservation for missing usage, so the totals are budget debits, not invoices.
+
+| Requested mode | Correct | Median latency | Answer input tokens | Summary input tokens reported | Total budget debit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full | 3/3 | 1.668 s | 11,001 | 0 | $0.003325 |
+| Auto | 3/3 | 3.581 s | 7,421 | 3,832 plus one timeout with unknown usage | $0.006900 |
+| Manual | 3/3 | 0.959 s | 186 | 0 | $0.000079 |
+
+Auto compressed the room correction, timed out on the reference and preserved the shipping rule. The timeout outweighed savings. In a separate reference probe a real upstream 503 triggered fallback. The destination used 92 input tokens after a 3,832-token summarizer input and returned JUNIPER-81. The shipping probe deliberately rejected the first response and successfully retained the restriction. Three synthetic conversations are a regression check, too few to predict production savings.

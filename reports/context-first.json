@@ -1,0 +1,130 @@
+{
+  "recorded": "2026-12-15T16:39:01.245Z",
+  "writer": "gemini-3.1-flash-lite",
+  "dest": "gemini-3.5-flash-lite",
+  "rows": [
+    {
+      "id": "reference",
+      "mode": "full",
+      "applied": "full",
+      "status": 200,
+      "answer": "JUNIPER-81",
+      "passed": true,
+      "ms": 5466,
+      "answerInput": 3667,
+      "answerOutput": 6,
+      "costMicros": 1116
+    },
+    {
+      "id": "reference",
+      "mode": "auto",
+      "applied": "auto",
+      "status": 200,
+      "answer": "JUNIPER-81",
+      "passed": true,
+      "ms": 12321,
+      "summaryMs": 3737,
+      "summaryInput": 3832,
+      "summaryOutput": 45,
+      "answerInput": 92,
+      "answerOutput": 6,
+      "costMicros": 1069
+    },
+    {
+      "id": "reference",
+      "mode": "manual",
+      "applied": "manual",
+      "status": 200,
+      "answer": "JUNIPER-81",
+      "passed": true,
+      "ms": 1538,
+      "answerInput": 62,
+      "answerOutput": 6,
+      "costMicros": 34
+    },
+    {
+      "id": "correction",
+      "mode": "auto",
+      "applied": "full",
+      "reason": "summary_failed",
+      "status": 200,
+      "answer": "Willow",
+      "passed": true,
+      "ms": 6099,
+      "summaryMs": 5003,
+      "answerInput": 3666,
+      "answerOutput": 1,
+      "costMicros": 4738
+    },
+    {
+      "id": "correction",
+      "mode": "manual",
+      "applied": "manual",
+      "status": 503,
+      "answer": "",
+      "passed": false,
+      "ms": 1182,
+      "costMicros": 4429
+    },
+    {
+      "id": "correction",
+      "mode": "full",
+      "applied": "full",
+      "status": 200,
+      "answer": "Willow",
+      "passed": true,
+      "ms": 4335,
+      "answerInput": 3666,
+      "answerOutput": 1,
+      "costMicros": 1103
+    },
+    {
+      "id": "constraint",
+      "mode": "manual",
+      "applied": "manual",
+      "status": 200,
+      "answer": "ground shipping",
+      "passed": true,
+      "ms": 20542,
+      "answerInput": 63,
+      "answerOutput": 2,
+      "costMicros": 24
+    },
+    {
+      "id": "constraint",
+      "mode": "full",
+      "applied": "full",
+      "status": 200,
+      "answer": "Ground shipping",
+      "passed": true,
+      "ms": 10032,
+      "answerInput": 3668,
+      "answerOutput": 2,
+      "costMicros": 1106
+    },
+    {
+      "id": "constraint",
+      "mode": "auto",
+      "applied": "auto",
+      "status": 200,
+      "answer": "GROUND",
+      "passed": true,
+      "ms": 4087,
+      "summaryMs": 2712,
+      "summaryInput": 3833,
+      "summaryOutput": 39,
+      "answerInput": 86,
+      "answerOutput": 1,
+      "costMicros": 1046
+    }
+  ],
+  "budget": {
+    "limitMicros": 100000,
+    "spentMicros": 14665,
+    "reservedMicros": 0,
+    "remainingMicros": 85335,
+    "attempts": 12,
+    "unknownUsage": 2,
+    "overruns": 0
+  }
+}

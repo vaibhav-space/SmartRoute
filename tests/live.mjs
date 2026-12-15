@@ -31,3 +31,36 @@ test("published live receipts reconcile and match the fixed application checks",
   assert.equal(budget.reservedMicros, 0);
   assert.equal(budget.spentMicros + budget.remainingMicros, budget.limitMicros);
 });
+
+test("context experiments reconcile every hold and keep failed cases in the denominator", () => {
+  const expected = {
+    reference: /^juniper-81\.?$/i,
+    correction: /^willow\.?$/i,
+    constraint: /^ground( shipping)?\.?$/i,
+  };
+  for (const file of ["context-first", "context-second", "context"]) {
+    const { rows, budget, writer, dest } = JSON.parse(readFileSync("reports/" + file + ".json", "utf8"));
+    assert.equal(budget.reservedMicros, 0);
+    assert.equal(
+      budget.spentMicros,
+      rows.reduce((sum, r) => sum + r.costMicros, 0),
+    );
+    for (const id of Object.keys(expected)) {
+      const direct = rows.filter((r) => r.id === id && !r.forcedSwitch);
+      assert.deepEqual(direct.map((r) => r.mode).sort(), ["auto", "full", "manual"]);
+    }
+    for (const row of rows) {
+      assert.equal(row.passed, row.status === 200 && expected[row.id].test(row.answer));
+      if (row.forcedSwitch)
+        assert.deepEqual(
+          row.attempts.map((a) => a.model),
+          [writer, dest],
+        );
+      if (file === "context" && row.mode === "auto" && row.id === "constraint") {
+        assert.equal(row.reason, "explicit_constraint");
+        assert.equal(row.applied, "full");
+        assert.equal(row.summaryMs, undefined);
+      }
+    }
+  }
+});

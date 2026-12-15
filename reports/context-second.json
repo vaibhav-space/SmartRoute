@@ -1,0 +1,164 @@
+{
+  "recorded": "2026-12-15T16:41:38.634Z",
+  "writer": "gemini-3.1-flash-lite",
+  "dest": "gemini-3.5-flash-lite",
+  "rows": [
+    {
+      "id": "reference",
+      "mode": "full",
+      "applied": "full",
+      "status": 200,
+      "answer": "JUNIPER-81",
+      "passed": true,
+      "ms": 7056,
+      "answerInput": 3667,
+      "answerOutput": 6,
+      "costMicros": 1116
+    },
+    {
+      "id": "reference",
+      "mode": "auto",
+      "applied": "auto",
+      "status": 200,
+      "answer": "JUNIPER-81",
+      "passed": true,
+      "ms": 6343,
+      "summaryMs": 2241,
+      "summaryInput": 3832,
+      "summaryOutput": 45,
+      "answerInput": 92,
+      "answerOutput": 6,
+      "costMicros": 1069
+    },
+    {
+      "id": "reference",
+      "mode": "manual",
+      "applied": "manual",
+      "status": 200,
+      "answer": "JUNIPER-81",
+      "passed": true,
+      "ms": 8514,
+      "answerInput": 62,
+      "answerOutput": 6,
+      "costMicros": 34
+    },
+    {
+      "id": "correction",
+      "mode": "auto",
+      "applied": "auto",
+      "status": 200,
+      "answer": "Willow",
+      "passed": true,
+      "ms": 9021,
+      "summaryMs": 4248,
+      "summaryInput": 3832,
+      "summaryOutput": 40,
+      "answerInput": 86,
+      "answerOutput": 1,
+      "costMicros": 1047
+    },
+    {
+      "id": "correction",
+      "mode": "manual",
+      "applied": "manual",
+      "status": 200,
+      "answer": "Willow",
+      "passed": true,
+      "ms": 1254,
+      "answerInput": 61,
+      "answerOutput": 1,
+      "costMicros": 21
+    },
+    {
+      "id": "correction",
+      "mode": "full",
+      "applied": "full",
+      "status": 200,
+      "answer": "Willow",
+      "passed": true,
+      "ms": 6226,
+      "answerInput": 3666,
+      "answerOutput": 1,
+      "costMicros": 1103
+    },
+    {
+      "id": "constraint",
+      "mode": "manual",
+      "applied": "manual",
+      "status": 200,
+      "answer": "ground shipping",
+      "passed": true,
+      "ms": 6156,
+      "answerInput": 63,
+      "answerOutput": 2,
+      "costMicros": 24
+    },
+    {
+      "id": "constraint",
+      "mode": "full",
+      "applied": "full",
+      "status": 200,
+      "answer": "ground shipping",
+      "passed": true,
+      "ms": 6941,
+      "answerInput": 3668,
+      "answerOutput": 2,
+      "costMicros": 1106
+    },
+    {
+      "id": "constraint",
+      "mode": "auto",
+      "applied": "auto",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "passed": false,
+      "ms": 9225,
+      "summaryMs": 3448,
+      "summaryInput": 3833,
+      "summaryOutput": 39,
+      "answerInput": 86,
+      "answerOutput": 1,
+      "costMicros": 1046
+    },
+    {
+      "id": "constraint",
+      "forcedSwitch": true,
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 3668,
+          "outputTokens": 2,
+          "costMicros": 920
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 3668,
+          "outputTokens": 2,
+          "costMicros": 1106
+        }
+      ],
+      "mode": "auto",
+      "applied": "full",
+      "reason": "summary_failed",
+      "status": 200,
+      "answer": "ground shipping",
+      "passed": true,
+      "ms": 23734,
+      "summaryMs": 15003,
+      "answerInput": 3668,
+      "answerOutput": 2,
+      "costMicros": 5663
+    }
+  ],
+  "budget": {
+    "limitMicros": 100000,
+    "spentMicros": 12229,
+    "reservedMicros": 0,
+    "remainingMicros": 87771,
+    "attempts": 15,
+    "unknownUsage": 1,
+    "overruns": 0
+  }
+}
