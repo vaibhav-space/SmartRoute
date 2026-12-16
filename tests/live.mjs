@@ -84,3 +84,16 @@ test("adaptive comparison reconciles all four modes and records each selected st
     .map((r) => r.context.mode);
   assert.deepEqual([...new Set(selected)].sort(), ["full", "local", "semantic"]);
 });
+
+test("training uses archived verified pairs and rejects duplicate held-out questions", async () => {
+  const { verifySplit } = await import("../experiments/semantic/train-context.mjs");
+  const { history, scenarios } = await import("../experiments/semantic/unseen.mjs");
+  const seed = await verifySplit(scenarios, history);
+  assert.equal(
+    seed.rows.reduce((s, r) => s + r.pairs, 0),
+    67,
+  );
+  const duplicate = scenarios.map((r) => [...r]);
+  duplicate[1][1] = duplicate[0][1].toUpperCase();
+  await assert.rejects(verifySplit(duplicate, history), /Repeated test/);
+});

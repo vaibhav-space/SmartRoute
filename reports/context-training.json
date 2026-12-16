@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "check": "answerKey",
+  "rows": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "group": "semantic_match",
+      "strategy": "semantic",
+      "pairs": 15,
+      "passed": 13,
+      "fullPassed": 12,
+      "regressions": 0,
+      "saved": 7.311026759571205
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "group": "semantic_match",
+      "strategy": "local",
+      "pairs": 10,
+      "passed": 6,
+      "fullPassed": 7,
+      "regressions": 2,
+      "saved": 5.48397203283952
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "group": "semantic_match",
+      "strategy": "semantic",
+      "pairs": 17,
+      "passed": 13,
+      "fullPassed": 11,
+      "regressions": 1,
+      "saved": 8.032137835974494
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "group": "semantic_match",
+      "strategy": "local",
+      "pairs": 7,
+      "passed": 5,
+      "fullPassed": 5,
+      "regressions": 1,
+      "saved": 3.3121843800368937
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "group": "lexical_match",
+      "strategy": "local",
+      "pairs": 5,
+      "passed": 5,
+      "fullPassed": 5,
+      "regressions": 0,
+      "saved": 2.908179782264705
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "group": "lexical_match",
+      "strategy": "semantic",
+      "pairs": 5,
+      "passed": 5,
+      "fullPassed": 5,
+      "regressions": 0,
+      "saved": 2.908179782264705
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "group": "lexical_match",
+      "strategy": "local",
+      "pairs": 4,
+      "passed": 4,
+      "fullPassed": 4,
+      "regressions": 0,
+      "saved": 1.8360937403587645
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "group": "lexical_match",
+      "strategy": "semantic",
+      "pairs": 4,
+      "passed": 4,
+      "fullPassed": 4,
+      "regressions": 0,
+      "saved": 1.8360937403587645
+    }
+  ]
+}

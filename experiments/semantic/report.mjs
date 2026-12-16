@@ -8,11 +8,22 @@ const {
   budget,
   suite = "semantic",
 } = JSON.parse(readFileSync(process.argv[2] ?? "reports/semantic.json", "utf8"));
-assert.ok(["semantic", "hard"].includes(suite));
+assert.ok(["semantic", "hard", "unseen"].includes(suite));
 const hard = suite === "hard";
-const { scenarios } = await import(hard ? "./hard.mjs" : "./conversations.mjs");
+const unseen = suite === "unseen";
+const { scenarios, history } = await import(
+  unseen ? "./unseen.mjs" : hard ? "./hard.mjs" : "./conversations.mjs"
+);
 const modes = ["full", "local", "semantic"];
-if (hard) modes.push("adaptive");
+if (hard || unseen) modes.push("adaptive");
+let learner;
+if (unseen) {
+  modes.push("learned");
+  const { verifySplit } = await import("./train-context.mjs");
+  const { contextLearner } = await import("../../lab/context-learning.mjs");
+  const seed = await verifySplit(scenarios, history);
+  learner = contextLearner({ check: seed.check, mode: "frozen", seed }, models);
+}
 const sum = (a, f) => a.reduce((n, r) => n + f(r), 0);
 function median(values) {
   const v = values.sort((a, b) => a - b);
@@ -35,7 +46,16 @@ for (const r of rows) {
   assert.ok(Number.isFinite(r.attempt.inputTokens) && r.attempt.inputTokens > 0);
   assert.ok(!r.context?.called);
   const applied = r.context?.mode ?? "full";
-  if (r.mode === "adaptive") {
+  if (r.mode === "learned") {
+    assert.equal(r.context.requested, "learned");
+    assert.ok(["local", "semantic", "full"].includes(applied));
+    const info = r.context.learning;
+    if (info) {
+      const { baseline, ...decision } = info;
+      assert.deepEqual(decision, learner.decide(r.model, info.group));
+      assert.ok(["local", "semantic"].includes(baseline));
+    } else assert.equal(applied, "full");
+  } else if (r.mode === "adaptive") {
     assert.equal(r.context.requested, "adaptive");
     assert.ok(["full", "local", "semantic"].includes(applied));
     assert.ok(r.context.reason);
@@ -52,22 +72,31 @@ assert.equal(
   sum(rows, (r) => r.debit),
 );
 assert.equal(budget.remainingMicros + budget.spentMicros, budget.limitMicros);
-const groups = hard
+const groups = unseen
   ? [
-      ["All", 0, 40],
-      ["Similar references", 0, 10],
-      ["Paraphrases", 10, 20],
-      ["Revisions and exceptions", 20, 30],
-      ["Linked facts", 30, 36],
-      ["Unanswerable", 36, 40],
+      ["All", 0, 32],
+      ["References", 0, 8],
+      ["Paraphrases", 8, 20],
+      ["Linked facts", 20, 24],
+      ["Revisions", 24, 28],
+      ["Unanswerable", 28, 32],
     ]
-  : [
-      ["All", 0, 36],
-      ["Paraphrases", 0, 12],
-      ["Corrections", 12, 20],
-      ["Linked facts", 20, 28],
-      ["Other", 28, 36],
-    ];
+  : hard
+    ? [
+        ["All", 0, 40],
+        ["Similar references", 0, 10],
+        ["Paraphrases", 10, 20],
+        ["Revisions and exceptions", 20, 30],
+        ["Linked facts", 30, 36],
+        ["Unanswerable", 36, 40],
+      ]
+    : [
+        ["All", 0, 36],
+        ["Paraphrases", 0, 12],
+        ["Corrections", 12, 20],
+        ["Linked facts", 20, 28],
+        ["Other", 28, 36],
+      ];
 for (const [name, start, end] of groups) {
   console.log(name);
   console.table(
@@ -96,8 +125,24 @@ console.table(
   }),
 );
 
-if (hard) {
-  const choices = [...answers.values()].filter((r) => r.mode === "adaptive");
+if (hard || unseen) {
+  const choices = [...answers.values()].filter((r) => r.mode === (unseen ? "learned" : "adaptive"));
+  if (unseen) {
+    const changed = choices.filter(
+      (r) => r.context.mode !== answers.get(r.i + ":adaptive").context.mode,
+    );
+    console.log("Changed strategies", changed.length);
+    console.table(
+      changed.map((r) => ({
+        case: r.i,
+        model: r.model,
+        selected: r.context.mode,
+        baseline: answers.get(r.i + ":adaptive").context.mode,
+        passed: r.passed,
+        baselinePassed: answers.get(r.i + ":adaptive").passed,
+      })),
+    );
+  }
   console.table(
     ["local", "semantic", "full"].map((mode) => {
       const group = choices.filter((r) => r.context.mode === mode);

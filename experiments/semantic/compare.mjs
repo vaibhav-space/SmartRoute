@@ -1,7 +1,10 @@
 import { createGateway } from "../../lab/server.mjs";
 import { localEncoder } from "./context.mjs";
+const unseen = process.argv[2] === "--unseen";
 const hard = process.argv[2] === "--hard";
-const { scenarios, history } = await import(hard ? "./hard.mjs" : "./conversations.mjs");
+const { scenarios, history } = await import(
+  unseen ? "./unseen.mjs" : hard ? "./hard.mjs" : "./conversations.mjs"
+);
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
@@ -19,23 +22,33 @@ const targets = models.map((model, i) => ({
   baseURL: "https://generativelanguage.googleapis.com/v1beta/openai",
 }));
 const modes = ["full", "local", "semantic"];
-if (hard) modes.push("adaptive");
-const resume = process.argv[hard ? 3 : 2];
+if (hard || unseen) modes.push("adaptive");
+let contextLearning;
+const suite = unseen ? "unseen" : hard ? "hard" : "semantic";
+if (unseen) {
+  modes.push("learned");
+  const { verifySplit } = await import("./train-context.mjs");
+  const seed = await verifySplit(scenarios, history);
+  contextLearning = { mode: "frozen", check: seed.check, seed, minimum: 5 };
+}
+const resume = process.argv[hard || unseen ? 3 : 2];
 const prior = resume ? JSON.parse(readFileSync(resume, "utf8")) : undefined;
 if (prior) {
   assert.deepEqual(prior.models, models);
-  assert.equal(prior.suite ?? "semantic", hard ? "hard" : "semantic");
+  assert.equal(prior.suite ?? "semantic", suite);
 }
 const rows = prior?.rows ?? [];
 const total = () => rows.reduce((s, r) => s + r.debit, 0);
 const previous = total();
-const file = hard ? "adaptive.local.json" : "semantic.local.json";
+const file = unseen ? "learned.local.json" : hard ? "adaptive.local.json" : "semantic.local.json";
 const embed = await localEncoder();
 const server = createGateway({
   targets,
   context: { targets: models, keepTurns: 1, embed },
   deadlineMs: 45000,
-  clients: [{ keyEnv: "SEMANTIC_CLIENT", allow: models, budgetMicros: 1000000 - previous }],
+  clients: [
+    { keyEnv: "SEMANTIC_CLIENT", allow: models, contextLearning, budgetMicros: 1000000 - previous },
+  ],
 });
 server.listen(0, "127.0.0.1");
 await once(server, "listening");
@@ -54,11 +67,8 @@ async function request(path, body) {
 function save(budget) {
   writeFileSync(
     file + ".tmp",
-    JSON.stringify(
-      { suite: hard ? "hard" : "semantic", recorded: new Date().toISOString(), models, rows, budget },
-      null,
-      2,
-    ) + "\n",
+    JSON.stringify({ suite: suite, recorded: new Date().toISOString(), models, rows, budget }, null, 2) +
+      "\n",
   );
   renameSync(file + ".tmp", file);
 }
@@ -121,6 +131,7 @@ try {
   const { data: budget } = await request("budget");
   assert.equal(budget.reservedMicros, 0);
   assert.equal(budget.spentMicros + previous, total());
+  if (unseen) assert.deepEqual((await request("context-outcomes")).data, contextLearning.seed);
   save({ ...budget, previous });
   assert.equal(rows.filter((r) => r.status === 200).length, scenarios.length * modes.length);
 } finally {

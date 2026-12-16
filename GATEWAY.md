@@ -168,6 +168,7 @@ Use `smartroute_context` in the request body (Python OpenAI SDK users can put it
 | --- | --- |
 | `{"mode":"full"}` | All messages, even when the operator defaults to auto |
 | `{"mode":"auto"}` | Leading system messages, a user-level summary of older turns and the most recent user turns, or full history if compression is skipped |
+| `{"mode":"learned"}` | Applies per-client evidence from a named application verifier, subject to adaptive safeguards |
 | `{"mode":"adaptive"}` | Chooses local, semantic or full history from the request and available evidence |
 | `{"mode":"local"}` | Relevant original turns selected on the gateway, plus the leading system messages and recent turns |
 | `{"mode":"manual","summary":"Room changed from Cedar to Willow.","keepTurns":1}` | Leading system messages, the supplied summary and the latest user message |
@@ -264,3 +265,41 @@ The selector ranks turns by their best chunk's cosine similarity to the question
 The same structural and sensitive-content checks apply as in local mode. Weak matches, invalid vectors, encoder errors and timeouts use full history. The selector also abstains above 64 older turns, 96 chunks or a 512-character question. Selection runs once per request across all eligible targets, including on preview. It gets up to one second or a third of the gateway deadline, whichever is shorter. A callback must honor cancellation and avoid blocking the event loop. Receipts show match counts and retrieval time for compressed requests. No vectors or conversation text enter the context receipt.
 
 See the [live Gemini comparison](experiments/semantic/README.md#context-retrieval-benchmark) for observed accuracy, costs and failures.
+
+### Learn a context preference from verified outcomes
+
+Use `learned` to compare full and shortened histories for one workload. The gateway learns from explicit application checks. It never generates extra answers to train itself. The application controls the cost of collecting evidence. A normal stream of unique requests has no paired comparisons by itself.
+
+```js
+import { createGateway } from "smartroute/gateway";
+
+export function supportGateway(targets, embed, verify, seed) {
+  return createGateway({
+    targets,
+    clients: [{
+      keyEnv: "SUPPORT_CLIENT",
+      allow: ["strong"],
+      budgetMicros: 1_000_000,
+      contextLearning: { check: "supportV1", mode: "shadow", minimum: 5, seed }
+    }],
+    context: { targets: ["strong"], keepTurns: 1, embed },
+    checks: {
+      supportV1: async ({messages, message, signal}) =>
+        (await verify(messages, message, signal)) ? "accept" : "retry"
+    },
+    requiredCheck: "supportV1"
+  });
+}
+```
+
+Supply a trusted verifier that compares the answer with application records. If the verifier is unavailable, throw an error. A `retry` means a verified failure. A thrown error, `stop`, timeout, provider failure, refusal or an unverified vote through `/v1/feedback` supplies no training label. Without `requiredCheck`, select the configured check with `x-smartroute-check`. An unchecked request can use a learned preference but cannot contribute observations.
+
+1. Replay representative, read-only cases through `POST /v1/chat/completions` with a pinned target and the named check. For each case repeat the same messages and sampling settings with `smartroute_context.mode` set to `full`, `local` and optionally `semantic`. Include an encoder for semantic retrieval. The first verified result per delivered strategy counts while the case is in memory. If the selector abstains and sends full history, the result belongs to full.
+2. Request `{"mode":"learned"}` in `smartroute_context`. In `shadow` mode the gateway serves adaptive selection and reports the recommendation. Inspect `context[model].learning` in a preview or receipt for the baseline, group, eligible evidence and suggested strategy. Adaptive safety checks can keep full history before learning runs.
+3. Save the authenticated client's `GET /v1/context-outcomes` response as a trusted snapshot. Supply it as `seed` when restarting. Use `frozen` to apply the snapshot to unseen cases without updating it. Use `active` to apply recommendations and continue collecting verified pairs. A new check version or model should start with fresh evidence.
+
+The learner separates clients, target IDs and two groups of questions, those with a clear lexical match and those requiring semantic retrieval. Use a separate client and versioned verifier for each workload. Each comparison requires a full answer and a shortened answer for the same original request. The default minimum is five pairs per strategy. Until a strategy qualifies, the gateway uses adaptive selection. A shortened strategy needs at least one pass and zero cases where full passed but the shorter answer failed. Among qualifying options, rank by `(passes - fullPasses) / (pairs + 2)`, breaking ties by mean estimated input reduction. If all sufficiently sampled options fail the quality rule, send full history. A single regression can exclude a strategy for the lifetime of a snapshot. Review stale evidence before reuse. This is a conservative heuristic, not a statistical guarantee.
+
+Pairing is process-local, even with a shared budget ledger. Each client keeps up to 512 keyed request digests and temporary verdicts, with the oldest evicted first. Replaying an evicted case can count again. Snapshots contain aggregate counters and summed reduction fractions only. They omit the pending pairs, message text and vectors. Keep paired calls on the same instance. The runtime does not merge snapshots across replicas.
+
+See the [held-out test](experiments/semantic/README.md#learning-from-verified-outcomes) for the frozen policy and comparison procedure.
