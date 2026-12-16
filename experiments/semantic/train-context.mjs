@@ -9,13 +9,14 @@ import { createHash } from "node:crypto";
 export const models = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 export const fingerprint = (messages) =>
   createHash("sha256").update(JSON.stringify(messages)).digest("hex");
-export async function train() {
+export async function train(includeLearned = false) {
   const learner = contextLearner({ check: "answerKey", mode: "active" }, models);
   const seen = new Set(),
     questions = new Set();
   for (const [file, suite] of [
     ["semantic", "conversations"],
     ["adaptive", "hard"],
+    ...(includeLearned ? [["learned", "unseen"]] : []),
   ]) {
     const data = JSON.parse(
       readFileSync(new URL("../../reports/" + file + ".json", import.meta.url), "utf8"),

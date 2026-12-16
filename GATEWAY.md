@@ -169,6 +169,7 @@ Use `smartroute_context` in the request body (Python OpenAI SDK users can put it
 | `{"mode":"full"}` | All messages, even when the operator defaults to auto |
 | `{"mode":"auto"}` | Leading system messages, a user-level summary of older turns and the most recent user turns, or full history if compression is skipped |
 | `{"mode":"learned"}` | Applies per-client evidence from a named application verifier, subject to adaptive safeguards |
+| `{"mode":"balanced"}` | Weighs verified quality, uncertainty and estimated input savings against full history |
 | `{"mode":"adaptive"}` | Chooses local, semantic or full history from the request and available evidence |
 | `{"mode":"local"}` | Relevant original turns selected on the gateway, plus the leading system messages and recent turns |
 | `{"mode":"manual","summary":"Room changed from Cedar to Willow.","keepTurns":1}` | Leading system messages, the supplied summary and the latest user message |
@@ -303,3 +304,24 @@ The learner separates clients, target IDs and two groups of questions, those wit
 Pairing is process-local, even with a shared budget ledger. Each client keeps up to 512 keyed request digests and temporary verdicts, with the oldest evicted first. Replaying an evicted case can count again. Snapshots contain aggregate counters and summed reduction fractions only. They omit the pending pairs, message text and vectors. Keep paired calls on the same instance. The runtime does not merge snapshots across replicas.
 
 See the [held-out test](experiments/semantic/README.md#learning-from-verified-outcomes) for the frozen policy and comparison procedure.
+
+### Balance quality, cost and uncertainty
+
+Use the same verifier, paired examples and client configuration as above. Set the client's learning options as follows and request `{"smartroute_context":{"mode":"balanced"}}` in the chat body.
+
+```js
+contextLearning: {
+  check: "supportV1", mode: "shadow", minimum: 5, seed,
+  tradeoff: { valueMicros: 2500, risk: 1, maxLoss: 0.10 }
+}
+```
+
+Start in shadow mode to serve adaptive decisions and inspect `context[model].learning` in receipts. Switch to frozen for a fixed snapshot or active to continue collecting verified pairs. In both serving modes, balanced keeps full history when evidence is sparse or no shorter option clears the thresholds. Adaptive safeguards still take precedence. Learning requires paired examples, so serving a single strategy alone cannot establish how the alternatives would have performed.
+
+Each eligible strategy gets a win when only its answer passes, a loss when only full history passes and a tie otherwise. A Jeffreys prior over the four paired outcomes gives a posterior mean advantage of `(wins - losses) / (pairs + 2)`. The gateway subtracts `risk` times the posterior standard deviation. The defaults above are policy choices.
+
+- Increase `risk` to penalize uncertainty more strongly. This score is not a confidence limit.
+- `maxLoss` rejects an adjusted advantage below −0.10 by default, regardless of savings. It cannot guarantee a production error rate. Each strategy also needs the minimum pair count and at least one pass.
+- `valueMicros` is the value of one additional correct answer in microdollars. At 2500, a one percentage point advantage is worth 25 microdollars. Raise this value to favor quality.
+
+The highest positive `adjusted + savedMicros / valueMicros` wins against full history at zero. Savings use this request's estimated input reduction and configured input price. They exclude output length, cache discounts, retrieval compute and possible retries. Inspect each candidate's evidence and rejection reason before changing defaults. Revalidate after model, pricing or traffic changes. See the [paired Gemini evaluation](experiments/semantic/README.md#balancing-quality-cost-and-uncertainty).

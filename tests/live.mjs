@@ -102,3 +102,30 @@ test("frozen context decisions and the five-mode held-out report reconcile", asy
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["experiments/semantic/report.mjs", "reports/learned.json"]);
 });
+
+test("paired quality comparisons count disagreements and control for multiple modes", async () => {
+  const { pairedStats } = await import("../experiments/semantic/statistics.mjs");
+  const tied = pairedStats(0, 0, 48, 5);
+  assert.equal(tied.p, 1);
+  assert.equal(tied.delta, 0);
+  assert.ok(Math.abs(tied.low + tied.high) < 1e-12);
+  assert.ok(Math.abs(tied.high - (1 - Math.pow(0.05 / 20, 1 / 48))) < 1e-12);
+  const veto = pairedStats(6, 0, 48, 5);
+  assert.equal(veto.p, 2 / 64);
+  assert.equal(veto.adjustedP, 10 / 64);
+  assert.ok(veto.high > pairedStats(6, 0, 48).high);
+  const opposite = pairedStats(0, 6, 48, 5);
+  assert.equal(opposite.p, veto.p);
+  assert.equal(opposite.low, -veto.high);
+  assert.throws(() => pairedStats(40, 10, 48));
+});
+
+test("balanced snapshot uses only the three prior suites", async () => {
+  const { frozen } = await import("../experiments/semantic/paired.mjs");
+  const { seed, mode } = await frozen();
+  assert.equal(mode, "frozen");
+  assert.equal(
+    seed.rows.reduce((n, r) => n + r.pairs, 0),
+    108,
+  );
+});
