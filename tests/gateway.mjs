@@ -1249,3 +1249,142 @@ test("semantic retrieval bounds stalled encoders and supports long turn chunks",
     clearTimeout(keepAlive);
   }
 });
+
+test("adaptive context uses a unique lexical match without an encoder or paid summary", async (t) => {
+  const messages = semanticMessages();
+  messages.at(-1).content = "Where did the courier leave my parcel?";
+  let embeddings = 0;
+  const { send, calls, read } = await contextSetup(t, {
+    context: {
+      targets: ["strong"],
+      mode: "adaptive",
+      keepTurns: 1,
+      summarizer: "writer",
+      embed: async () => {
+        embeddings++;
+        return [];
+      },
+    },
+  });
+  const preview = await (await send(undefined, { messages }, {}, "/route")).json();
+  const info = preview.context.strong;
+  assert.equal(info.requested, "adaptive");
+  assert.equal(info.mode, "local");
+  assert.equal(info.reason, "lexical_match");
+  assert.equal(calls.length, 0);
+  const res = await send(undefined, { messages });
+  assert.equal(res.status, 200);
+  const receipt = await read("/receipts/" + res.headers.get("x-trace-id"));
+  assert.deepEqual(receipt.context.strong, info);
+  assert.equal(receipt.spentMicros, receipt.attempts[0].costMicros);
+  assert.equal(calls.length, 1);
+  assert.equal(embeddings, 0);
+  assert.ok(calls[0].body.messages.length < messages.length);
+  assert.match(JSON.stringify(calls[0].body), /pharmacy/);
+  await send({ mode: "full" }, { messages });
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1].body.messages)), messages);
+});
+test("adaptive retrieval shares one confident semantic lookup across a verified retry", async (t) => {
+  const messages = semanticMessages();
+  let batches = 0;
+  const { send, calls, read } = await contextSetup(t, {
+    context: {
+      targets: ["writer", "strong"],
+      keepTurns: 1,
+      embed: async (texts) => {
+        batches++;
+        return semanticEmbed(texts);
+      },
+    },
+    checks: {
+      review: ({ model, messages: original }) => {
+        assert.deepEqual(original, messages);
+        return model === "writer" ? "retry" : "accept";
+      },
+    },
+  });
+  const res = await send(
+    { mode: "adaptive" },
+    { model: "eco", messages },
+    { "x-smartroute-check": "review" },
+  );
+  assert.equal(res.status, 200);
+  const receipt = await read("/receipts/" + res.headers.get("x-trace-id"));
+  assert.equal(batches, 1);
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[0].body.messages, calls[1].body.messages);
+  for (const info of Object.values(receipt.context)) {
+    assert.equal(info.mode, "semantic");
+    assert.equal(info.reason, "semantic_match");
+    assert.equal(info.requested, "adaptive");
+  }
+  assert.doesNotMatch(JSON.stringify(receipt.context), /courier|pharmacy/);
+});
+test("adaptive keeps revisions, competing answers and missing identifiers intact before encoding", async (t) => {
+  let batches = 0;
+  const { send, calls, read } = await contextSetup(t, {
+    context: {
+      targets: ["strong"],
+      keepTurns: 1,
+      embed: async (texts) => {
+        batches++;
+        return semanticEmbed(texts);
+      },
+    },
+  });
+  for (const [query, detail, reason] of [
+    ["Where did the courier leave my parcel?", "Correction, it is at the cafe.", "history_risk"],
+    [
+      "Where did the courier leave my parcel?",
+      "The courier left a different parcel at the cafe.",
+      "competing_matches",
+    ],
+    ["Where is parcel 4?", "It arrived today.", "short_identifier"],
+    ["Where is parcel 43?", "It arrived today.", "unmatched_identifier"],
+    ["Where is parcel 8965?", "It arrived today.", "unmatched_identifier"],
+    ["What about it?", "It arrived today.", "underspecified"],
+    [
+      "Where did the courier leave my parcel?",
+      "Only the original purchaser may collect it.",
+      "history_risk",
+    ],
+  ]) {
+    const messages = semanticMessages();
+    messages.at(-1).content = query;
+    messages[14].content = detail;
+    const res = await send({ mode: "adaptive" }, { messages });
+    const info = (await read("/receipts/" + res.headers.get("x-trace-id"))).context.strong;
+    assert.equal(info.mode, "full");
+    assert.equal(info.reason, reason);
+    assert.deepEqual(JSON.parse(JSON.stringify(calls.at(-1).body.messages)), messages);
+  }
+  assert.equal(batches, 0);
+});
+test("adaptive abstains on unavailable, failed, weak, diffuse or tied semantic evidence", async (t) => {
+  for (const [embed, reason] of [
+    [undefined, "encoder_unavailable"],
+    [
+      async () => {
+        throw Error("offline");
+      },
+      "semantic_error",
+    ],
+    [async (texts) => texts.map((_, i) => (i ? [0, 1] : [1, 0])), "semantic_weak"],
+    [
+      async (texts) => texts.map((_, i) => (i === 0 ? [1, 0] : i === 2 ? [0.35, 0.94] : [0, 1])),
+      "semantic_uncertain",
+    ],
+    [async (texts) => texts.map((_, i) => (i < 3 ? [1, 0] : [0, 1])), "semantic_uncertain"],
+    [
+      async (texts) => texts.map((_, i) => (i === 0 ? [1, 0] : i === 2 ? [1, 0] : [0.9, 0.4])),
+      "semantic_uncertain",
+    ],
+  ]) {
+    const { send } = await contextSetup(t, { context: { targets: ["strong"], keepTurns: 1, embed } });
+    const plan = await (
+      await send({ mode: "adaptive" }, { messages: semanticMessages() }, {}, "/route")
+    ).json();
+    assert.equal(plan.context.strong.reason, reason);
+    assert.equal(plan.context.strong.mode, "full");
+  }
+});

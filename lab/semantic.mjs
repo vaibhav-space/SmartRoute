@@ -45,7 +45,8 @@ export async function retrieve(turns, question, policy, parent, timeout) {
     // Keep ties. Ambiguous broad matches naturally trigger the reduction guard.
     const floor = Math.max(policy.similarity * 0.65, peak - 0.18);
     const seeds = new Set(scores.flatMap((s, i) => (s >= floor ? [i] : [])));
-    return { seeds, retrievalMs: Math.round(performance.now() - start) };
+    const top = [...scores].sort((a, b) => b - a);
+    return { seeds, peak, gap: peak - top[1], retrievalMs: Math.round(performance.now() - start) };
   } catch {
     return { reason: signal.aborted ? "semantic_timeout" : "semantic_error" };
   } finally {

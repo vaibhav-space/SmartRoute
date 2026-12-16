@@ -1,3 +1,4 @@
+import { strategy } from "./strategy.mjs";
 import { retrieve } from "./semantic.mjs";
 import { eligibleTurns, selectTurns } from "./select.mjs";
 import { estimateTokens, classifyResponseFailure } from "../dist/index.js";
@@ -36,7 +37,7 @@ export function contextPolicy(config, targets) {
     !Number.isFinite(similarity) ||
     similarity <= 0 ||
     similarity > 1 ||
-    !["full", "auto", "local", "semantic"].includes(mode) ||
+    !["full", "auto", "local", "semantic", "adaptive"].includes(mode) ||
     !positive(keepTurns) ||
     !positive(maxSummaryTokens) ||
     (mode === "auto" && !source) ||
@@ -49,13 +50,14 @@ export function contextRequest(policy, option, body) {
   if (option === undefined) option = { mode: policy?.mode ?? "full" };
   if (
     !known(option, ["mode", "summary", "keepTurns"]) ||
-    !["auto", "manual", "full", "local", "semantic"].includes(option.mode)
+    !["auto", "manual", "full", "local", "semantic", "adaptive"].includes(option.mode)
   )
     return;
   if (option.mode !== "manual" && Object.keys(option).length !== 1) return;
   if (option.mode === "full") return { mode: "full" };
   if (!policy) return;
   if (option.mode === "semantic") return policy.embed ? { mode: "semantic" } : undefined;
+  if (option.mode === "adaptive") return { mode: "adaptive" };
   if (option.mode === "local") return { mode: "local" };
   if (option.mode === "auto") return policy.summarizer ? { mode: "auto" } : undefined;
   if (option.summary !== undefined && (typeof option.summary !== "string" || !option.summary.trim()))
@@ -99,7 +101,12 @@ function partition(messages, keep) {
   return { older, assemble };
 }
 const plain = (reason) => ({ mode: "full", reason });
-export async function contextPlan({
+export async function contextPlan(args) {
+  const plan = await planHistory(args);
+  if (args.option.mode === "adaptive") plan.info.requested = "adaptive";
+  return plan;
+}
+async function planHistory({
   retrieval,
   policy,
   option,
@@ -143,15 +150,20 @@ export async function contextPlan({
     )
   )
     return { info: plain("explicit_constraint") };
-  if (option.mode === "local" || option.mode === "semantic") {
+  if (["local", "semantic", "adaptive"].includes(option.mode)) {
     const question = outbound.messages.at(-1).content;
+    const adaptive = option.mode === "adaptive";
+    const turns = eligibleTurns(older, question);
+    if (!turns) return { info: plain("insufficient_evidence") };
+    const choice = adaptive ? strategy(turns, question, outbound.messages, policy) : option;
+    if (choice.mode === "full") return { info: plain(choice.reason) };
     let hit;
-    if (option.mode === "semantic") {
-      const turns = eligibleTurns(older, question);
-      if (!turns) return { info: plain("insufficient_evidence") };
+    if (choice.mode === "semantic") {
       retrieval.result ??= retrieve(turns, question, policy, retrieval.signal, retrieval.timeout);
       hit = await retrieval.result;
       if (hit.reason) return { info: plain(hit.reason) };
+      if (adaptive && (hit.peak < 0.4 || hit.gap < 0.04 || hit.seeds.size > turns.length / 3))
+        return { info: { ...plain("semantic_uncertain"), retrievalMs: hit.retrievalMs } };
     }
     const picked = selectTurns(older, question, hit?.seeds);
     if (!picked) return { info: plain("insufficient_evidence") };
@@ -166,7 +178,8 @@ export async function contextPlan({
     return {
       messages,
       info: {
-        mode: option.mode,
+        mode: choice.mode,
+        ...(adaptive ? { reason: choice.reason } : {}),
         ...(hit ? { retrievalMs: hit.retrievalMs, semanticMatches: hit.seeds.size } : {}),
         before,
         after,

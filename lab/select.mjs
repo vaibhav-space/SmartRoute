@@ -4,7 +4,7 @@ const stop = new Set(
     " ",
   ),
 );
-function terms(text) {
+export function terms(text) {
   return new Set(
     (
       text
