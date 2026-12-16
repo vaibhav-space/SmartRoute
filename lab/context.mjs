@@ -23,13 +23,15 @@ export function contextPolicy(config, targets) {
       "mode",
       "embed",
       "similarity",
+      "grounding",
     ])
   )
     throw Error("Invalid context config");
   const { targets: ids, summarizer, keepTurns = 2, maxSummaryTokens = 192, mode = "full" } = config;
-  const { embed, similarity = 0.32 } = config;
+  const { embed, similarity = 0.32, grounding = true } = config;
   const source = targets.find((t) => t.id === summarizer);
   if (
+    typeof grounding !== "boolean" ||
     !Array.isArray(ids) ||
     !ids.length ||
     ids.some((id) => !targets.some((t) => t.id === id)) ||
@@ -47,7 +49,16 @@ export function contextPolicy(config, targets) {
     (summarizer !== undefined && (!source || source.maxOutputTokens < maxSummaryTokens))
   )
     throw Error("Invalid context targets, summarizer or limits");
-  return { embed, similarity, ids: new Set(ids), summarizer, keepTurns, maxSummaryTokens, mode };
+  return {
+    embed,
+    similarity,
+    grounding,
+    ids: new Set(ids),
+    summarizer,
+    keepTurns,
+    maxSummaryTokens,
+    mode,
+  };
 }
 export function contextRequest(policy, option, body) {
   if (option === undefined) option = { mode: policy?.mode ?? "full" };
@@ -282,7 +293,7 @@ async function planHistory({
     if (grounded) {
       if (option.require && missingEvidence(messages, option.require).length)
         return { info: plain("required_evidence") };
-      messages = ground(messages);
+      if (policy.grounding !== false) messages = ground(messages);
       if (bytes(messages) > bytes(outbound.messages)) return { info: plain("low_reduction") };
     }
     const after = tokens(messages);
@@ -292,6 +303,7 @@ async function planHistory({
       info: {
         mode: grounded ? "evidence" : choice.mode,
         ...(grounded ? { evidence: picked.evidence } : {}),
+        ...(grounded && !policy.grounding ? { grounding: false } : {}),
         ...(adaptive ? { reason: choice.reason } : {}),
         ...(hit ? { retrievalMs: hit.retrievalMs, semanticMatches: hit.seeds.size } : {}),
         before,

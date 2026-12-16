@@ -80,6 +80,8 @@ export interface GatewayConfig {
     /** Trusted batch encoder. Receives question followed by historical chunks. */
     embed?: (texts: string[], signal: AbortSignal) => Promise<ArrayLike<number>[]>;
     similarity?: number;
+    /** Set false to preserve the original system prompt in evidence mode. */
+    grounding?: boolean;
     keepTurns?: number;
     maxSummaryTokens?: number;
   };

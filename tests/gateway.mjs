@@ -1904,3 +1904,26 @@ test("required evidence keeps omitted sources and treats metacharacters as liter
   assert.equal(info.mode, "full");
   assert.equal(info.reason, "required_evidence");
 });
+
+test("evidence extraction can preserve system instructions and abstains on unresolved branches", async (t) => {
+  const { send, calls } = await contextSetup(t, { context: { ...learnerContext, grounding: false } });
+  const messages = semanticMessages();
+  assert.equal((await send({ mode: "evidence" }, { messages })).status, 200);
+  assert.ok(calls[0].body.messages.length < messages.length);
+  assert.equal(calls[0].body.messages[0].content, messages[0].content);
+  const preview = async () =>
+    (await (await send({ mode: "evidence" }, { messages }, {}, "/route")).json()).context.strong;
+  assert.equal((await preview()).grounding, false);
+  messages[5].content = "The parcel is for Arlo.";
+  messages[9].content = "Arlo rents via Fern.";
+  messages[13].content = "Fern works with Delta.";
+  messages[17].content = "Delta employs Iris.";
+  messages[21].content = "Iris lives in Lima.";
+  assert.equal((await preview()).reason, "evidence_depth");
+  const diffuse = await contextSetup(t, {
+    context: { ...learnerContext, embed: async (texts) => texts.map(() => [1, 0]) },
+  });
+  messages.at(-1).content = "Where is the parcel located?";
+  const result = await (await diffuse.send({ mode: "evidence" }, { messages }, {}, "/route")).json();
+  assert.equal(result.context.strong.reason, "diffuse_evidence");
+});
