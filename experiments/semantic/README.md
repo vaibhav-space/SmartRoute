@@ -124,3 +124,35 @@ The [160 answers and 26 failed calls](../../reports/adaptive.json) include 19 up
 **Evidence and generation differed.** In a separate offline replay of the 36 answerable cases, full and adaptive both kept every annotated supporting statement in 36 cases, semantic in 35 and lightweight in 32. Case 28 illustrates why this matters. The manager delegates upgrades to Priya when on leave. Both fixed selectors omitted the statement that the manager was currently on leave, yet Gemini returned Priya. Adaptive detected the delegation and retained the complete transcript.
 
 Keeping every fact did not guarantee the answer. On case 20, adaptive and full both returned an outdated room. On case 36 every mode confused a receipt number with an invoice number. The replay found identical message arrays for adaptive and full on 17 cases. Three of these received different grades (23, 27 and 33). Adaptive and semantic had identical reconstructed inputs on 28 cases, with different grades on four. The small score differences combine retrieval behavior and generation variability. A single run per mode cannot establish a consistent winner.
+
+## Learning from verified outcomes
+
+The [trainer](train-context.mjs) uses the 76 older conversations in the semantic and adaptive experiments. It regrades archived HTTP 200 answers using the original answer keys, ignoring case and a trailing period. Each shortened answer is paired with the full answer for the same model and conversation. An abstention cannot count as a shortened answer. The [frozen snapshot](../../reports/context-training.json) contains 67 paired comparisons. One full answer can support both a local and a semantic comparison.
+
+The test suite uses [32 new conversations](unseen.mjs) with 28 exchanges each. The training script checks the snapshot against the archived answers and rejects overlapping transcript hashes or identical normalized questions. Test labels are used only to grade answers. The held-out suite includes similar identifiers, paraphrases, linked facts, corrections, exceptions and unanswerable questions. Even IDs use Gemini 3.1 Flash-Lite and odd IDs use Gemini 3.5 Flash-Lite. Within a case the five modes share the same target and generation settings. The order rotates. The runner skips successful answers on resume regardless of grade, and verifies the frozen snapshot again after generation.
+
+From a built checkout with the optional encoder installed and cached, use the following commands. The first command checks the split and regenerates the snapshot offline. The last command sends the synthetic conversations to Gemini and needs `GEMINI_API_KEY`.
+
+```sh
+npm run learned:verify
+OFFLINE=1 node experiments/semantic/audit.mjs reports/learned.json
+OFFLINE=1 npm run learned:live
+```
+
+To resume a partial run, use `OFFLINE=1 node experiments/semantic/compare.mjs --unseen learned.local.json`. Review the new file with `node experiments/semantic/report.mjs learned.local.json`. The audit compares reconstructed histories across modes and lists omitted scenario facts. Some of those facts are distractors. See [gateway configuration](../../GATEWAY.md#learn-a-context-preference-from-verified-outcomes) for online verifier integration.
+
+### Held-out results
+
+**The frozen learner did not improve on adaptive selection in the cases it changed.** On seven questions it replaced semantic retrieval with full history for Gemini 3.5 Flash-Lite. Both modes got the same six of those seven questions right. Input increased from 1,509 to 3,476 tokens on that subset. The veto came from a training group where semantic retrieval had lost one full-history success in 17 pairs despite a net gain of two correct answers. This illustrates the cost of a zero-regression policy.
+
+| Mode | Exact matches | With two wording variants | Input tokens | Median latency | Successful calls USD | All debits USD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | 28/32 | 28/32 | 15,835 | 2.33 s | 0.004489 | 0.004489 |
+| Lightweight | 25/32 | 26/32 | 9,254 | 2.77 s | 0.002673 | 0.005435 |
+| Semantic | 29/32 | 30/32 | 8,355 | 3.27 s | 0.002404 | 0.002404 |
+| Adaptive | 28/32 | 30/32 | 10,066 | 2.55 s | 0.002902 | 0.005425 |
+| Learned | 29/32 | 30/32 | 12,033 | 3.22 s | 0.003494 | 0.004901 |
+
+The learner selected lightweight history six times, semantic history eight times and full history eighteen times. Replaying the selections reconstructed identical message arrays for learned and adaptive on 25 questions. The only grade difference on those inputs was case 11, where the grader expected “strawberries” and rejected “strawberry”. The secondary review accepts that variant and “Studio B” for “B” on case 27. The [recorded grades](../../reports/learned.json) and training data retain the original rules. Every mode guessed a city from an unrelated receipt in case 29 and inferred a competition date from a training day in case 31.
+
+Input tokens and medians cover completed calls, excluding waits between retries. All debits include conservative holds for two 503s, two timeouts and one 429 with missing usage. The figures use configured prices and exclude local CPU and training costs. They are budget estimates. A single answer per mode on 32 synthetic cases does not establish production performance. Semantic used the fewest tokens at the best observed score. Use shadow mode and measure changes on your own held-out workload before activating learned selection.

@@ -97,3 +97,8 @@ test("training uses archived verified pairs and rejects duplicate held-out quest
   duplicate[1][1] = duplicate[0][1].toUpperCase();
   await assert.rejects(verifySplit(duplicate, history), /Repeated test/);
 });
+
+test("frozen context decisions and the five-mode held-out report reconcile", async () => {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["experiments/semantic/report.mjs", "reports/learned.json"]);
+});

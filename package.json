@@ -52,6 +52,8 @@
     "sql": "node bin/smartroute.mjs sql reports/sql",
     "showcase": "node showcase/render.mjs",
     "fleet": "node examples/fleet.mjs",
+    "learned:live": "node experiments/semantic/compare.mjs --unseen && node experiments/semantic/report.mjs learned.local.json",
+    "learned:verify": "node experiments/semantic/report.mjs reports/learned.json",
     "adaptive:report": "node experiments/semantic/report.mjs reports/adaptive.json",
     "adaptive:live": "node experiments/semantic/compare.mjs --hard && node experiments/semantic/report.mjs adaptive.local.json",
     "semantic:report": "node experiments/semantic/report.mjs",

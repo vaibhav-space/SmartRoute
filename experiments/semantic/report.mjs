@@ -54,6 +54,8 @@ for (const r of rows) {
       const { baseline, ...decision } = info;
       assert.deepEqual(decision, learner.decide(r.model, info.group));
       assert.ok(["local", "semantic"].includes(baseline));
+      const expected = decision.suggested === "adaptive" ? baseline : decision.suggested;
+      if (applied !== "full" || r.context.reason === "verified_quality") assert.equal(applied, expected);
     } else assert.equal(applied, "full");
   } else if (r.mode === "adaptive") {
     assert.equal(r.context.requested, "adaptive");
@@ -132,6 +134,23 @@ if (hard || unseen) {
       (r) => r.context.mode !== answers.get(r.i + ":adaptive").context.mode,
     );
     console.log("Changed strategies", changed.length);
+    // Secondary interpretation of two wording variants. Preserve the original labels.
+    console.table(
+      modes.map((mode) => {
+        const selected = [...answers.values()].filter((r) => r.mode === mode);
+        const reviewed = selected.filter(
+          (r) =>
+            r.passed ||
+            (r.i === 11 && /^strawberry\.?$/i.test(r.answer)) ||
+            (r.i === 27 && /^studio b\.?$/i.test(r.answer)),
+        );
+        return {
+          mode,
+          reviewed: reviewed.length,
+          changedSubsetInput: sum(changed, (r) => answers.get(r.i + ":" + mode).attempt.inputTokens),
+        };
+      }),
+    );
     console.table(
       changed.map((r) => ({
         case: r.i,
