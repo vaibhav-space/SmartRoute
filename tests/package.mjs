@@ -34,8 +34,9 @@ try {
   writeFileSync(
     join(dir, "consumer.mts"),
     `
-    import {createGateway,trainPairRouter,type GatewayConfig} from "smartroute/gateway";
+    import {createGateway,trainPairRouter,contextGate,type GatewayConfig} from "smartroute/gateway";
     import {tryRoute} from "smartroute";
+    contextGate([{id:"1",baseline:{passed:true,micros:10},candidate:{passed:true,micros:5}}]);
     const config: GatewayConfig = {
       targets:[{id:"test",baseURL:"http://127.0.0.1:11434/v1",model:"test",preferFor:["chat"],contextWindow:4096,maxOutputTokens:512,inputPrice:0,outputPrice:0}],
       checks:{known:({message})=>message.content ? "accept" : "retry"}

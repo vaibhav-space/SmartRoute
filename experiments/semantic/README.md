@@ -196,3 +196,7 @@ The 288 decisions required 94 distinct successes and eight failed attempts with 
 Balanced matched adaptive on every verdict and spent 14.8% more on successful calls. Against learned it won zero and lost two (−4.17 percentage points, simultaneous interval −19.39 to +11.58). Against full it won zero and lost three (−6.25 points, −22.58 to +11.18). Every adjusted p-value was 1. This sample cannot establish equivalence. Keep balanced in shadow for this workload.
 
 Review zero-based cases 17, 19 and 32. Balanced lost the road obstruction, picked the wrong harvest month and answered with the shed roof instead of the event venue roof. All modes missed cases 25, 31, 44 and 46. Even full history failed to distinguish birthplace from childhood residence. Correct retrieval alone cannot guarantee a correct answer.
+
+### Rollout check
+
+Run `npm run balanced:report -- --gate` to enforce the [example rollout criteria](../../GATEWAY.md#check-a-candidate-before-rollout). The checked-in run intentionally exits 2. Balanced failed 3 of the 44 baseline successes. The one-sided 95% upper bound is 16.69%, above the example 5% threshold. Observed savings including retry reserves were 29.42%. This post-run illustration on synthetic cases demonstrates the check. Set thresholds in advance and collect fresh independent data for an actual rollout.

@@ -347,3 +347,25 @@ Use a private directory and a dedicated random secret of at least 32 characters 
 One transaction records a verdict and any newly completed comparisons. SQLite retains 512 recent request digests and associated verdicts per scope, plus cumulative counters. Neither messages nor answers are written. A replay after eviction can count again. Storage is synchronous, so keep lock waits short and test throughput under load. Do not share the file over a network drive. Close the connection after gateway drain.
 
 On a read error active learning selects full history and marks `learning.unavailable`. Shadow continues serving adaptive. Snapshot reads return 503. Failed writes drop that observation and increment `smartroute_context_write_errors_total` without discarding a verified response. Monitor this counter and investigate contention before relying on the sample.
+
+### Check a candidate before rollout
+
+Use `contextGate` offline on one fixed, representative holdout with one independently sampled conversation per ID. Select the baseline, candidate, thresholds and sample size before evaluation. Keep tuning data separate. A gate failure means retain the current configuration. The helper never changes gateway settings.
+
+```js
+import { contextGate } from "smartroute/gateway";
+
+// Each row contains { id, baseline: { passed, micros }, candidate: { passed, micros } }.
+// Include attempts, retries and relevant compute in each total cost.
+const result = contextGate(verifiedPairs, {
+  maxRegression: 0.05,
+  minSavings: 0.10,
+  confidence: 0.95
+});
+console.log(result);
+if (!result.pass) process.exitCode = 2;
+```
+
+The example defaults require at least 10% observed cost savings and a one-sided 95% Clopper–Pearson upper bound of at most 5% on the probability of a candidate failure **given a correct baseline answer**. With zero regressions this takes at least 59 correct baseline answers. Wins on other cases cannot offset regressions. No baseline successes or zero baseline spend blocks promotion. Cost is an observed total without a confidence bound. Use a separate absolute quality requirement if the existing baseline is unreliable.
+
+Score both strategies against the same application check and include failures. Keep IDs unique and avoid repeated users or correlated templates. Repeatedly peeking at the gate, selecting the best of several candidates on the holdout or recycling training cases invalidates the nominal confidence interpretation. Recheck critical cohorts individually with appropriate multiplicity control before broad deployment.

@@ -37,3 +37,5 @@ export function createGateway({
 export { discover } from "./discover.mjs";
 
 export { trainPairRouter } from "./pairs.mjs";
+
+export { contextGate } from "./context-gate.mjs";

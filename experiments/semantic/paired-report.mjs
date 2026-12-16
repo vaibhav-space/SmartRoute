@@ -1,3 +1,4 @@
+import { contextGate } from "../../lab/context-gate.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { history, scenarios } from "./heldout.mjs";
@@ -133,3 +134,18 @@ console.table(
         ],
   ),
 );
+
+// Evaluate against the full-history baseline. Accounting includes retry holds.
+const verdict = (i, mode) => {
+  const result = outcome(i, mode);
+  return { passed: result.passed, micros: cost.get(result.hash) };
+};
+const gate = contextGate(
+  cases.map((i) => ({
+    id: String(i),
+    baseline: verdict(i, "full"),
+    candidate: verdict(i, "balanced"),
+  })),
+);
+console.log("Rollout check", JSON.stringify(gate));
+if (process.argv.includes("--gate") && !gate.pass) process.exitCode = 2;

@@ -120,3 +120,27 @@ export function trainPairRouter(options: {
   similarity?: number;
   threshold?: number;
 }): Promise<PairRouter>;
+
+/** Evaluate one preselected policy against a fixed independent holdout. */
+export function contextGate(
+  rows: ReadonlyArray<{
+    id: string;
+    baseline: { passed: boolean; micros: number };
+    candidate: { passed: boolean; micros: number };
+  }>,
+  options?: { maxRegression?: number; minSavings?: number; confidence?: number },
+): {
+  pass: boolean;
+  reasons: Array<"regression_risk" | "insufficient_savings">;
+  cases: number;
+  baselinePassed: number;
+  regressions: number;
+  wins: number;
+  upperRegression: number;
+  confidence: number;
+  maxRegression: number;
+  baselineMicros: number;
+  candidateMicros: number;
+  savings: number | null;
+  minSavings: number;
+};

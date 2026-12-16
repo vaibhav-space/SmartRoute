@@ -134,3 +134,29 @@ test("paired Gemini receipts reconcile every plan, answer, decision and budget",
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["experiments/semantic/paired-report.mjs", "reports/balanced.json"]);
 });
+
+test("rollout gate requires evidence on baseline successes and measured savings", async () => {
+  const { contextGate } = await import("../lab/server.mjs");
+  const rows = Array.from({ length: 59 }, (_, i) => ({
+    id: String(i),
+    baseline: { passed: true, micros: 10 },
+    candidate: { passed: true, micros: 9 },
+  }));
+  assert.ok(contextGate(rows).pass);
+  assert.deepEqual(contextGate(rows.slice(1)).reasons, ["regression_risk"]);
+  assert.deepEqual(contextGate(rows, { minSavings: 0.11 }).reasons, ["insufficient_savings"]);
+  rows[0].candidate.passed = false;
+  const result = contextGate(rows.slice(0, 10));
+  assert.ok(Math.abs(result.upperRegression - 0.3941633024365047) < 1e-10);
+  assert.equal(result.pass, false);
+  rows[1].baseline.passed = false;
+  assert.equal(contextGate(rows).baselinePassed, 58);
+  assert.equal(contextGate(rows).wins, 1);
+  assert.equal(contextGate([rows[1]]).upperRegression, 1);
+  assert.equal(contextGate([rows[0]]).upperRegression, 1);
+  assert.throws(() => contextGate([rows[0], rows[0]]));
+  assert.throws(() => contextGate(rows, { confidence: 1 }));
+  assert.throws(() => contextGate([]));
+  rows[0].candidate.micros = -1;
+  assert.throws(() => contextGate(rows));
+});
