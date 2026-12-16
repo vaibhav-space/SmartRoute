@@ -2,44 +2,225 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"
     />
     <title>SmartRoute — Open-source LLM gateway</title>
     <meta
       name="description"
-      content="Route local and hosted LLMs, verify model answers and control spending across gateways. Explore real Gemini requests offline."
+      content="Choose an LLM for each request, check its answer and retry within budget. Inspect real Gemini responses in a self-contained SmartRoute demo."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://vaibhav-space.github.io/SmartRoute/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='17' fill='%232057eb'/%3E%3Cpath d='M5 67H24L55 22H94L82 40H64L33 85H5Z M8 50L27 22H46L27 50Z M45 85L70 49H96L84 67H79L66 85Z' fill='%23ffffff'/%3E%3C/svg%3E"
     />
     <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(data:font/woff2;base64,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)
+          format("woff2");
+        font-weight: 200 800;
+        font-display: swap;
+      }
       * {
         box-sizing: border-box;
       }
-      html {
-        --blue: #224ef5;
-        --ink: #111625;
-        --muted: #535e71;
-        --line: #dfe3eb;
-        --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-        scroll-padding-top: 30px;
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #f6f9fe;
+        --ink: #0c1528;
+        --dim: #50617a;
+        --rule: #dee5ee;
+        --hot: #2057eb;
+        --code: ui-monospace, SFMono-Regular, Consolas, monospace;
+        scroll-padding-top: 22px;
+        scrollbar-color: #abbcd4 var(--bg);
       }
       body {
         margin: 0;
-        background: #fcfcfe;
+        background: var(--bg);
         color: var(--ink);
         font:
-          16px/1.55 Arial,
-          Helvetica,
+          500 16px/1.6 Manrope,
           sans-serif;
         -webkit-font-smoothing: antialiased;
       }
+      ::selection {
+        background: #bbd5ff;
+        color: #110b07;
+      }
+      a,
+      button,
+      label,
+      summary {
+        color: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        touch-action: manipulation;
+      }
+      a,
+      button,
+      label {
+        transition:
+          color 0.2s,
+          background-color 0.2s,
+          border-color 0.2s;
+      }
+      button {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+      }
+      :focus-visible,
+      label:focus-within {
+        outline: 3px solid #396ae2;
+        outline-offset: 5px;
+      }
+      svg {
+        width: 1.2em;
+        height: 1.2em;
+        flex: none;
+        vertical-align: middle;
+      }
       .wrap,
       nav,
-      header,
       footer {
-        width: min(1180px, 89%);
+        width: min(86%, 1250px);
         margin: auto;
+      }
+      .skip {
+        position: fixed;
+        top: -200px;
+        left: 20px;
+        z-index: 20;
+        background: white;
+        color: black;
+        padding: 12px;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+      .brand,
+      nav,
+      .links,
+      .btn,
+      .row,
+      .bar,
+      .actions,
+      .copybar,
+      footer,
+      .platforms,
+      .platforms span,
+      .heroActions,
+      .sceneControls,
+      .inline,
+      .feature button {
+        display: flex;
+        align-items: center;
+      }
+      nav,
+      .row,
+      .bar,
+      .copybar,
+      footer,
+      .platforms {
+        justify-content: space-between;
+      }
+      nav {
+        height: 82px;
+        font-size: 14px;
+        position: relative;
+        z-index: 3;
+      }
+      .brand {
+        font-size: 23px;
+        font-weight: 790;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        gap: 9px;
+      }
+      .brand svg {
+        color: var(--hot);
+        width: 36px;
+        height: 36px;
+      }
+      .links {
+        gap: clamp(22px, 3vw, 46px);
+        font-weight: 600;
+        color: #34455e;
+      }
+      .links a:hover,
+      .inline:hover,
+      .feature button:hover,
+      summary:hover,
+      .actions button:hover {
+        color: var(--hot);
+      }
+      .links svg,
+      .inline svg {
+        margin-left: 3px;
+        width: 15px;
+        height: 15px;
+      }
+      .btn {
+        display: inline-flex;
+        gap: 10px;
+        justify-content: center;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid #cbd4e2;
+        font-size: 15px;
+        font-weight: 720;
+        height: 52px;
+        padding: 0 23px;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: #f1f6ff;
+        border-color: #889cbe;
+      }
+      .git {
+        font-size: 14px;
+        height: 40px;
+        padding: 0 16px;
+        background: transparent;
+        border-radius: 8px;
+      }
+      .git svg {
+        width: 18px;
+        height: 18px;
+      }
+      .menu {
+        display: none;
+      }
+      header {
+        border-top: 1px solid #eef2f8;
+        overflow: hidden;
+        position: relative;
+        background: radial-gradient(ellipse at 77% 58%, #cfe3ff75, transparent 45%);
+      }
+      .hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: clamp(595px, 47vw, 770px);
+      }
+      .introBlock {
+        width: 55%;
+        padding: 68px 0 80px;
+        position: relative;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .introBlock > * {
+        pointer-events: auto;
+        width: fit-content;
       }
       h1,
       h2,
@@ -47,793 +228,1211 @@
       p {
         margin: 0;
       }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      a:hover {
-        color: var(--blue);
-      }
-      svg {
-        display: block;
-      }
-      nav,
-      .brand,
-      .links,
-      .btn,
-      .actions,
-      .row,
-      .bar,
-      .integrations,
-      .integrations b,
-      footer,
-      .bottom,
-      .tabs,
-      .copybar {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-      nav,
-      .row,
-      .bar,
-      .integrations,
-      footer,
-      .bottom,
-      .copybar {
-        justify-content: space-between;
-      }
-      nav {
-        height: 82px;
-      }
-      .brand {
-        gap: 10px;
-        font-size: 24px;
-        letter-spacing: -1.3px;
-        font-weight: 700;
-      }
-      .brand svg {
-        width: 36px;
-      }
-      .links {
-        gap: 34px;
-        font-size: 14px;
-        font-weight: 500;
-        color: #3e4659;
-      }
-      button,
-      .btn,
-      label {
-        cursor: pointer;
-        border-radius: 9px;
-        border: 1px solid #d4d9e3;
-        padding: 13px 19px;
-        background: white;
-        color: var(--ink);
-        font: 600 14px/1.35 Arial;
-        box-shadow: 0 2px 3px #141b2b08;
-        transition:
-          background 0.2s,
-          border-color 0.2s;
-      }
-      .btn {
-        justify-content: center;
-        gap: 10px;
-      }
-      button:hover,
-      label:hover,
-      .btn:hover {
-        background: #f0f4ff;
-        border-color: #9ab2ff;
-        color: #183cbe;
-      }
-      .primary,
-      .primary:visited {
-        background: var(--blue);
-        border-color: #1744ef;
-        color: white;
-        box-shadow:
-          0 4px 10px #2451fb26,
-          inset 0 1px 0 #ffffff4a;
-      }
-      .primary:hover {
-        background: #173cd5;
-        color: white;
-      }
-      nav .btn {
-        padding: 10px 16px;
-      }
-      .rule {
-        border-block: 1px solid var(--line);
-      }
-      header {
-        display: grid;
-        grid-template-columns: 49% 51%;
-        align-items: center;
-        padding: 48px 0 54px;
-      }
-      .badge,
-      small,
-      .meta,
-      pre,
-      summary,
-      .source,
-      .node span,
-      .copybar,
-      .sub {
-        font: 12px/1.55 var(--mono);
-      }
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        border: 1px solid #d6def7;
-        border-radius: 24px;
-        padding: 5px 12px;
-        background: #f2f5ff;
-        color: #2043be;
-        gap: 10px;
-      }
-      .badge i,
-      .dot {
-        height: 7px;
-        width: 7px;
-        background: var(--blue);
-        border-radius: 50%;
-        display: inline-block;
+      h1,
+      h2 {
+        font-weight: 645;
+        letter-spacing: -0.04em;
+        line-height: 1.06;
+        text-wrap: balance;
       }
       h1 {
-        font-size: clamp(54px, 5.52vw, 76px);
-        line-height: 1.035;
-        letter-spacing: -0.072em;
-        margin: 25px 0 22px;
+        font-size: clamp(56px, 5.63vw, 84px);
+        line-height: 1.085;
       }
       h1 span {
-        color: var(--blue);
+        color: var(--hot);
       }
-      header p {
-        color: var(--muted);
-        max-width: 495px;
-        font-size: clamp(17px, 1.45vw, 20px);
-        letter-spacing: -0.02em;
-        line-height: 1.55;
+      p {
+        color: var(--dim);
+        max-width: 62ch;
       }
-      .actions {
-        margin: 30px 0 20px;
-        flex-wrap: wrap;
+      .introBlock p {
+        font-size: clamp(17px, 1.36vw, 21px);
+        max-width: min(90%, 480px);
+        letter-spacing: -0.012em;
+        margin: 26px 0 34px;
+        line-height: 1.62;
+        color: #485975;
       }
-      .actions .btn {
-        padding: 15px 22px;
-        font-size: 15px;
+      .heroActions {
+        gap: 13px;
       }
-      .sub {
-        color: #626979;
+      .primary {
+        background: var(--hot);
+        color: #ffffff;
+        border-color: transparent;
       }
-      .art {
-        width: 106%;
-        margin-left: -2%;
+      .primary:hover {
+        background: #0b42ce;
+        border-color: transparent;
       }
-      .rail {
-        stroke: #abb8d4;
-        stroke-width: 1.5;
-        fill: none;
+      .primary svg {
+        margin-left: 8px;
       }
-      .flow {
-        stroke: var(--blue);
-        stroke-width: 2.5;
-        fill: none;
-        stroke-dasharray: 14 180;
-        animation: route 4s linear infinite;
+      .device {
+        position: absolute;
+        width: 68%;
+        height: auto;
+        right: -9%;
+        aspect-ratio: 800/680;
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0;
       }
-      @keyframes route {
-        to {
-          stroke-dashoffset: -388;
-        }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: pan-y;
       }
-      .integrations {
-        min-height: 100px;
-        gap: 20px;
-        flex-wrap: wrap;
-        color: #434b5d;
-        padding: 24px 0;
+      .sceneControls {
+        position: absolute;
+        bottom: max(5%, calc(50% - 21vw));
+        right: 13.5%;
+        gap: 12px;
+        z-index: 2;
       }
-      .integrations b {
-        font-size: 20px;
-        letter-spacing: -0.8px;
-        gap: 9px;
+      .sceneControls button {
+        width: 35px;
+        height: 35px;
+        border: 1px solid #bdcce0;
+        background: #ffffffea;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #364764;
       }
-      .integrations svg {
-        width: 25px;
-        height: 25px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+      .sceneControls button:hover,
+      .sceneControls button[aria-pressed="true"] {
+        border-color: #275dea;
+        color: var(--hot);
       }
-      .meta,
-      small {
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
+      .sceneControls svg {
+        width: 16px;
+        height: 16px;
       }
-      .meta {
-        color: var(--blue);
-        font-weight: 600;
+      #pause[aria-pressed="true"] .pauseIcon,
+      #pause[aria-pressed="false"] .playIcon {
+        display: none;
       }
-      .integrations small,
-      #source {
-        color: #606a7e;
-        font-size: 11px;
+      .band {
+        border-block: 1px solid var(--rule);
+        background: #f9fbfe;
+      }
+      .platforms {
+        min-height: 114px;
+        gap: 26px;
+        color: #354560;
+        font-size: clamp(18px, 1.6vw, 24px);
+        font-weight: 670;
+        letter-spacing: -0.035em;
+      }
+      .platforms span {
+        gap: 10px;
+      }
+      .platforms svg {
+        width: 1.32em;
+        height: 1.32em;
+      }
+      .platforms small {
+        font-size: 14px;
+        color: var(--dim);
+        font-weight: 560;
+        letter-spacing: 0;
+      }
+      .platforms .gem {
+        font-weight: 570;
       }
       section {
-        padding: 80px 0;
+        padding-block: clamp(74px, 8vw, 120px);
       }
       h2 {
-        font-size: clamp(36px, 3.7vw, 52px);
-        line-height: 1.1;
-        letter-spacing: -0.062em;
-        margin: 14px 0 22px;
+        font-size: clamp(36px, 4vw, 60px);
+        max-width: 19ch;
       }
-      section p,
-      article p {
-        color: var(--muted);
+      h3 {
+        font-size: 20px;
+        letter-spacing: -0.02em;
       }
       .intro {
-        max-width: 635px;
         font-size: 18px;
+        margin: 22px 0 38px;
+        max-width: 58ch;
       }
-      .row {
-        margin: 32px 0 14px;
+      .split {
+        display: grid;
+        grid-template-columns: 0.93fr 1.07fr;
+        align-items: center;
+        gap: 8%;
+      }
+      .split p {
+        margin: 22px 0;
+      }
+      .inline,
+      .textlink {
+        display: inline-flex;
+        align-items: center;
+        font-weight: 690;
+        color: #0c1528;
+        gap: 5px;
+        font-size: 15px;
+      }
+      .inline:hover,
+      .textlink:hover {
+        color: var(--hot);
+      }
+      .rule {
+        border-top: 1px solid var(--rule);
+      }
+      .feature {
+        border-bottom: 1px solid var(--rule);
+      }
+      .feature button {
+        font-size: clamp(19px, 1.7vw, 25px);
+        letter-spacing: -0.025em;
+        font-weight: 625;
+        justify-content: space-between;
+        width: 100%;
+        padding: 20px 0;
+        text-align: left;
+      }
+      .feature button:after {
+        content: "";
+        height: 10px;
+        width: 10px;
+        border-right: 2px solid;
+        border-bottom: 2px solid;
+        transform: rotate(45deg);
+        margin-right: 8px;
+      }
+      .feature button[aria-expanded="true"] {
+        color: var(--hot);
+      }
+      .feature button[aria-expanded="true"]:after {
+        transform: rotate(225deg);
+      }
+      .feature p {
+        margin: 0 0 26px;
+        max-width: 54ch;
+      }
+      #features {
+        align-items: start;
+      }
+      #features h2 {
+        margin-top: 12px;
+      }
+      #features .inline {
+        margin-top: 6px;
+      }
+      #demo {
+        overflow-wrap: anywhere;
+      }
+      #demo h2 {
+        max-width: none;
+      }
+      #demo .row {
+        gap: 16px;
         flex-wrap: wrap;
       }
       .tabs {
+        display: flex;
         gap: 6px;
-        flex-wrap: wrap;
       }
       .tabs button {
-        border-radius: 30px;
+        padding: 10px 15px;
+        color: #465874;
+        font-size: 15px;
+        border-radius: 8px;
+        font-weight: 640;
       }
-      button[aria-pressed="true"] {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: #fff;
+      .tabs button:hover {
+        color: #142046;
+      }
+      .tabs button[aria-pressed="true"] {
+        background: #e2edff;
+        color: #1646c7;
+      }
+      .viewer,
+      .terminal {
+        border: 1px solid #d6deea;
+        border-radius: 15px;
+        background: #f6f9fe;
+        overflow: hidden;
       }
       .viewer {
-        background: #101728;
-        color: white;
-        padding: 30px;
-        border-radius: 17px;
-        box-shadow: 0 15px 35px #16215415;
+        margin-top: 22px;
       }
-      .viewer small,
-      .viewer summary {
-        color: #b9c6e3;
+      small {
+        color: var(--dim);
+        font-size: 13px;
       }
-      .bar {
-        padding-bottom: 20px;
-        border-bottom: 1px solid #ffffff30;
+      .bar,
+      .copybar {
+        border-bottom: 1px solid #dce4ef;
+        padding: 19px 28px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      #state {
+        color: var(--ink);
+        font-size: 16px;
       }
       .dot {
-        background: #84efc9;
-        margin-right: 9px;
+        display: inline-block;
+        background: var(--hot);
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 10px;
       }
       #prompt {
-        font-size: 18px;
-        max-width: 850px;
-        min-height: 54px;
-        margin-top: 22px;
-        color: white;
+        padding: 28px;
+        color: #172238;
+        max-width: 78ch;
+        font-size: 19px;
       }
       .track {
         display: flex;
         align-items: stretch;
-        padding: 27px 0;
-        background: radial-gradient(#ffffff18 1px, transparent 1px) 0 0/14px 14px;
+        padding: 10px 28px 34px;
       }
       .node {
-        border: 1px solid #475577;
-        background: #1c2842;
-        border-radius: 11px;
-        padding: 17px;
         flex: 1;
         min-width: 0;
-        display: grid;
-        align-content: center;
-        gap: 7px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      .node small,
+      .node span {
+        color: #465874;
+        font-size: 13px;
       }
       .node strong {
-        font-size: 19px;
-        line-height: 1.2;
-        letter-spacing: -0.5px;
+        font-size: clamp(15px, 1.28vw, 19px);
+        letter-spacing: -0.02em;
+        margin-block: 4px;
       }
-      .node span {
-        font-size: 13px;
-        color: #99f8d5;
+      .warn strong {
+        color: #a83e13;
       }
-      .warn span {
-        color: #ffb398;
-      }
-      .end {
-        background: #b9f4de;
-        color: #122b28;
-      }
-      .end small,
-      .end span {
-        color: #214835;
-      }
-      .end.warn {
-        background: #ffc4a9;
+      .end:not(.warn) strong {
+        color: #007358;
       }
       .wire {
         align-self: center;
-        width: 4%;
-        height: 2px;
-        background: #a7bdfb;
+        flex: 0 0 5%;
+        height: 1px;
+        background: #779beb;
+        margin: 0 2%;
+        position: relative;
       }
-      #note {
+      .wire:after {
+        content: "";
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        right: 0;
+        top: -3px;
+        background: var(--hot);
+      }
+      .bottom {
+        padding: 22px 28px;
+        border-top: 1px solid var(--rule);
         font-size: 14px;
-        color: #d5deff;
+      }
+      .bottom p {
+        max-width: none;
+      }
+      details {
+        margin-top: 10px;
       }
       summary {
-        cursor: pointer;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        white-space: nowrap;
+        width: fit-content;
+        font-weight: 650;
+      }
+      pre,
+      code,
+      #stats {
+        font-family: var(--code);
+        font-variant-numeric: tabular-nums;
       }
       pre {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
-        padding: 20px;
-        background: #101728;
-        color: #ebf0ff;
-        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.85;
+        color: #172238;
       }
-      details[open] {
-        width: 100%;
-      }
-      .bottom {
-        flex-wrap: wrap;
+      #receipt {
+        overflow: auto;
+        max-height: 340px;
+        background: var(--bg);
+        padding: 16px;
       }
       .runinfo {
-        margin-top: 24px;
-        display: grid;
-        grid-template-columns: 1fr 1.3fr;
-        gap: 20px;
-      }
-      .runinfo p {
-        font-size: 14px;
-      }
-      .runinfo h3 {
-        margin: 0 0 5px;
-      }
-      .tint {
-        background: #f2f5fc;
-      }
-      .cols {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-        margin-top: 34px;
-      }
-      article {
-        background: white;
-        border: 1px solid var(--line);
-        padding: 28px;
-        border-radius: 15px;
-      }
-      h3 {
-        font-size: 21px;
-        letter-spacing: -0.04em;
-        line-height: 1.25;
-        margin: 20px 0 12px;
-      }
-      article svg {
-        height: 36px;
-        width: 36px;
-        stroke: var(--blue);
-        fill: none;
-        stroke-width: 1.6;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      article a,
-      .textlink {
-        display: inline-block;
-        color: #244ce1;
-        font-size: 14px;
-        font-weight: bold;
-        margin-top: 20px;
-      }
-      article p {
-        font-size: 15px;
-      }
-      .split {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8%;
-        align-items: center;
+        gap: 6%;
+        margin: 28px 0;
       }
-      .chart {
-        padding: 30px;
-        border-radius: 16px;
-        border: 1px solid var(--line);
-        background: white;
+      .runinfo h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
       }
-      .chart .row {
-        margin: 20px 0 7px;
+      .runinfo p,
+      .actions {
         font-size: 14px;
       }
-      .chart i {
-        height: 13px;
-        background: #b6c5e6;
-        border-radius: 3px;
-        display: block;
+      .actions {
+        gap: 20px;
+        flex-wrap: wrap;
       }
-      .chart p {
-        font-size: 13px;
-        margin-top: 22px;
+      .actions label,
+      .actions button,
+      .copybar button {
+        font-weight: 660;
+      }
+      .actions label,
+      .copybar button {
+        color: #1646c7;
+      }
+      .actions .sub {
+        color: #4d607b;
+      }
+      #upload {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+      }
+      #error:not(:empty) {
+        margin: 15px 0;
+        color: #ab390c;
+      }
+      #results {
+        border-top: 1px solid var(--rule);
+      }
+      .chart {
+        display: flex;
+        gap: 4px;
+        margin: 24px 0 18px;
+      }
+      .chart i {
+        height: 42px;
+        border-radius: 3px;
+        background: var(--hot);
+      }
+      .chart i:nth-child(2) {
+        background: #8ab5ff;
+      }
+      .chart i:last-child {
+        background: #8e9cb4;
+      }
+      .legend {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 10px 20px;
+      }
+      .legend dt {
+        color: var(--dim);
+      }
+      .legend dd {
+        margin: 0;
+        font-weight: 720;
+        color: var(--ink);
+        grid-column: 1;
+        grid-row: var(--r);
+      }
+      .legend dt {
+        grid-column: 2;
+        grid-row: var(--r);
+      }
+      .fine {
+        font-size: 14px;
+      }
+      #start .meta,
+      #demo .meta {
+        display: none;
       }
       .terminal {
-        background: #101728;
-        color: #e7eeff;
-        border-radius: 14px;
-        padding: 20px;
         min-width: 0;
       }
       .terminal pre {
-        margin: 14px 0 0;
-        border-top: 1px solid #ffffff30;
-        border-radius: 0;
-        padding: 20px 0 0;
-        line-height: 2;
-        font-size: 13px;
-      }
-      .copybar button {
-        color: white;
-        border-color: #435070;
-        background: #253251;
-        padding: 7px 12px;
+        margin: 26px;
       }
       .terminal p {
-        font-size: 13px;
-        color: #c5d3ef;
-        margin-top: 18px;
+        padding: 0 26px;
+        margin: 0 0 25px;
+        font-size: 14px;
       }
-      label {
-        position: relative;
+      .copybar {
+        font-size: 14px;
+        font-weight: 650;
       }
-      input {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        opacity: 0;
-        cursor: pointer;
-      }
-      label:focus-within {
-        outline: 2px solid;
-      }
-      #error {
-        color: #9a3213;
+      .copybar button:hover {
+        color: #142046;
       }
       footer {
-        padding: 32px 0;
+        gap: 28px;
+        flex-wrap: wrap;
+        padding: 42px 0;
         font-size: 14px;
-        color: var(--muted);
+      }
+      footer .links {
         flex-wrap: wrap;
       }
-      @media (max-width: 1000px) {
-        nav .links {
-          gap: 15px;
+      @media (max-width: 1040px) {
+        .wrap,
+        nav,
+        footer {
+          width: 90%;
         }
-        nav .links a:nth-child(3) {
-          display: none;
+        .links {
+          gap: 21px;
         }
-        .integrations b {
-          font-size: 16px;
+        .hero {
+          min-height: 565px;
         }
-        .integrations small {
-          display: none;
+        .introBlock p {
+          max-width: 430px;
+          width: 93%;
+          font-size: 17px;
         }
-        .actions {
-          gap: 8px;
+        .platforms {
+          gap: 16px;
         }
-        .actions .btn {
-          padding: 13px;
+        .platforms small {
+          font-size: 13px;
         }
-        h1 {
-          font-size: 5.65vw;
+        .btn {
+          padding-inline: 17px;
         }
-        .cols {
-          gap: 10px;
-        }
-        article {
-          padding: 20px;
-        }
-        .split {
-          gap: 4%;
+        .sceneControls {
+          bottom: 6%;
         }
       }
-      @media (max-width: 800px) {
+      @media (max-width: 820px) {
         nav {
-          height: 68px;
-        }
-        nav .links {
-          display: none;
-        }
-        header,
-        .cols,
-        .split,
-        .runinfo {
-          grid-template-columns: 1fr;
-          gap: 24px;
-        }
-        header {
-          padding: 44px 0 8px;
-        }
-        h1 {
-          font-size: clamp(36px, 10.9vw, 68px);
-        }
-        .art {
-          max-width: 490px;
-          width: 100%;
-          margin: auto;
-        }
-        .integrations {
-          justify-content: center;
-          gap: 18px 30px;
-        }
-        .integrations b {
-          font-size: 15px;
-        }
-        .integrations svg {
-          width: 21px;
-        }
-        .track {
-          flex-direction: column;
-        }
-        .wire {
-          height: 21px;
-          width: 2px;
-        }
-        .node {
-          padding: 13px;
-        }
-        .viewer {
-          padding: 18px;
-        }
-        .bar {
-          flex-wrap: wrap;
-        }
-        .tabs button {
-          font-size: 12px;
-          padding: 10px;
-        }
-        #prompt {
-          font-size: 16px;
-        }
-        section {
-          padding: 48px 0;
+          height: 70px;
         }
         .brand {
           font-size: 21px;
+        }
+        nav .links {
+          display: none;
+          position: absolute;
+          top: 68px;
+          left: -5.6%;
+          right: -5.6%;
+          background: #f6f9fe;
+          padding: 28px 6%;
+          border-bottom: 1px solid var(--rule);
+          align-items: start;
+        }
+        nav.open .links {
+          display: flex;
+          flex-direction: column;
+        }
+        .menu {
+          display: block;
+          margin-left: 19px;
+        }
+        .menu svg {
+          width: 24px;
+          height: 24px;
+        }
+        .git {
+          margin-left: auto;
+        }
+        .git span {
+          display: none;
+        }
+        .git {
+          width: 40px;
+          padding: 0;
+        }
+        .hero {
+          flex-direction: column;
+          min-height: auto;
+        }
+        .introBlock {
+          width: 100%;
+          padding: 60px 0 0;
+        }
+        .introBlock p {
+          max-width: 500px;
+        }
+        .device {
+          width: min(113%, 655px);
+          position: relative;
+          top: auto;
+          right: auto;
+          transform: none;
+          margin: -4% 0 -3%;
+        }
+        .sceneControls {
+          right: 7%;
+          bottom: 9%;
+        }
+        .platforms {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 24px 0;
+          gap: 15px 28px;
+        }
+        .platforms small {
+          width: 100%;
+          text-align: center;
+        }
+        .platforms span {
+          font-size: 18px;
+        }
+        .split,
+        .runinfo {
+          display: block;
+        }
+        .split > div + div,
+        .runinfo > p {
+          margin-top: 32px;
+        }
+        .track {
+          display: grid;
+          gap: 16px;
+        }
+        .node strong {
+          font-size: 18px;
+        }
+        .wire {
+          margin: 0 0 0 5px;
+          width: 1px;
+          height: 20px;
+        }
+        .wire:after {
+          top: auto;
+          bottom: 0;
+          right: -2.5px;
+        }
+      }
+      @media (max-width: 540px) {
+        .wrap,
+        nav,
+        footer {
+          width: 89%;
+        }
+        .introBlock {
+          padding-top: 50px;
+        }
+        .introBlock p {
+          font-size: 16px;
+          line-height: 1.52;
+          margin: 20px 0 24px;
+          width: 100%;
+          max-width: 100%;
+        }
+        h1 {
+          font-size: 10.9vw;
+          font-weight: 690;
+        }
+        .heroActions {
+          gap: 10px;
+        }
+        .heroActions .btn {
+          font-size: 14px;
+          height: 47px;
+          padding: 0 16px;
+          gap: 7px;
+        }
+        .primary svg {
+          margin-left: 0;
+        }
+        .device {
+          margin: 0 0 -3%;
+        }
+        .sceneControls {
+          bottom: 6%;
+          right: 6%;
           gap: 6px;
         }
-        .brand svg {
+        .sceneControls button {
           width: 32px;
+          height: 32px;
         }
-        nav .btn {
-          padding: 8px 11px;
+        .platforms {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px 24px;
+          padding: 24px 14px 30px;
         }
-        .chart {
+        .platforms small {
+          grid-column: 1/-1;
+        }
+        .platforms span {
+          font-size: 17px;
+          justify-content: center;
+        }
+        .platforms span:last-child {
+          grid-column: 1/-1;
+        }
+        .intro {
+          font-size: 16px;
+          margin-bottom: 26px;
+        }
+        .tabs {
+          width: 100%;
+          gap: 0;
+        }
+        .tabs button {
+          padding: 9px;
+          flex: 1;
+          line-height: 1.45;
+          font-size: 14px;
+        }
+        #source {
+          font-size: 12px;
+        }
+        .bar,
+        .bottom,
+        .copybar {
           padding: 18px;
         }
-        .sub {
-          font-size: 11px;
+        #prompt {
+          font-size: 17px;
+          padding: 20px;
         }
-        .actions .btn {
-          font-size: 14px;
+        .track {
+          padding: 0 20px 24px;
         }
         .terminal pre {
           font-size: 12px;
+          margin: 18px;
         }
-        .links {
-          flex-wrap: wrap;
-          gap: 12px;
+        .terminal p {
+          padding: 0 18px 18px;
+          margin: 0;
+        }
+        .actions {
+          gap: 16px;
+        }
+        .actions .sub {
+          width: 100%;
+        }
+        footer .links {
+          gap: 12px 22px;
         }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .flow {
-          animation: none;
+      @media (max-width: 370px) {
+        .heroActions .btn {
+          padding-inline: 10px;
+          font-size: 13px;
         }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+        .wire:after {
+          animation: flow 2.8s ease-in-out infinite;
+        }
+        @keyframes flow {
+          0% {
+            opacity: 0;
+            left: 0;
+          }
+          30%,
+          70% {
+            opacity: 1;
+          }
+          100% {
+            opacity: 0;
+            left: 100%;
+          }
+        }
+      }
+
+      #layers {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        font-weight: 670;
+        letter-spacing: -0.02em;
+        font-size: clamp(13px, 1.4vw, 21px);
+      }
+      #layers span {
+        position: absolute;
+        right: 78%;
+        background: var(--bg);
+        padding: 0 4px;
+      }
+      #layers span:nth-child(1) {
+        top: 24%;
+      }
+      #layers span:nth-child(2) {
+        top: 46%;
+        color: var(--hot);
+      }
+      #layers span:nth-child(3) {
+        top: 68%;
+      }
+      #layers span:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        width: 6vw;
+        max-width: 110px;
+        height: 1px;
+        background: linear-gradient(90deg, #556581, #2259ed);
+      }
+      @media (min-width: 821px) {
+        #layers span {
+          right: 74%;
+        }
+        .introBlock p {
+          max-width: min(83%, 480px);
+        }
+        .hero .introBlock {
+          transition: opacity 0.2s;
+        }
+        .hero:has(#expand[aria-pressed="true"]) .introBlock {
+          max-width: 53%;
+        }
+      }
+      @media (max-width: 820px) {
+        #layers span:after {
+          width: 12vw;
+        }
+        .device {
+          margin-top: 0;
+        }
+        .sceneControls {
+          bottom: 6%;
+        }
+      }
+      @media (min-width: 821px) and (max-width: 960px) {
+        h1 {
+          font-size: 5.7vw;
+        }
+        .introBlock p {
+          width: 88%;
+        }
+        .heroActions .btn {
+          font-size: 14px;
+        }
+      }
+      @media (min-width: 821px) and (max-width: 1150px) {
+        #layers span {
+          right: 72%;
+        }
+        .sceneControls {
+          bottom: 7%;
+        }
+      }
+      @media (max-width: 540px) {
+        .platforms {
+          grid-template-columns: repeat(6, 1fr);
+          padding: 22px 2px 28px;
+          column-gap: 8px;
+        }
+        .platforms span {
+          grid-column: span 2;
+          font-size: 15px;
+          gap: 6px;
+        }
+        .platforms span:nth-last-child(2) {
+          grid-column: 2 / span 2;
+        }
+        .platforms span:last-child {
+          grid-column: 4 / span 2;
+        }
+      }
+      @media (max-width: 370px) {
+        .platforms span {
+          font-size: 13px;
+        }
+      }
+      body:has(#pause[aria-pressed="true"]) .wire:after {
+        animation-play-state: paused;
       }
     </style>
+    <!-- Manrope via Fontsource 5.3.2. Icons via Simple Icons 13.21.0, CC0.
+Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
   </head>
   <body>
-    <nav>
-      <a href="#" class="brand"
-        ><svg viewBox="0 0 36 36" aria-hidden="true">
-          <rect width="36" height="36" rx="10" fill="#224ef5" />
+    <a class="skip" href="#features">Skip to how it works</a>
+    <nav aria-label="Main">
+      <a class="brand" href="#"
+        ><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
           <path
-            d="M6 25h5c9 0 5-15 14-15h5M6 10h5c9 0 5 15 14 15h5"
+            d="M5 67H24L55 22H94L82 40H64L33 85H5Z M8 50L27 22H46L27 50Z M45 85L70 49H96L84 67H79L66 85Z"
+          />
+        </svg>
+        SmartRoute</a
+      >
+      <div class="links" id="links">
+        <a href="#features">How it works</a><a href="#demo">Demo</a><a href="#results">Benchmarks</a
+        ><a href="https://github.com/vaibhav-space/SmartRoute/blob/main/GATEWAY.md"
+          >Docs
+          <svg
+            viewBox="0 0 24 24"
             fill="none"
-            stroke="white"
-            stroke-width="3.4"
-          /></svg
-        >SmartRoute</a
-      >
-      <div class="links">
-        <a href="#demo">Demo</a><a href="#features">Features</a><a href="#results">Evaluation</a
-        ><a href="https://github.com/vaibhav-space/SmartRoute/blob/main/GATEWAY.md">Docs ↗</a>
-      </div>
-      <a class="btn" href="https://github.com/vaibhav-space/SmartRoute"
-        ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path
-            d="M12 .4a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.22v3.3c0 .32.21.7.83.58A12 12 0 0 0 12 .4"
-          /></svg
-        >GitHub ↗</a
-      >
-    </nav>
-    <div class="rule">
-      <header>
-        <div>
-          <a class="badge" href="https://github.com/vaibhav-space/SmartRoute/releases"
-            ><i></i>Open-source LLM gateway ↗</a
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            stroke-width="1.9"
+            aria-hidden="true"
           >
-          <h1>One gateway.<br /><span>Verified answers.</span></h1>
+            <path d="M5 19L19 5M6 5H19V18" /></svg
+        ></a>
+      </div>
+      <a class="btn git" href="https://github.com/vaibhav-space/SmartRoute" aria-label="View on GitHub"
+        ><svg
+          aria-hidden="true"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+          />
+        </svg>
+        <span>View on GitHub</span></a
+      >
+      <button aria-expanded="false" aria-controls="links" class="menu" aria-label="Navigation menu">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          stroke-width="1.9"
+          aria-hidden="true"
+        >
+          <path d="M3 7H21M3 17H21" />
+        </svg>
+      </button>
+    </nav>
+    <header id="home">
+      <div class="wrap hero">
+        <div class="introBlock">
+          <h1>Route smarter.<br />Verify answers<span>.</span></h1>
           <p>
-            Route requests across local and hosted AI models. Check each answer, retry when needed, and track
-            estimated spend per attempt.
+            SmartRoute is an open-source LLM gateway that selects a model, checks its answer against your
+            rules, and retries within budget.
           </p>
-          <div class="actions">
-            <a class="btn primary" href="#start">Get started <span aria-hidden="true">→</span></a
+          <div class="heroActions">
+            <a href="#start" class="btn primary"
+              >Get started
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.9"
+                aria-hidden="true"
+              >
+                <path d="M3 12H21M14 5l7 7-7 7" /></svg></a
             ><a href="#demo" class="btn"
-              ><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
-                <path
-                  d="M3 2L14 8 3 14Z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linejoin="round"
-                /></svg
-              >Explore demo</a
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.9"
+                aria-hidden="true"
+              >
+                <path d="M6 4L20 12L6 20Z" />
+              </svg>
+              See it in action</a
             >
           </div>
-          <div class="sub">TypeScript · Node.js · Zero runtime dependencies</div>
         </div>
-        <svg
-          class="art"
-          viewBox="0 0 620 470"
-          role="img"
-          aria-label="SmartRoute routes requests through model selection, verification and budget controls"
+        <figure
+          class="device"
+          aria-label="A rotating three-dimensional cutaway of the gateway with signals flowing between its layers"
         >
-          <defs>
-            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-              <circle cx="8" cy="8" r="1" fill="#bbc5de" />
-            </pattern>
-            <radialGradient id="fade">
-              <stop offset=".55" stop-color="white" />
-              <stop offset="1" stop-color="black" />
-            </radialGradient>
-            <mask id="edge"><ellipse cx="310" cy="235" rx="350" ry="260" fill="url(#fade)" /></mask>
-            <linearGradient id="blue" x2=".8" y2=".9">
-              <stop stop-color="#648cff" />
-              <stop offset=".52" stop-color="#315dfb" />
-              <stop offset="1" stop-color="#1535dc" />
-            </linearGradient>
-            <linearGradient id="metal">
-              <stop stop-color="#d1dcfb" />
-              <stop offset=".48" stop-color="#eef3ff" />
-              <stop offset=".52" stop-color="#acbee9" />
-              <stop offset="1" stop-color="#e0e8ff" />
-            </linearGradient>
-            <linearGradient id="glass" x2="1" y2=".4">
-              <stop stop-color="#fff" />
-              <stop offset="1" stop-color="#e4ecff" />
-            </linearGradient>
-            <filter id="blur" x="-40%" y="-50%" width="180%" height="220%">
-              <feGaussianBlur stdDeviation="13" />
-            </filter>
-            <path
-              id="tile"
-              d="M-151 -9L-17 -82Q0 -91 17 -82L151 -9Q169 0 151 9L17 82Q0 91 -17 82L-151 9Q-169 0 -151 -9Z"
-            />
-            <path id="side" d="M-160 0V20Q-160 25 -151 29L-17 102Q0 111 17 102L151 29Q160 25 160 20V0Z" />
-            <g id="plate" stroke="#8199db">
-              <use href="#side" fill="url(#metal)" />
-              <use href="#tile" fill="url(#glass)" />
-              <use href="#tile" transform="scale(.9)" fill="none" stroke="#c2d0f5" />
-              <path d="M-131 29l14 7m8 5 7 4" stroke="#3257fc" stroke-width="4" stroke-linecap="round" />
-              <path d="M104 44l36 -20" stroke="#6581c7" stroke-width="3" />
-            </g>
-            <g id="port">
-              <circle r="10" fill="#eef3ff" stroke="#bccaf8" />
-              <circle r="4" fill="#224ef5" />
-            </g>
-            <g id="rails">
-              <path
-                d="M42 103L122 146V178L220 232M12 215L88 256L135 230L198 265M62 366L173 306L220 330M558 90L466 140V173L400 210M607 224L516 274L474 251L413 285M566 365L488 323L450 344L390 311"
-              />
-            </g>
-          </defs>
-          <rect width="620" height="470" mask="url(#edge)" fill="url(#dots)" />
-          <g class="rail">
-            <use href="#rails" />
-            <path
-              d="M91 405L184 355L257 395L294 375M511 54L409 110L345 75L322 88M36 280L93 311L138 286M589 158L517 198L495 186M144 84L205 118L236 101"
-            />
-          </g>
-          <use class="flow" href="#rails" />
-          <use href="#port" x="42" y="103" />
-          <use href="#port" x="12" y="215" />
-          <use href="#port" x="62" y="366" />
-          <use href="#port" x="558" y="90" />
-          <use href="#port" x="607" y="224" />
-          <use href="#port" x="566" y="365" />
-          <g transform="translate(310 230)">
-            <use href="#tile" y="113" fill="#91aaf5" filter="url(#blur)" opacity=".5" />
-            <use href="#plate" y="77" />
-            <use href="#tile" y="56" fill="#3355c0" opacity=".32" filter="url(#blur)" />
-            <use href="#plate" y="12" />
-            <use href="#tile" y="-16" fill="#2448ec" opacity=".46" filter="url(#blur)" />
-            <g transform="translate(0 -61)">
-              <use href="#side" fill="#142cbb" stroke="#132aae" />
-              <use href="#tile" fill="url(#blue)" stroke="#305aff" stroke-width="2" />
-              <use href="#tile" transform="scale(.93)" fill="none" stroke="#92baff" stroke-width="1" />
-              <path d="M-127 31l18 10m10 5 6 3" stroke-width="4" stroke-linecap="round" stroke="#a4eaff" />
-              <path d="M65 65l73 -40" stroke="#617bff" stroke-width="2" stroke-dasharray="3 4" />
-              <g transform="matrix(1 .54 -1 .54 0 0)" fill="none" stroke="white" stroke-width="12">
-                <path d="M-52 28H-33C0 28 0 -28 33 -28H52M-52 -28H-33C0 -28 0 28 33 28H52" />
-              </g>
-            </g>
-          </g>
-          <g font-family="ui-monospace,monospace" font-size="12" fill="#344774" letter-spacing="1">
-            <text x="30" y="80">REQUEST</text>
-            <text x="524" y="67">LOCAL</text>
-            <text x="499" y="395">HOSTED</text>
-          </g>
-        </svg>
-      </header>
-    </div>
-    <div class="wrap integrations">
-      <small>Works with</small>
-      <b
-        ><svg viewBox="0 0 24 24"><path d="M8 5L1 12 8 19M16 5L23 12 16 19M14 3L10 21" /></svg>OpenAI SDK</b
-      >
-      <b
-        ><svg viewBox="0 0 24 24">
-          <path
-            d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0"
+          <canvas width="800" height="680" aria-hidden="true"></canvas>
+          <figcaption id="layers" hidden>
+            <span>Route</span><span>Verify</span><span>Return</span>
+          </figcaption>
+          <div class="sceneControls">
+            <button
+              type="button"
+              aria-controls="layers"
+              id="expand"
+              aria-pressed="false"
+              title="Separate layers"
+              aria-label="Separate layers"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.9"
+                aria-hidden="true"
+              >
+                <path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="pause"
+              aria-pressed="false"
+              title="Pause animation"
+              aria-label="Pause animation"
+            >
+              <span class="playIcon"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.9"
+                  aria-hidden="true"
+                >
+                  <path d="M6 4L20 12L6 20Z" /></svg></span
+              ><span class="pauseIcon"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.9"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5V19M16 5V19" /></svg
+              ></span>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </header>
+    <div class="band">
+      <div class="wrap platforms">
+        <small>Works with</small
+        ><span
+          ><svg
+            aria-hidden="true"
             fill="currentColor"
-            stroke="none"
-          /></svg
-        >Gemini</b
-      >
-      <b
-        ><svg viewBox="0 0 24 24">
-          <path
-            d="M5 12Q2 8 4 2Q8 3 8 8Q12 6 16 8Q16 3 20 2Q22 8 19 12Q23 22 12 22Q1 22 5 12ZM8 14v1m8-1v1m-6 3h4"
-          /></svg
-        >Ollama</b
-      >
-      <b
-        ><svg viewBox="0 0 24 24">
-          <path d="M2 11L11 2Q16 -1 18 5L7 16M7 20L19 8Q23 7 22 12L13 21 15 23M4 15L13 6" /></svg
-        >MCP</b
-      >
-      <b
-        ><svg viewBox="0 0 24 24">
-          <ellipse cx="12" cy="5" rx="9" ry="3" />
-          <path d="M3 5V19C3 23 21 23 21 19V5M3 12C3 16 21 16 21 12" /></svg
-        >SQLite</b
-      >
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"
+            />
+          </svg>
+          OpenAI API</span
+        ><span class="gem"
+          ><svg
+            aria-hidden="true"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"
+            />
+          </svg>
+          Gemini</span
+        ><span
+          ><svg
+            aria-hidden="true"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"
+            />
+          </svg>
+          Ollama</span
+        ><span
+          ><svg
+            aria-hidden="true"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"
+            />
+          </svg>
+          Node.js</span
+        ><span
+          ><svg
+            aria-hidden="true"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"
+            />
+          </svg>
+          TypeScript</span
+        >
+      </div>
     </div>
     <main>
+      <section class="wrap split" id="features">
+        <div>
+          <h2>Which model should answer?</h2>
+          <p>
+            A lookup and a refund calculation can land in the same chat. With adaptive routing enabled,
+            SmartRoute can send the harder question straight to the stronger model.
+          </p>
+          <a class="inline" href="https://github.com/vaibhav-space/SmartRoute/blob/main/GATEWAY.md"
+            >Read the gateway guide
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <path d="M5 19L19 5M6 5H19V18" /></svg
+          ></a>
+        </div>
+        <div>
+          <div class="feature">
+            <button aria-expanded="true" aria-controls="f1">Choose the first model</button>
+            <p id="f1">
+              Rank models by capability. SmartRoute filters for budget and availability, then considers
+              difficulty, past outcomes and the cost of a second call.
+            </p>
+          </div>
+          <div class="feature">
+            <button aria-expanded="false" aria-controls="f2">Keep the context that matters</button>
+            <p id="f2" hidden>
+              Evidence mode follows links between earlier messages. When the history is risky or
+              ambiguous, the gateway can keep the whole conversation.
+            </p>
+          </div>
+          <div class="feature">
+            <button aria-expanded="false" aria-controls="f3">Verify before returning</button>
+            <p id="f3" hidden>
+              Your application defines what passes. A failed check can trigger a second model. If neither
+              answer passes, SmartRoute withholds the result.
+            </p>
+          </div>
+          <div class="feature">
+            <button aria-expanded="false" aria-controls="f4">Limit spend across clients</button>
+            <p id="f4" hidden>
+              Reserve each call against a client budget. Share a ledger across gateways and trace the
+              cost of each attempt in the request receipt.
+            </p>
+          </div>
+        </div>
+      </section>
       <div class="rule">
         <section class="wrap" id="demo">
-          <div class="meta">Interactive demo</div>
           <h2>Follow a real request.</h2>
           <p class="intro">
-            Explore three recorded Gemini requests. See where a retry worked, where it was unnecessary, and
-            why the gateway withheld a wrong answer.
+            Explore three recorded Gemini requests. See where a retry worked, where it was unnecessary,
+            and why the gateway withheld a wrong answer.
           </p>
           <div class="row">
             <div class="tabs" id="tabs"></div>
@@ -859,107 +1458,85 @@
               <p id="cost"></p>
             </div>
             <p>
-              Each task has a known JSON answer. The gateway compares both fields, retries once if needed, and
-              withholds any answer that fails the check. These examples illustrate behavior on selected
-              inputs.
+              Each task has a known JSON answer. The gateway compares both fields, retries once if
+              needed, and withholds any answer that fails the check. These examples illustrate behavior
+              on selected inputs.
             </p>
           </div>
           <div class="actions">
             <label>Import run.local.json<input type="file" id="upload" accept=".json" /></label
-            ><button id="reset">Restore recording</button><span class="sub">Files stay in this browser.</span>
+            ><button id="reset">Restore recording</button
+            ><span class="sub">Files stay in this browser.</span>
           </div>
           <p role="alert" id="error"></p>
         </section>
       </div>
-      <div class="tint">
-        <section class="wrap" id="features">
-          <div class="meta">Gateway features</div>
-          <h2>Control what reaches your app.</h2>
-          <div class="cols">
-            <article>
-              <svg viewBox="0 0 32 32">
-                <path d="M16 2L28 7V14Q28 24 16 30Q4 24 4 14V7ZM10 15L14 19 22 11" />
-              </svg>
-              <h3>Check before delivery</h3>
-              <p>
-                Supply a check for buffered answers. Reject invalid output and retry on another eligible model
-                before your app acts on it.
-              </p>
-              <a
-                href="https://github.com/vaibhav-space/SmartRoute/blob/main/GATEWAY.md#validate-answers-before-returning-them"
-                >Explore checks ↗</a
-              >
-            </article>
-            <article>
-              <svg viewBox="0 0 32 32">
-                <ellipse cx="12" cy="8" rx="10" ry="5" />
-                <path d="M2 8V22Q2 27 11 27M2 15Q4 20 13 20M22 8V12" />
-                <circle cx="22" cy="22" r="8" />
-                <path d="M19 22H25M22 19V25" />
-              </svg>
-              <h3>Share a spending limit</h3>
-              <p>
-                Reserve estimated costs across gateway replicas before dispatch. Track retries and missing
-                usage in a shared SQLite ledger.
-              </p>
-              <a href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md#share-a-budget"
-                >Set a budget ↗</a
-              >
-            </article>
-            <article>
-              <svg viewBox="0 0 32 32"><path d="M3 27L11 18 18 21 29 6M19 6H29V16M3 11L7 7 11 11" /></svg>
-              <h3>Learn from outcomes</h3>
-              <p>
-                Rate completed requests using application results. Preview how those scores would change
-                routing before activating them.
-              </p>
-              <a
-                href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md#learn-from-application-checks"
-                >Try shadow mode ↗</a
-              >
-            </article>
-          </div>
-        </section>
-      </div>
       <section class="wrap split" id="results">
         <div>
-          <div class="meta">Recorded SQL evaluation</div>
-          <h2>What did verification cost?</h2>
+          <h2>What got through?</h2>
           <p>
-            On 18 questions about this repository, the verified route got 16 right, missed one and withheld
-            one. It cost 39% less than always using 3.5 Flash-Lite. Always using 3.1 was cheaper, and both
-            single models were faster.
+            We sent 40 synthetic support requests to real Gemini models. The app checked every response
+            against a known JSON answer. Four requests needed a second model to pass.
           </p>
-          <a class="textlink" href="https://github.com/vaibhav-space/SmartRoute/blob/main/SQL_REPLAY.md"
-            >Read the method and failure cases ↗</a
-          >
+          <a
+            class="inline"
+            href="https://github.com/vaibhav-space/SmartRoute/tree/main/experiments/launch"
+            >Inspect the benchmark
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <path d="M5 19L19 5M6 5H19V18" /></svg
+          ></a>
         </div>
-        <div class="chart">
-          <small>Estimated total spend · USD</small>
-          <div class="row"><b>Gemini 3.1 Flash-Lite</b><span>$0.001817</span></div>
-          <i style="width: 49.34%"></i>
-          <div class="row"><b>SmartRoute verified</b><span>$0.002251</span></div>
-          <i style="width: 61.12%; background: var(--blue)"></i>
-          <div class="row"><b>Gemini 3.5 Flash-Lite</b><span>$0.003683</span></div>
-          <i style="width: 100%"></i>
-          <p>
-            36 recorded responses. Estimates include rejected attempts. Results depend on the workload and the
-            quality of the check.
+        <div>
+          <h3>32 of 40 answers verified</h3>
+          <div aria-hidden="true" class="chart">
+            <i style="width: 70%"></i><i style="width: 10%"></i><i style="width: 20%"></i>
+          </div>
+          <dl class="legend">
+            <dt style="--r: 1">Passed on the first attempt</dt>
+            <dd style="--r: 1">28</dd>
+            <dt style="--r: 2">Recovered through fallback</dt>
+            <dd style="--r: 2">4</dd>
+            <dt style="--r: 3">Withheld</dt>
+            <dd style="--r: 3">8</dd>
+          </dl>
+          <p class="fine">
+            Seven requests failed the checks. One hit a provider outage. Results depend on your workload
+            and verifier.
           </p>
+          <a class="inline" href="https://github.com/vaibhav-space/SmartRoute/blob/main/SQL_REPLAY.md"
+            >Compare SQL costs and accuracy
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <path d="M5 19L19 5M6 5H19V18" /></svg
+          ></a>
         </div>
       </section>
       <div class="tint rule">
         <section class="wrap split" id="start">
           <div>
-            <div class="meta">Quickstart</div>
             <h2>Run it locally.</h2>
             <p>
               Use Node.js 22.13+ to replay 30 recorded Gemini answers across two gateways. No API key
               required. After installation, the replay runs offline.
             </p>
             <a class="textlink" href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md"
-              >Connect your models ↗</a
-            >
+              >Connect your models
+            </a>
           </div>
           <div class="terminal">
             <div class="copybar">Terminal<button id="copy">Copy commands</button></div>
@@ -970,8 +1547,9 @@ npm ci
 npm run fleet</pre
             >
             <p>
-              For a fresh recording, set GEMINI_API_KEY in your shell and run <code>npm run live</code>. This
-              sends up to six paid attempts. Import run.local.json in the demo above.
+              For a fresh recording, set <code>GEMINI_API_KEY</code> in your shell and run
+              <code>npm run live</code>. This sends up to six paid attempts. Import run.local.json in the
+              demo above.
             </p>
           </div>
         </section>
@@ -980,9 +1558,9 @@ npm run fleet</pre
     <footer>
       <b>SmartRoute</b>
       <div class="links">
-        <a href="https://github.com/vaibhav-space/SmartRoute/releases">Releases ↗</a
-        ><a href="https://github.com/vaibhav-space/SmartRoute/blob/main/LICENSE">MIT license ↗</a
-        ><a href="https://github.com/vaibhav-space/SmartRoute">GitHub ↗</a>
+        <a href="https://github.com/vaibhav-space/SmartRoute/releases">Releases </a
+        ><a href="https://github.com/vaibhav-space/SmartRoute/blob/main/LICENSE">MIT license </a
+        ><a href="https://github.com/vaibhav-space/SmartRoute">GitHub </a>
       </div>
     </footer>
     <script>
@@ -1174,7 +1752,9 @@ npm run fleet</pre
           "Expected " +
           JSON.stringify(expected) +
           ". " +
-          (answer ? "The returned object matched exactly." : "No answer was returned to the application.");
+          (answer
+            ? "The returned object matched exactly."
+            : "No answer was returned to the application.");
         $("receipt").textContent = JSON.stringify(data.runs[index], null, 2);
       }
       function load(data) {
@@ -1266,6 +1846,499 @@ npm run fleet</pre
         }
         e.target.value = "";
       };
+    </script>
+    <script>
+      (() => {
+        const nav = document.querySelector("nav"),
+          menu = nav.querySelector(".menu");
+        function toggle(open) {
+          nav.classList.toggle("open", open);
+          menu.setAttribute("aria-expanded", open);
+        }
+        menu.onclick = () => {
+          toggle(!nav.classList.contains("open"));
+          if (nav.classList.contains("open")) nav.querySelector(".links a").focus();
+        };
+        nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && nav.classList.contains("open")) {
+            toggle(false);
+            menu.focus();
+          }
+        });
+        document.querySelectorAll(".feature button").forEach(
+          (b) =>
+            (b.onclick = () => {
+              const content = $(b.getAttribute("aria-controls"));
+              b.setAttribute("aria-expanded", content.hidden);
+              content.hidden = !content.hidden;
+            }),
+        );
+        const canvas = document.querySelector("canvas"),
+          ctx = canvas.getContext("2d"),
+          PI = Math.PI;
+        if (!ctx) return;
+        const media = matchMedia("(prefers-reduced-motion: reduce)");
+        let paused = media.matches,
+          visible = true,
+          open = false,
+          amount = 0,
+          clock = 0,
+          angle = 0,
+          tilt = 0,
+          aim = 0,
+          pitch = 0,
+          last,
+          frame;
+        const glyph = new Path2D(
+          "M5 67H24L55 22H94L82 40H64L33 85H5Z M8 50L27 22H46L27 50Z M45 85L70 49H96L84 67H79L66 85Z",
+        );
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const stops = (g, colors) => {
+          colors.forEach((c, i) =>
+            Array.isArray(c) ? g.addColorStop(c[0], c[1]) : g.addColorStop(i / (colors.length - 1), c),
+          );
+          return g;
+        };
+        const linear = (x, y, X, Y, ...colors) => stops(ctx.createLinearGradient(x, y, X, Y), colors);
+        function round(x, y, w, h, r) {
+          const p = new Path2D();
+          p.roundRect(x, y, w, h, r);
+          return p;
+        }
+        function circle(x, y, r) {
+          const p = new Path2D();
+          p.arc(x, y, r, 0, 2 * PI);
+          return p;
+        }
+        function fill(p, c) {
+          ctx.fillStyle = c;
+          ctx.fill(p);
+        }
+        function line(p, c, width = 1) {
+          ctx.lineWidth = width;
+          ctx.strokeStyle = c;
+          ctx.stroke(p);
+        }
+        function glow(x, y, w, h, color) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(w, h);
+          fill(
+            circle(0, 0, 1),
+            stops(ctx.createRadialGradient(0, 0, 0, 0, 0, 1), [color, color.slice(0, 7) + "00"]),
+          );
+          ctx.restore();
+        }
+        let scale = 1,
+          ax,
+          ay,
+          bx,
+          by;
+        function project(x, y, z) {
+          return [417 + x * ax + y * bx, 450 + x * ay + y * by - z];
+        }
+        function plane(z, fn) {
+          ctx.save();
+          ctx.transform(ax, ay, bx, by, 417, 450 - z);
+          fn();
+          ctx.restore();
+        }
+        const square = (d, r = 30) => round(-d, -d, d * 2, d * 2, r);
+        function drawPath(points) {
+          const p = new Path2D();
+          points.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y)));
+          return p;
+        }
+        function trace(points, power, phase) {
+          const p = drawPath(points);
+          line(p, "#f6fbff", 3.6);
+          line(p, power ? "#729bf8" : "#adc9ed", power ? 1.6 : 1);
+          if (power) {
+            const length = points
+              .slice(1)
+              .reduce((n, [x, y], j) => n + Math.hypot(x - points[j][0], y - points[j][1]), 0);
+            const position = ((phase + clock * 0.00023) % 1) * length;
+            let travel = position;
+            for (let i = 1; i < points.length; i++) {
+              const [x, y] = points[i - 1],
+                [X, Y] = points[i],
+                s = Math.hypot(X - x, Y - y);
+              if (travel <= s) {
+                const u = travel / s,
+                  px = x + (X - x) * u,
+                  py = y + (Y - y) * u;
+                glow(px, py, 34, 22, "#1a6bffab");
+                fill(circle(px, py, 2.5), "#144bff");
+                break;
+              }
+              travel -= s;
+            }
+            ctx.save();
+            ctx.setLineDash([54, length]);
+            ctx.lineDashOffset = 54 - position;
+            ctx.shadowColor = "#286fff";
+            ctx.shadowBlur = 12 * scale;
+            line(p, "#276bff", 2.2);
+            ctx.restore();
+          }
+        }
+        function ground() {
+          glow(456, 378, 422, 302, "#94caff68");
+          plane(-24, () => {
+            for (let n = -18; n <= 18; n++) {
+              line(
+                drawPath([
+                  [-850, n * 40],
+                  [850, n * 40],
+                ]),
+                "#679ce621",
+                0.9,
+              );
+              line(
+                drawPath([
+                  [n * 40, -850],
+                  [n * 40, 850],
+                ]),
+                "#679ce621",
+                0.9,
+              );
+              for (let m = -16; m <= 16; m++) fill(circle(n * 40, m * 40, 1.15), "#7ba4ed62");
+            }
+          });
+          for (let side = 0; side < 4; side++) {
+            for (let k = -5; k <= 5; k++) {
+              const y = k * 17,
+                split = (k < 0 ? -1 : 1) * (45 + Math.abs(k) * 6);
+              const points = [
+                [120, y],
+                [222 + Math.abs(k) * 8, y],
+                [222 + Math.abs(k) * 8 + Math.abs(split), y + split],
+                [490, y + split],
+                [590, y + split + 100 * Math.sign(split)],
+                [870, y + split + 100 * Math.sign(split)],
+              ];
+              const path = points.map(([x, y]) =>
+                project(
+                  ...[
+                    [x, y],
+                    [y, -x],
+                    [-x, y],
+                    [y, x],
+                  ][side],
+                  -7,
+                ),
+              );
+              if (side > 1) path.reverse();
+              trace(
+                path,
+                k === [-1, 2, 1, -3][side] || (k === 4 && side === 0),
+                (side * 0.31 + (k + 5) * 0.075) % 1,
+              );
+              if ((side + k) % 3 === 0) {
+                const [x, Y] = path[side > 1 ? 3 : 2];
+                fill(circle(x, Y, 4), "#ffffff");
+                line(circle(x, Y, 3), "#9bbbed", 1.2);
+              }
+            }
+          }
+          glow(420, 446, 320, 184, "#3960ae96");
+        }
+        const steel = [
+          "#759bd2",
+          "#faffff",
+          "#9bc6ff",
+          "#ffffff",
+          "#73a5f1",
+          "#d4eeff",
+          "#ffffff",
+          "#75a4e1",
+          "#faffff",
+        ];
+        const glint = [
+          "#6b9ce3",
+          "#ffffff",
+          "#f9ffff",
+          "#ffffff",
+          "#ffffff",
+          "#5a94f0",
+          "#ffffff",
+          "#ffffff",
+          "#6693db",
+        ];
+        function slab(z, d, h, material, top, r = 30) {
+          const wall = linear(417 - d * 1.4, 0, 417 + d * 1.4, 0, ...material);
+          const rim = linear(417 - d * 1.4, 0, 417 + d * 1.4, 0, ...glint);
+          const p = square(d, r);
+          function face(zz, action) {
+            plane(zz, () => action(p));
+          }
+          face(z, (p) => line(p, "#6794da95", 4));
+          ctx.save();
+          if (material === steel) ctx.globalAlpha = 0.085;
+          for (let i = 0; i < h; i += 1) face(z + i, (p) => fill(p, wall));
+          ctx.restore();
+          face(z + h - 1, (p) => line(p, rim, 2));
+          face(z + h, (p) => fill(p, top));
+          face(z + h, (p) => line(p, rim, 1.6));
+        }
+        function edge(z, dir, draw) {
+          const [x, y] = project(dir ? 177 : 0, dir ? 0 : 177, z);
+          ctx.save();
+          ctx.transform(dir ? -bx : ax, dir ? -by : ay, 0, 1, x, y);
+          draw();
+          ctx.restore();
+        }
+        function stack() {
+          const breath = Math.sin(clock * 0.0016),
+            gap = amount * 90;
+          const z = 8 - gap * 0.7,
+            core = 89 + gap * 0.1,
+            cap = 167 + gap + breath * 5;
+          const ice = ["#97c4ff", "#ffffff", "#609efa", "#c1e4ff", "#ffffff"];
+          const face = () => linear(-185, -180, 144, 192, ...ice);
+          slab(z, 181, 24, steel, face());
+          for (let j = 0; j < 5; j++) slab(z + 26 + j * 6, 177, 3, steel, "#deecff88");
+          slab(z + 56, 179, 7, steel, face());
+          plane(z + 64, () => {
+            line(square(161), "#ffffff", 1.2);
+            for (let i = -13; i <= 13; i++)
+              for (const side of [-1, 1]) {
+                fill(round(i * 10, side * 154 - 7, 4, 14, 1), "#397ff7");
+                fill(round(side * 154 - 7, i * 10, 14, 4, 1), "#397ff7");
+              }
+          });
+          glow(435, 370, 305, 161, "#126aff88");
+          const cobalt = [
+            "#1152fd",
+            "#7eddff",
+            "#165aff",
+            "#0034f1",
+            "#4ec4ff",
+            "#043eff",
+            "#0574ff",
+            "#7adfff",
+            "#114aff",
+          ];
+          slab(core, 163, 31, cobalt, "#105fff", 26);
+          plane(core + 32, () => {
+            ctx.shadowColor = "#004dff";
+            ctx.shadowBlur = 24 * scale;
+            line(square(155, 21), "#abffff", 6);
+            ctx.shadowBlur = 8 * scale;
+            line(square(132, 18), "#edffff", 3);
+            fill(square(126, 14), "#51baff");
+          });
+          for (let j = 0; j < 4; j++)
+            plane(core + j * 7 + 2, () => line(square(163, 26), "#dbffff99", 1));
+          plane(core + 16, () => {
+            ctx.shadowColor = "#087fff";
+            ctx.shadowBlur = 22 * scale;
+            line(square(164, 25), "#2ccfff", 4);
+          });
+          for (const side of [-1, 1])
+            for (let j = -4; j <= 4; j++) {
+              const [x, y] = project(side > 0 ? 141 : j * 24, side > 0 ? j * 24 : 141, core + 32);
+              const height = cap - core - 31;
+              fill(
+                round(x - 2, y - height, 4, height, 1),
+                linear(x, y - height, x, y, "#417deb", "#71c4ff", "#efffff"),
+              );
+            }
+          slab(cap - 14, 164, 12, steel, face());
+          slab(cap, 177, 38, steel, face());
+          for (let side = 0; side < 2; side++)
+            edge(cap + 24, side, () => {
+              for (let i = -13; i <= 13; i++) {
+                if (i < -6 && !side) continue;
+                const x = i * 10;
+                fill(round(x, -3, 4.5, 17, 2), "#4477c432");
+                line(
+                  drawPath([
+                    [x + 4, -1],
+                    [x + 4, 12],
+                  ]),
+                  "#ffffffbf",
+                  1,
+                );
+              }
+              if (!side)
+                for (let i = 0; i < 3; i++) {
+                  ctx.shadowColor = "#0062ff";
+                  ctx.shadowBlur = 9 * scale;
+                  fill(round(-136 + i * 16, 2, 9, 4, 2), i === 2 ? "#ffffff" : "#0759ff");
+                }
+            });
+          const top = cap + 39;
+          plane(top, () => {
+            fill(
+              square(175, 30),
+              linear(
+                -165,
+                -176,
+                186,
+                150,
+                "#ffffff85",
+                "#adcbffa0",
+                "#ffffffad",
+                "#b6dcff52",
+                "#faffff",
+              ),
+            );
+            line(square(174, 29), "#ffffff", 1);
+            line(square(164, 23), "#71a3fa80", 2);
+            line(square(162, 22), "#ffffff", 1);
+            fill(
+              square(159, 21),
+              linear(
+                -170,
+                -120,
+                155,
+                176,
+                "#b6cff375",
+                "#ffffffae",
+                [0.43, "#ffffff87"],
+                [0.435, "#dcefff25"],
+                "#a6caff8f",
+                "#ffffff",
+              ),
+            );
+            for (let i = -147; i <= 147; i += 3) {
+              line(
+                drawPath([
+                  [-152, i],
+                  [152, i],
+                ]),
+                "#cfcdcf09",
+                0.7,
+              );
+            }
+            for (const x of [-1, 1])
+              for (const y of [-1, 1]) {
+                ctx.save();
+                ctx.translate(x * 140, y * 140);
+                fill(circle(0, 0, 6), "#c6dfff");
+                line(circle(0, 0, 5), "#ffffff", 1.1);
+                fill(circle(0, 0, 3.5), "#ffffff");
+                line(
+                  drawPath([
+                    [-2, -2],
+                    [2, 2],
+                  ]),
+                  "#abc9f1",
+                  1.7,
+                );
+                ctx.restore();
+              }
+            for (let i = 0; i < 24; i++)
+              for (let j = 0; j < 3; j++) fill(circle(-117 + 10 * i, 117 + 6 * j, 1.3), "#6699db66");
+            for (let i = 0; i < 24; i++)
+              for (let j = 0; j < 3; j++) fill(circle(-117 + 10 * i, -117 - 6 * j, 1.3), "#6699db66");
+            ctx.save();
+            ctx.scale(1.85, 1.85);
+            ctx.translate(-50, -50);
+            ctx.shadowColor = "#0043ff66";
+            ctx.shadowBlur = 18 * scale;
+            fill(glyph, linear(10, 0, 85, 90, "#518aff", "#1951ee", "#0031c2"));
+            ctx.shadowBlur = 0;
+            line(glyph, "#ffffff", 0.48);
+            ctx.restore();
+          });
+        }
+        function render() {
+          ctx.setTransform(scale, 0, 0, scale, 0, 0);
+          ctx.clearRect(0, 0, 800, 680);
+          const r = 0.73 + angle + 0.028 * Math.sin(clock * 0.00048),
+            f = 0.53 + tilt - 0.13 * amount;
+          ax = Math.cos(r);
+          ay = Math.sin(r) * f;
+          bx = -Math.sin(r);
+          by = Math.cos(r) * f;
+          ground();
+          ctx.save();
+          ctx.translate(417 + amount * 83, 345);
+          ctx.scale(1 - amount * 0.27, 1 - amount * 0.27);
+          ctx.translate(-417, -345);
+          stack();
+          ctx.restore();
+          ctx.globalCompositeOperation = "destination-in";
+          fill(
+            round(0, 0, 800, 680, 0),
+            linear(0, 0, 800, 0, "#0000", [0.19, "#000"], [0.92, "#000"], "#0000"),
+          );
+          fill(
+            round(0, 0, 800, 680, 0),
+            linear(0, 0, 0, 680, "#0000", [0.13, "#000"], [0.82, "#000"], "#0000"),
+          );
+          ctx.globalCompositeOperation = "source-over";
+        }
+        function step(now) {
+          frame = 0;
+          if (!visible || document.hidden) return;
+          const dt = Math.min(60, now - (last ?? now));
+          last = now;
+          if (!paused) clock += dt;
+          angle += (aim - angle) * 0.1;
+          tilt += (pitch - tilt) * 0.1;
+          amount += ((open ? 1 : 0) - amount) * 0.14;
+          render();
+          if (!paused || Math.abs(Number(open) - amount) > 0.001) request();
+        }
+        function request() {
+          if (!frame && visible && !document.hidden) frame = requestAnimationFrame(step);
+        }
+        function resize() {
+          const w = Math.round(
+            canvas.getBoundingClientRect().width * Math.min(2, window.devicePixelRatio || 1),
+          );
+          if (!w) return;
+          scale = w / 800;
+          canvas.width = w;
+          canvas.height = Math.round(680 * scale);
+          render();
+        }
+        function update() {
+          $("layers").hidden = !open;
+          $("pause").setAttribute("aria-pressed", paused);
+          $("pause").title = paused ? "Play animation" : "Pause animation";
+          $("pause").setAttribute("aria-label", $("pause").title);
+          $("expand").setAttribute("aria-pressed", open);
+          $("expand").title = open ? "Bring layers together" : "Separate layers";
+          $("expand").setAttribute("aria-label", $("expand").title);
+          if (media.matches || paused) amount = Number(open);
+          request();
+        }
+        $("pause").onclick = () => {
+          paused = !paused;
+          update();
+        };
+        $("expand").onclick = () => {
+          open = !open;
+          update();
+        };
+        media.addEventListener("change", () => {
+          paused = media.matches;
+          update();
+        });
+        canvas.addEventListener("pointermove", (e) => {
+          if (paused || e.pointerType === "touch") return;
+          const box = canvas.getBoundingClientRect();
+          aim = clamp((e.clientX - box.left) / box.width - 0.5, -0.5, 0.5) * 0.42;
+          pitch = ((e.clientY - box.top) / box.height - 0.5) * 0.18;
+        });
+        canvas.onpointerleave = () => {
+          aim = 0;
+          pitch = 0;
+        };
+        new ResizeObserver(resize).observe(canvas);
+        new IntersectionObserver((entries) => {
+          visible = entries[0].isIntersecting;
+          request();
+        }).observe(canvas);
+        document.addEventListener("visibilitychange", request);
+        resize();
+        update();
+      })();
     </script>
   </body>
 </html>
