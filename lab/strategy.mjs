@@ -12,12 +12,12 @@ export function strategy(turns, question, messages, policy) {
     return full("history_risk");
   if (question.length > 512 || turns.length > 64) return full("selection_limit");
   const query = [...terms(question)].filter((w) => w.length >= 3);
-  if (query.length < 2) return full("underspecified");
   const documents = turns.map((turn) => terms(turn.map((m) => m.content).join(" ")));
   // Capture short numeric identifiers too, even if normal word filtering drops them.
   const ids = [...terms(question)].filter((w) => /\d/.test(w));
   if (/\b\d\b/.test(question)) return full("short_identifier");
   if (ids.some((id) => !documents.some((doc) => doc.has(id)))) return full("unmatched_identifier");
+  if (query.length < 2) return full("underspecified");
   const rare = query.filter((w) => documents.filter((doc) => doc.has(w)).length <= turns.length / 3);
   const scores = documents.map((doc) => rare.filter((w) => doc.has(w)).length).sort((a, b) => b - a);
   if (scores[0] >= 2 && scores[0] / query.length >= 0.6 && scores[0] > scores[1])

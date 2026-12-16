@@ -168,6 +168,7 @@ Use `smartroute_context` in the request body (Python OpenAI SDK users can put it
 | --- | --- |
 | `{"mode":"full"}` | All messages, even when the operator defaults to auto |
 | `{"mode":"auto"}` | Leading system messages, a user-level summary of older turns and the most recent user turns, or full history if compression is skipped |
+| `{"mode":"adaptive"}` | Chooses local, semantic or full history from the request and available evidence |
 | `{"mode":"local"}` | Relevant original turns selected on the gateway, plus the leading system messages and recent turns |
 | `{"mode":"manual","summary":"Room changed from Cedar to Willow.","keepTurns":1}` | Leading system messages, the supplied summary and the latest user message |
 | `{"mode":"manual","keepTurns":2}` | Leading system messages and everything from the second most recent user message onward |
@@ -222,6 +223,20 @@ The input and latency columns describe the final successful gateway request for 
 **Availability matters.** Of 228 gateway requests, 89 ended before an answer provider attempt, eight encountered upstream 429s and three encountered upstream 503s. The first pass used five workers and hit the circuit breaker. A second pass used two workers with backoff and repeated only requests without an answer. The eight completed local requests from the first pass selected identical messages when replayed after adding linked-term expansion. No answer was retried for failing the grader. The [combined receipts](reports/selection.json) include all failures. This comparison measures retrieval on a controlled workload. It cannot establish reliability on open-ended production chats.
 
 Run `npm run selection:report` offline to verify receipts and reproduce the tables. For a fresh experiment from a built checkout, set `GEMINI_API_KEY` and run `npm run selection:live`. It uses two workers and writes `selection.local.json`. To retry unanswered cases from a completed run, use `node examples/selection.mjs selection.local.json` and then `node examples/selection-report.mjs selection.local.json`. Use a prior snapshot only with the same models and fixtures.
+
+### Choose context automatically
+
+Request `smartroute_context: { mode: "adaptive" }` or set the gateway context default to `adaptive`. The gateway still defaults to full history unless configured. Existing `auto` requests retain the LLM summarizer. Adaptive never calls a summarizer. It works without an encoder, using lightweight matches and full history. To enable the semantic path, install the local encoder below. This setting controls messages sent to a selected model, independently of how the gateway chooses the model.
+
+| Decision | Evidence |
+| --- | --- |
+| Keep full history immediately | The usual safety checks, likely corrections or exceptions in user or assistant text, missing numeric identifiers, competing strong matches, or an ambiguous question |
+| Use lightweight selection | A single turn leads with at least two uncommon query terms covering at least 60% of the filtered query |
+| Try the local encoder | The lexical evidence is insufficient and a trusted encoder is available |
+| Use semantic selection | Best similarity reaches both the configured threshold and 0.40, leads the next turn by at least 0.04 and the matching set covers at most one third of older turns |
+| Keep full history after selection | Uncertain evidence, encoder failure or less than 10% estimated reduction |
+
+These thresholds are heuristics. A strong match can still point to the wrong fact. English risk phrases can miss paraphrases, other languages or implied exceptions. Use explicit `full` for high-stakes decisions. A preview runs the same selector without calling the answer model. Check `context[model].requested`, `mode` and `reason` on the preview or the receipt for an attempted model. For example, `adaptive` can yield `full` with `competing_matches`, or `local` with `lexical_match`. The gateway retains system messages and recent turns and runs application checks against the original transcript.
 
 ### Retrieve older turns by meaning
 
