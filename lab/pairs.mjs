@@ -1,6 +1,6 @@
 // Similarity-weighted comparisons inspired by RouteLLM's SW ranking router.
 // We compare application verdicts for one pair, without fitting Arena Elo.
-function unit(vector, dimension) {
+export function unit(vector, dimension) {
   const v = Float64Array.from(vector);
   if (!v.length || v.length > 4096 || (dimension && dimension !== v.length))
     throw Error("Embedding dimension mismatch");

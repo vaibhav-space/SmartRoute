@@ -49,7 +49,10 @@ export interface GatewayConfig {
   context?: {
     targets: string[];
     summarizer?: string;
-    mode?: "full" | "auto" | "local";
+    mode?: "full" | "auto" | "local" | "semantic";
+    /** Trusted batch encoder. Receives question followed by historical chunks. */
+    embed?: (texts: string[], signal: AbortSignal) => Promise<ArrayLike<number>[]>;
+    similarity?: number;
     keepTurns?: number;
     maxSummaryTokens?: number;
   };

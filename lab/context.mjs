@@ -1,4 +1,5 @@
-import { selectTurns } from "./select.mjs";
+import { retrieve } from "./semantic.mjs";
+import { eligibleTurns, selectTurns } from "./select.mjs";
 import { estimateTokens, classifyResponseFailure } from "../dist/index.js";
 
 const tokens = (messages) => estimateTokens(JSON.stringify(messages));
@@ -11,33 +12,50 @@ const known = (obj, keys) =>
   Object.keys(obj).every((k) => keys.includes(k));
 export function contextPolicy(config, targets) {
   if (config === undefined) return;
-  if (!known(config, ["targets", "summarizer", "keepTurns", "maxSummaryTokens", "mode"]))
+  if (
+    !known(config, [
+      "targets",
+      "summarizer",
+      "keepTurns",
+      "maxSummaryTokens",
+      "mode",
+      "embed",
+      "similarity",
+    ])
+  )
     throw Error("Invalid context config");
   const { targets: ids, summarizer, keepTurns = 2, maxSummaryTokens = 192, mode = "full" } = config;
+  const { embed, similarity = 0.32 } = config;
   const source = targets.find((t) => t.id === summarizer);
   if (
     !Array.isArray(ids) ||
     !ids.length ||
     ids.some((id) => !targets.some((t) => t.id === id)) ||
-    !["full", "auto", "local"].includes(mode) ||
+    (embed !== undefined && typeof embed !== "function") ||
+    (mode === "semantic" && !embed) ||
+    !Number.isFinite(similarity) ||
+    similarity <= 0 ||
+    similarity > 1 ||
+    !["full", "auto", "local", "semantic"].includes(mode) ||
     !positive(keepTurns) ||
     !positive(maxSummaryTokens) ||
     (mode === "auto" && !source) ||
     (summarizer !== undefined && (!source || source.maxOutputTokens < maxSummaryTokens))
   )
     throw Error("Invalid context targets, summarizer or limits");
-  return { ids: new Set(ids), summarizer, keepTurns, maxSummaryTokens, mode };
+  return { embed, similarity, ids: new Set(ids), summarizer, keepTurns, maxSummaryTokens, mode };
 }
 export function contextRequest(policy, option, body) {
   if (option === undefined) option = { mode: policy?.mode ?? "full" };
   if (
     !known(option, ["mode", "summary", "keepTurns"]) ||
-    !["auto", "manual", "full", "local"].includes(option.mode)
+    !["auto", "manual", "full", "local", "semantic"].includes(option.mode)
   )
     return;
   if (option.mode !== "manual" && Object.keys(option).length !== 1) return;
   if (option.mode === "full") return { mode: "full" };
   if (!policy) return;
+  if (option.mode === "semantic") return policy.embed ? { mode: "semantic" } : undefined;
   if (option.mode === "local") return { mode: "local" };
   if (option.mode === "auto") return policy.summarizer ? { mode: "auto" } : undefined;
   if (option.summary !== undefined && (typeof option.summary !== "string" || !option.summary.trim()))
@@ -81,7 +99,18 @@ function partition(messages, keep) {
   return { older, assemble };
 }
 const plain = (reason) => ({ mode: "full", reason });
-export function contextPlan({ policy, option, outbound, model, route, targets, local, breaker, cap }) {
+export async function contextPlan({
+  retrieval,
+  policy,
+  option,
+  outbound,
+  model,
+  route,
+  targets,
+  local,
+  breaker,
+  cap,
+}) {
   if (option.mode === "full") return { info: plain("full") };
   if (!policy.ids.has(model)) return { info: plain("not_selected") };
   if (unsafeShape(outbound)) return { info: plain("structured_history") };
@@ -114,8 +143,17 @@ export function contextPlan({ policy, option, outbound, model, route, targets, l
     )
   )
     return { info: plain("explicit_constraint") };
-  if (option.mode === "local") {
-    const picked = selectTurns(older, outbound.messages.at(-1).content);
+  if (option.mode === "local" || option.mode === "semantic") {
+    const question = outbound.messages.at(-1).content;
+    let hit;
+    if (option.mode === "semantic") {
+      const turns = eligibleTurns(older, question);
+      if (!turns) return { info: plain("insufficient_evidence") };
+      retrieval.result ??= retrieve(turns, question, policy, retrieval.signal, retrieval.timeout);
+      hit = await retrieval.result;
+      if (hit.reason) return { info: plain(hit.reason) };
+    }
+    const picked = selectTurns(older, question, hit?.seeds);
     if (!picked) return { info: plain("insufficient_evidence") };
     const start = outbound.messages.indexOf(older[0]);
     const messages = [
@@ -128,7 +166,8 @@ export function contextPlan({ policy, option, outbound, model, route, targets, l
     return {
       messages,
       info: {
-        mode: "local",
+        mode: option.mode,
+        ...(hit ? { retrievalMs: hit.retrievalMs, semanticMatches: hit.seeds.size } : {}),
         before,
         after,
         retainedTurns: picked.retainedTurns,

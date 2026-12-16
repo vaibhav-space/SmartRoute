@@ -401,11 +401,17 @@ export function gateway({
         Object.assign(route, uncached);
       }
       const chain = route.candidates;
+      const end = performance.now() + deadline;
       const plans = new Map();
       if (option.mode !== "full") {
+        const retrieval = {
+          signal: controller.signal,
+          timeout: Math.min(1000, Math.floor(deadline / 3)),
+        };
         route.context = {};
         for (const model of chain) {
-          const plan = contextPlan({
+          const plan = await contextPlan({
+            retrieval,
             policy: context,
             option,
             outbound,
@@ -425,7 +431,6 @@ export function gateway({
       if (req.url === "/v1/route") return json(res, 200, route);
       let rejectedByCheck = false;
       let blocked = Object.values(route.rejected).includes("client_budget");
-      const end = performance.now() + deadline;
       for (const model of chain) {
         let remaining = Math.floor(end - performance.now());
         if (spans.length >= 2 || remaining < 1 || controller.signal.aborted) break;

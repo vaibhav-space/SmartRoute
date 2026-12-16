@@ -14,7 +14,7 @@ function terms(text) {
     ).filter((w) => !stop.has(w) && w.length > 1),
   );
 }
-export function selectTurns(older, question) {
+export function eligibleTurns(older, question) {
   if (older.length < 2 || older[0].role !== "user") return;
   // A partial transcript cannot reliably answer global questions.
   if (
@@ -29,6 +29,11 @@ export function selectTurns(older, question) {
     turns.at(-1).push(m);
   }
   if (turns.length < 4) return;
+  return turns;
+}
+export function selectTurns(older, question, seeds = new Set()) {
+  const turns = eligibleTurns(older, question);
+  if (!turns) return;
   const termsByTurn = turns.map((t) => terms(t.map((m) => m.content).join(" ")));
   const query = terms(question);
   const counts = new Map();
@@ -38,12 +43,12 @@ export function selectTurns(older, question) {
   const anchors = [...query].filter(
     (w) => counts.has(w) && counts.get(w) <= turns.length / 3 && (w.length >= 4 || /\d/.test(w)),
   );
-  if (!anchors.length) return;
+  if (!anchors.length && !seeds.size) return;
   // One bounded hop follows rare links such as project -> provider -> owner.
   // Never recursively expand through generic words shared by the whole chat.
   const linked = new Set();
-  for (const words of termsByTurn) {
-    if (!anchors.some((w) => words.has(w))) continue;
+  for (const [i, words] of termsByTurn.entries()) {
+    if (!seeds.has(i) && !anchors.some((w) => words.has(w))) continue;
     for (const word of words) {
       if (word.length >= 4 && counts.get(word) === 2 && !query.has(word)) linked.add(word);
     }
@@ -56,7 +61,7 @@ export function selectTurns(older, question) {
         m.content,
       ),
     );
-    if (match || update) {
+    if (seeds.has(i) || match || update) {
       keep.add(i);
       if (i > 0) keep.add(i - 1);
       if (i + 1 < turns.length) keep.add(i + 1);

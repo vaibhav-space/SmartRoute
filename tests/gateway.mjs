@@ -1127,3 +1127,125 @@ test("local follows a rare entity across distant turns and avoids global summari
   await send({ mode: "local" }, { messages });
   assert.deepEqual(JSON.parse(JSON.stringify(calls.at(-1).body.messages)), messages);
 });
+
+const semanticMessages = () => {
+  const messages = selectionHistory("Where should I pick up my shipment?");
+  messages[5].content = "The courier left your parcel at the pharmacy.";
+  messages[17].content = "The calendar adjustment went through.";
+  return messages;
+};
+const semanticEmbed = async (texts) =>
+  texts.map((text, i) => (i === 0 || text.includes("parcel") ? [4, 0] : [0, 2]));
+
+test("semantic mode retrieves a paraphrase without sharing system text or stored vectors", async (t) => {
+  const messages = semanticMessages();
+  let batches = 0;
+  const { send, calls, read } = await contextSetup(t, {
+    context: {
+      targets: ["strong"],
+      keepTurns: 1,
+      embed: async (texts, signal) => {
+        batches++;
+        assert.ok(signal instanceof AbortSignal);
+        assert.equal(texts[0], messages.at(-1).content);
+        assert.doesNotMatch(texts.join(" "), /Preserve all names/);
+        return semanticEmbed(texts);
+      },
+    },
+  });
+  const preview = await (await send({ mode: "semantic" }, { messages }, {}, "/route")).json();
+  assert.equal(preview.context.strong.semanticMatches, 1);
+  assert.equal(calls.length, 0);
+  const res = await send({ mode: "semantic" }, { messages });
+  assert.equal(res.status, 200);
+  assert.equal(batches, 2);
+  const delivered = JSON.parse(JSON.stringify(calls[0].body.messages));
+  assert.deepEqual(delivered, [messages[0], ...messages.slice(3, 9), messages.at(-1)]);
+  const receipt = await read("/receipts/" + res.headers.get("x-trace-id"));
+  assert.equal(receipt.context.strong.mode, "semantic");
+  assert.doesNotMatch(JSON.stringify(receipt.context), /pharmacy|shipment|vector/);
+  await send({ mode: "local" }, { messages });
+  assert.equal(calls.at(-1).body.messages.length, messages.length);
+  assert.equal(batches, 2);
+});
+test("semantic lookup is request scoped and shared across eligible fallback targets", async (t) => {
+  let batches = 0;
+  const messages = semanticMessages();
+  const { send, calls } = await contextSetup(t, {
+    context: {
+      targets: ["writer", "strong"],
+      mode: "semantic",
+      keepTurns: 1,
+      embed: async (texts) => {
+        batches++;
+        return semanticEmbed(texts);
+      },
+    },
+    checks: { review: ({ model }) => (model === "writer" ? "retry" : "accept") },
+  });
+  const res = await send(undefined, { model: "eco", messages }, { "x-smartroute-check": "review" });
+  assert.equal(res.status, 200);
+  assert.equal(batches, 1);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].body.messages.length, 8);
+  assert.deepEqual(calls[0].body.messages, calls[1].body.messages);
+});
+test("missing encoder, guarded prompts, bad vectors and weak matches fail safely", async (t) => {
+  const messages = semanticMessages();
+  const plain = await contextSetup(t);
+  assert.equal((await plain.send({ mode: "semantic" }, { messages })).status, 400);
+  for (const embed of [
+    async () => [],
+    async (texts) => texts.map(() => [NaN]),
+    async (texts) => texts.map((_, i) => (i ? [0, 1] : [1, 0])),
+    async () => {
+      throw Error("provider unavailable");
+    },
+  ]) {
+    const { send, calls } = await contextSetup(t, { context: { targets: ["strong"], embed } });
+    assert.equal((await send({ mode: "semantic" }, { messages })).status, 200);
+    assert.deepEqual(JSON.parse(JSON.stringify(calls[0].body.messages)), messages);
+  }
+  let count = 0;
+  const { send } = await contextSetup(t, {
+    context: {
+      targets: ["strong"],
+      embed: async () => {
+        count++;
+        return [];
+      },
+    },
+  });
+  for (const content of ["Quote this verbatim", "Summarize everything", "Calculate the price"]) {
+    await send(
+      { mode: "semantic" },
+      { messages: [...messages.slice(0, -1), { role: "user", content }] },
+    );
+  }
+  assert.equal(count, 0);
+});
+test("semantic retrieval bounds stalled encoders and supports long turn chunks", async () => {
+  const { retrieve } = await import("../lab/semantic.mjs");
+  const turns = [[{ content: "filler ".repeat(120) + "parcel" }], [{ content: "noise" }]];
+  const hit = await retrieve(
+    turns,
+    "shipment",
+    { embed: semanticEmbed, similarity: 0.5 },
+    new AbortController().signal,
+    500,
+  );
+  assert.deepEqual([...hit.seeds], [0]);
+  const keepAlive = setTimeout(() => {}, 500);
+  try {
+    const failed = await retrieve(
+      turns,
+      "shipment",
+      { embed: () => new Promise(() => {}), similarity: 0.5 },
+      new AbortController().signal,
+      20,
+    );
+    assert.equal(failed.reason, "semantic_timeout");
+  } finally {
+    clearTimeout(keepAlive);
+  }
+});
