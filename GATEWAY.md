@@ -222,3 +222,30 @@ The input and latency columns describe the final successful gateway request for 
 **Availability matters.** Of 228 gateway requests, 89 ended before an answer provider attempt, eight encountered upstream 429s and three encountered upstream 503s. The first pass used five workers and hit the circuit breaker. A second pass used two workers with backoff and repeated only requests without an answer. The eight completed local requests from the first pass selected identical messages when replayed after adding linked-term expansion. No answer was retried for failing the grader. The [combined receipts](reports/selection.json) include all failures. This comparison measures retrieval on a controlled workload. It cannot establish reliability on open-ended production chats.
 
 Run `npm run selection:report` offline to verify receipts and reproduce the tables. For a fresh experiment from a built checkout, set `GEMINI_API_KEY` and run `npm run selection:live`. It uses two workers and writes `selection.local.json`. To retry unanswered cases from a completed run, use `node examples/selection.mjs selection.local.json` and then `node examples/selection-report.mjs selection.local.json`. Use a prior snapshot only with the same models and fixtures.
+
+### Retrieve older turns by meaning
+
+Use `smartroute_context: { mode: "semantic" }` when a question might use different words from the conversation. For example, a question about electricity failing can retrieve an earlier message about a power outage. The gateway sends complete original turns in order. The default remains `full`. The lightweight `local` mode runs without an encoder, even when one is installed.
+
+The following example runs from a checkout after [setting up the optional CPU encoder](experiments/semantic/README.md). Use your own target IDs and client configuration.
+
+```js
+import { createGateway } from "smartroute/gateway";
+import { localEncoder } from "./experiments/semantic/context.mjs";
+
+export async function makeGateway(targets, clients) {
+  const embed = await localEncoder();
+  return createGateway({
+    targets, clients,
+    context: { targets: ["strong"], keepTurns: 2, embed, similarity: 0.32 }
+  });
+}
+```
+
+The Node API accepts a trusted async `embed(texts, signal)` callback returning one equal-width nonzero vector per string. It receives the latest question and overlapping chunks from older user and assistant turns. Keep the callback local for private data. A remote implementation would transmit those texts. The included adapter checks the pinned model files and runs MiniLM on CPU. It batches eight strings at a time. The core package has no model dependency. JSON configuration alone cannot install a callback.
+
+The selector ranks turns by their best chunk's cosine similarity to the question. If the best score clears the threshold, it keeps turns within 0.18 of that score and above 65% of the configured threshold, plus keyword matches, linked terms, revisions and neighbors. Scores vary across encoders. The default threshold is a heuristic. Evaluate it on your own conversations.
+
+The same structural and sensitive-content checks apply as in local mode. Weak matches, invalid vectors, encoder errors and timeouts use full history. The selector also abstains above 64 older turns, 96 chunks or a 512-character question. Selection runs once per request across all eligible targets, including on preview. It gets up to one second or a third of the gateway deadline, whichever is shorter. A callback must honor cancellation and avoid blocking the event loop. Receipts show match counts and retrieval time for compressed requests. No vectors or conversation text enter the context receipt.
+
+See the [live Gemini comparison](experiments/semantic/README.md#context-retrieval-benchmark) for observed accuracy, costs and failures.

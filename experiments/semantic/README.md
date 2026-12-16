@@ -47,3 +47,24 @@ Inspect adaptive.prediction via POST /v1/route before switching to active. Keep 
 ## Prior art
 
 [RouteLLM's similarity-weighted router](https://github.com/lm-sys/RouteLLM/blob/0b64fdafe049e596a3f5657c219329f24af24198/routellm/routers/routers.py#L173-L207) informed the cosine weighting. SmartRoute implements its own two-model pass/fail calculation. [vLLM Semantic Router](https://github.com/vllm-project/semantic-router) is a reference for embedding-based routing. [llm-d Router](https://github.com/llm-d/llm-d-router) addresses a separate problem of choosing serving replicas with prefix cache locality. No cross-model cache reuse is assumed here.
+
+## Context retrieval benchmark
+
+From the repository root, install the optional dependencies as described above. Run the following once to fetch and verify the pinned model if it is not cached.
+
+```sh
+node --input-type=module -e 'import {loadModel} from "./experiments/semantic/model.mjs"; await loadModel()'
+```
+
+Set `GEMINI_API_KEY` in your shell before the live comparison. The offline flag applies to the embedding model. The comparison still calls Gemini for answers.
+
+```sh
+OFFLINE=1 node --test experiments/semantic/context.test.mjs
+OFFLINE=1 node experiments/semantic/compare.mjs
+node experiments/semantic/report.mjs semantic.local.json
+OFFLINE=1 node experiments/semantic/audit.mjs semantic.local.json
+```
+
+To resume after provider failures, pass `semantic.local.json` to the comparison script with the same models and unchanged fixtures. It skips HTTP 200 answers even when they failed the grader. Replaying the committed report with `npm run semantic:report` requires neither models nor credentials. For a local replay of selected messages, run `OFFLINE=1 node experiments/semantic/audit.mjs` with the model cached. The audit lists omitted scenario facts, including deliberate distractors. It checks the recorded selection mode and estimated length. It does not repeat generation.
+
+The [36 synthetic English conversations](conversations.mjs) contain 18 exchanges each, with relevant details in both user and assistant messages. Cases 0–11 focus on paraphrases, 12–19 on corrections, 20–27 on linked facts, and 28–35 on missing information and safeguards. Each case runs in full, lightweight local and semantic modes with rotated order. Even IDs use Gemini 3.1 Flash-Lite and odd IDs use Gemini 3.5 Flash-Lite. This pairs modes within each conversation. The two models receive different cases, so their scores cannot establish which model is better. All modes retain the last user question. This experiment measures context handling with pinned answer models. Separate tests exercise verified fallback.
