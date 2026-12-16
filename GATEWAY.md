@@ -301,7 +301,7 @@ Supply a trusted verifier that compares the answer with application records. If 
 
 The learner separates clients, target IDs and two groups of questions, those with a clear lexical match and those requiring semantic retrieval. Use a separate client and versioned verifier for each workload. Each comparison requires a full answer and a shortened answer for the same original request. The default minimum is five pairs per strategy. Until a strategy qualifies, the gateway uses adaptive selection. A shortened strategy needs at least one pass and zero cases where full passed but the shorter answer failed. Among qualifying options, rank by `(passes - fullPasses) / (pairs + 2)`, breaking ties by mean estimated input reduction. If all sufficiently sampled options fail the quality rule, send full history. A single regression can exclude a strategy for the lifetime of a snapshot. Review stale evidence before reuse. This is a conservative heuristic, not a statistical guarantee.
 
-Pairing is process-local, even with a shared budget ledger. Each client keeps up to 512 keyed request digests and temporary verdicts, with the oldest evicted first. Replaying an evicted case can count again. Snapshots contain aggregate counters and summed reduction fractions only. They omit the pending pairs, message text and vectors. Keep paired calls on the same instance. The runtime does not merge snapshots across replicas.
+By default, pairing is process-local, even with a shared budget ledger. Each client keeps up to 512 keyed request digests and temporary verdicts, with the oldest evicted first. Replaying an evicted case can count again. Snapshots contain aggregate counters and summed reduction fractions only. They omit the pending pairs, message text and vectors. Keep paired calls on the same instance. The runtime does not merge snapshots across replicas.
 
 See the [held-out test](experiments/semantic/README.md#learning-from-verified-outcomes) for the frozen policy and comparison procedure.
 
@@ -325,3 +325,25 @@ Each eligible strategy gets a win when only its answer passes, a loss when only 
 - `valueMicros` is the value of one additional correct answer in microdollars. At 2500, a one percentage point advantage is worth 25 microdollars. Raise this value to favor quality.
 
 The highest positive `adjusted + savedMicros / valueMicros` wins against full history at zero. Savings use this request's estimated input reduction and configured input price. They exclude output length, cache discounts, retrieval compute and possible retries. Inspect each candidate's evidence and rejection reason before changing defaults. Revalidate after model, pricing or traffic changes. See the [paired Gemini evaluation](experiments/semantic/README.md#balancing-quality-cost-and-uncertainty).
+
+### Share verified outcomes across workers on one host
+
+Use Node 22.13+ and a dedicated connection per process to the same local file. Pass the following object as `contextLearning.storage` with shadow or active learning. Omit `seed`. For an immutable evaluation, export a snapshot and use frozen mode without storage.
+
+```js
+import { DatabaseSync } from "node:sqlite";
+
+const database = new DatabaseSync("./verified.sqlite");
+database.exec("PRAGMA journal_mode=WAL; PRAGMA busy_timeout=20");
+const storage = {
+  database,
+  namespace: "support-v1",
+  secret: process.env.CONTEXT_HMAC_SECRET
+};
+```
+
+Use a private directory and a dedicated random secret of at least 32 characters shared by the workers. Scope includes namespace, client key environment variable name and verifier name. Keep those identifiers stable and unique across deployments. Bump the namespace if model IDs are reused for different models or retrieval settings change. Rotating the secret isolates old records. Plan retention for old scopes separately.
+
+One transaction records a verdict and any newly completed comparisons. SQLite retains 512 recent request digests and associated verdicts per scope, plus cumulative counters. Neither messages nor answers are written. A replay after eviction can count again. Storage is synchronous, so keep lock waits short and test throughput under load. Do not share the file over a network drive. Close the connection after gateway drain.
+
+On a read error active learning selects full history and marks `learning.unavailable`. Shadow continues serving adaptive. Snapshot reads return 503. Failed writes drop that observation and increment `smartroute_context_write_errors_total` without discarding a verified response. Monitor this counter and investigate contention before relying on the sample.

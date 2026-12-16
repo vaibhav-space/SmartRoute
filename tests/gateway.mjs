@@ -1694,3 +1694,118 @@ test("balanced cold starts keep full history, shadow stays adaptive and verifica
   const { send } = await contextSetup(t);
   assert.equal((await send({ mode: "balanced" })).status, 400);
 });
+
+const sqliteOptions = { skip: Number(process.versions.node.split(".")[0]) < 22 };
+test(
+  "two gateways pair across SQLite connections and recover after restart",
+  sqliteOptions,
+  async (t) => {
+    const { DatabaseSync } = await import("node:sqlite");
+    const { mkdtempSync, rmSync, readFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const root = mkdtempSync(join(tmpdir(), "sr-check-"));
+    const file = join(root, "cache.sqlite");
+    const connections = new Set();
+    t.after(() => {
+      for (const db of connections) db.close();
+      rmSync(root, { recursive: true, force: true });
+    });
+    const open = async () => {
+      const database = new DatabaseSync(file);
+      connections.add(database);
+      const app = await contextSetup(t, {
+        context: learnerContext,
+        contextLearning: {
+          ...learnerConfig,
+          storage: { database, namespace: "cases", secret: "s".repeat(32) },
+        },
+        checks: { review: () => "accept" },
+      });
+      return {
+        ...app,
+        close: () => {
+          database.close();
+          connections.delete(database);
+        },
+      };
+    };
+    const a = await open(),
+      b = await open();
+    for (const tag of ["customerPrivateA", "customerPrivateB"]) {
+      const input = learnRequest(tag);
+      for (const [app, mode] of [
+        [a, "semantic"],
+        [b, "full"],
+        [b, "semantic"],
+        [a, "full"],
+      ])
+        assert.equal((await app.send({ mode }, input, reviewed)).status, 200);
+    }
+    const seed = await a.read("/context-outcomes");
+    assert.equal(seed.rows[0].pairs, 2);
+    assert.equal(seed.rows[0].passed, 2);
+    assert.deepEqual(seed, await b.read("/context-outcomes"));
+    a.close();
+    b.close();
+    assert.equal(readFileSync(file).includes("customerPrivate"), false);
+    const c = await open();
+    await c.send({ mode: "semantic" }, learnRequest("customerPrivateA"), reviewed);
+    assert.deepEqual(await c.read("/context-outcomes"), seed);
+    const preview = async () =>
+      (await (await c.send({ mode: "learned" }, learnRequest("fresh"), {}, "/route")).json()).context
+        .strong;
+    assert.equal((await preview()).learning.suggested, "semantic");
+    c.close();
+    assert.equal((await preview()).mode, "full");
+    assert.equal((await preview()).learning.unavailable, true);
+    assert.equal((await c.send({ mode: "balanced" }, learnRequest("fresh"), reviewed)).status, 200);
+    assert.equal((await c.read("/context-outcomes")).error, "context_storage_unavailable");
+  },
+);
+
+test(
+  "SQLite verdicts are atomic, bounded and isolated by owner, verifier and workload",
+  sqliteOptions,
+  async (t) => {
+    const { DatabaseSync } = await import("node:sqlite");
+    const { contextLearner } = await import("../lab/context-learning.mjs");
+    const db = new DatabaseSync(":memory:");
+    t.after(() => db.close());
+    const open = (client = "A", check = "v1", namespace = "work") =>
+      contextLearner(
+        { check, mode: "active", storage: { database: db, namespace, secret: "x".repeat(32) } },
+        ["strong"],
+        client,
+      );
+    const l = open();
+    const write = (applied, payload = "case") =>
+      l.record({
+        model: "strong",
+        group: "semantic_match",
+        applied,
+        payload,
+        passed: applied !== "local",
+        saving: applied === "full" ? 0 : 0.5,
+      });
+    write("local");
+    write("semantic");
+    db.exec(
+      "CREATE TRIGGER fail BEFORE INSERT ON sr_context_stats_v1 WHEN NEW.strategy='semantic' BEGIN SELECT RAISE(ABORT,'forced'); END;",
+    );
+    assert.throws(() => write("full"), /forced/);
+    assert.equal(l.snapshot().rows.length, 0);
+    db.exec("DROP TRIGGER fail");
+    write("full");
+    write("full");
+    const rows = l.snapshot().rows;
+    assert.equal(rows.length, 2);
+    assert.equal(rows.find((r) => r.strategy === "local").regressions, 1);
+    assert.ok(rows.every((r) => r.pairs === 1));
+    for (const other of [open("B"), open("A", "v2"), open("A", "v1", "other")])
+      assert.equal(other.snapshot().rows.length, 0);
+    for (let i = 0; i < 513; i++) write("full", String(i));
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sr_context_pairs_v1").get().n, 512);
+    assert.deepEqual(l.snapshot().rows, rows);
+  },
+);

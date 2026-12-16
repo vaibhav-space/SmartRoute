@@ -100,6 +100,7 @@ export function gateway({
     draining = false;
   const pending = new Set();
   const metrics = {
+    context_write_errors: 0,
     summaries: 0,
     overloaded: 0,
     requests: 0,
@@ -148,9 +149,12 @@ export function gateway({
     }
     const targets = account?.targets ?? allTargets;
     if (req.method === "GET" && req.url === "/v1/context-outcomes") {
-      return account?.contextLearner
-        ? json(res, 200, account.contextLearner.snapshot())
-        : json(res, 404, { error: "context_learning_disabled" });
+      if (!account?.contextLearner) return json(res, 404, { error: "context_learning_disabled" });
+      try {
+        return json(res, 200, account.contextLearner.snapshot());
+      } catch {
+        return json(res, 503, { error: "context_storage_unavailable" });
+      }
     }
     if (req.method === "GET" && req.url === "/v1/outcomes") {
       if (!account?.learning) return json(res, 404, { error: "learning_disabled" });
@@ -662,14 +666,18 @@ export function gateway({
             (reason === "success" || reason === "check_rejected")
           ) {
             const info = preparedContext.info;
-            learner.record({
-              model,
-              group: preparedContext.group,
-              applied: info.mode,
-              payload: outbound,
-              passed: reason === "success",
-              saving: info.mode === "full" ? 0 : 1 - info.after / info.before,
-            });
+            try {
+              learner.record({
+                model,
+                group: preparedContext.group,
+                applied: info.mode,
+                payload: outbound,
+                passed: reason === "success",
+                saving: info.mode === "full" ? 0 : 1 - info.after / info.before,
+              });
+            } catch {
+              metrics.context_write_errors++;
+            }
           }
           // Only the application's explicit verdict is evidence. Transport errors,
           // safety stops, malformed replies and timeouts say nothing about correctness.

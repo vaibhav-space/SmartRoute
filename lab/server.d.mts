@@ -35,6 +35,12 @@ export type Client = {
     mode?: "shadow" | "active" | "frozen";
     minimum?: number;
     seed?: ContextSnapshot;
+    /** Dedicated caller-owned SQLite connection. Use with shadow or active, without seed. */
+    storage?: {
+      database: { exec(sql: string): void; prepare(sql: string): unknown };
+      namespace: string;
+      secret: string;
+    };
     tradeoff?: { valueMicros?: number; risk?: number; maxLoss?: number };
   };
   keyEnv: string;

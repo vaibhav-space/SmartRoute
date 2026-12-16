@@ -52,7 +52,7 @@ export function accounts(clients, targets, env = process.env) {
     const receipts = new Map();
     records.set(digest(key), {
       learning,
-      contextLearner: contextLearner(contextLearning, allow),
+      contextLearner: contextLearner(contextLearning, allow, keyEnv),
       learnFromChecks,
       minimum,
       ...memoryOutcomes(),
