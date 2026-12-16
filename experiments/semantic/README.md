@@ -59,7 +59,7 @@ node --input-type=module -e 'import {loadModel} from "./experiments/semantic/mod
 Set `GEMINI_API_KEY` in your shell before the live comparison. The offline flag applies to the embedding model. The comparison still calls Gemini for answers.
 
 ```sh
-OFFLINE=1 node --test experiments/semantic/context.test.mjs
+OFFLINE=1 node --test experiments/semantic/check-context.mjs
 OFFLINE=1 node experiments/semantic/compare.mjs
 node experiments/semantic/report.mjs semantic.local.json
 OFFLINE=1 node experiments/semantic/audit.mjs semantic.local.json
@@ -68,3 +68,23 @@ OFFLINE=1 node experiments/semantic/audit.mjs semantic.local.json
 To resume after provider failures, pass `semantic.local.json` to the comparison script with the same models and unchanged fixtures. It skips HTTP 200 answers even when they failed the grader. Replaying the committed report with `npm run semantic:report` requires neither models nor credentials. For a local replay of selected messages, run `OFFLINE=1 node experiments/semantic/audit.mjs` with the model cached. The audit lists omitted scenario facts, including deliberate distractors. It checks the recorded selection mode and estimated length. It does not repeat generation.
 
 The [36 synthetic English conversations](conversations.mjs) contain 18 exchanges each, with relevant details in both user and assistant messages. Cases 0–11 focus on paraphrases, 12–19 on corrections, 20–27 on linked facts, and 28–35 on missing information and safeguards. Each case runs in full, lightweight local and semantic modes with rotated order. Even IDs use Gemini 3.1 Flash-Lite and odd IDs use Gemini 3.5 Flash-Lite. This pairs modes within each conversation. The two models receive different cases, so their scores cannot establish which model is better. All modes retain the last user question. This experiment measures context handling with pinned answer models. Separate tests exercise verified fallback.
+
+### Recorded results
+
+The [recorded requests](../../reports/semantic.json) include 108 completed answers and nine failed calls. Semantic retrieval used **24.1% fewer input tokens than full history** and 16.5% fewer than the lightweight selector. It retained full history on half the cases. The median successful request was slower. The median retrieval time on the 18 compressed semantic requests was 93 ms. Provider latency also varied between calls.
+
+| Mode | Exact matches | Paraphrases | Linked facts | Shortened | Input tokens | Median request | Successful calls USD | All debits USD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | 30/36 | 9/12 | 8/8 | 0 | 24,710 | 5.07 s | 0.006908 | 0.013146 |
+| Local | 29/36 | 9/12 | 7/8 | 7 | 22,486 | 4.90 s | 0.006268 | 0.011253 |
+| Semantic | 30/36 | 10/12 | 7/8 | 18 | 18,766 | 5.93 s | 0.005294 | 0.008574 |
+
+Input tokens and median time cover completed requests, including gateway processing and excluding retry waits. Seven HTTP 503 responses and two timeouts had no reported usage. Full, local and semantic modes respectively encountered four, three and two failed calls. All debits include conservative reservations for those calls. Dollar figures use configured rates and exclude local CPU costs. Unequal service failures affect the totals. The sample is too small for a general reliability or latency claim.
+
+The exact-match grader ignores case and one trailing period. It scored “Rail” against “train” and “Southern” against “south” as misses in every mode. Accepting both variants in a secondary review raises the scores to 32, 31 and 32 respectively. The original grading and raw answers remain unchanged.
+
+- On case 3 the lightweight selector dropped the power outage sentence. Semantic retrieval kept it and Gemini identified the lifts.
+- On case 21 the lightweight selector lost the backup location. Semantic mode kept the full transcript because pruning would have saved too little. Gemini answered Dublin.
+- On case 20 semantic mode retained the delegation from Kavya to Noor. Gemini still answered Kavya. Both other modes got Noor. On case 34 all modes used full history and returned the wrong identifier.
+
+These examples show why retaining evidence and generating the right answer need separate checks. The audit replays the selector locally. It cannot attribute every difference in generated answers to retrieval.

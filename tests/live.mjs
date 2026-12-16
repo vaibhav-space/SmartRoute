@@ -69,3 +69,8 @@ test("live selection comparison covers every case and reconciles retries and sum
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["examples/selection-report.mjs"]);
 });
+
+test("semantic comparison accounts for all three modes, model assignments and failed calls", async () => {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["experiments/semantic/report.mjs"]);
+});
