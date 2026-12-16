@@ -147,6 +147,11 @@ export function gateway({
       }
     }
     const targets = account?.targets ?? allTargets;
+    if (req.method === "GET" && req.url === "/v1/context-outcomes") {
+      return account?.contextLearner
+        ? json(res, 200, account.contextLearner.snapshot())
+        : json(res, 404, { error: "context_learning_disabled" });
+    }
     if (req.method === "GET" && req.url === "/v1/outcomes") {
       if (!account?.learning) return json(res, 404, { error: "learning_disabled" });
       try {
@@ -403,7 +408,11 @@ export function gateway({
       const chain = route.candidates;
       const end = performance.now() + deadline;
       const plans = new Map();
-      if (option.mode !== "full") {
+      const learner = account?.contextLearner;
+      const matched = learner && name === learner.check;
+      if (option.mode === "learned" && (!learner || (name !== undefined && !matched)))
+        return json(res, 400, { error: "invalid_context_learner" });
+      if (option.mode !== "full" || (matched && context)) {
         const retrieval = {
           signal: controller.signal,
           timeout: Math.min(1000, Math.floor(deadline / 3)),
@@ -411,6 +420,7 @@ export function gateway({
         route.context = {};
         for (const model of chain) {
           const plan = await contextPlan({
+            learner,
             retrieval,
             policy: context,
             option,
@@ -640,6 +650,23 @@ export function gateway({
                 value: { intValue: String(usage.completion_tokens) },
               },
             );
+          }
+          const preparedContext = plans.get(model);
+          if (
+            matched &&
+            check &&
+            preparedContext?.group &&
+            (reason === "success" || reason === "check_rejected")
+          ) {
+            const info = preparedContext.info;
+            learner.record({
+              model,
+              group: preparedContext.group,
+              applied: info.mode,
+              payload: outbound,
+              passed: reason === "success",
+              saving: info.mode === "full" ? 0 : 1 - info.after / info.before,
+            });
           }
           // Only the application's explicit verdict is evidence. Transport errors,
           // safety stops, malformed replies and timeouts say nothing about correctness.

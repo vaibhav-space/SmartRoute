@@ -1,3 +1,4 @@
+import { contextLearner } from "./context-learning.mjs";
 import { memoryOutcomes } from "./outcomes.mjs";
 import { shared } from "./shared.mjs";
 import { responseCache } from "./cache.mjs";
@@ -20,6 +21,7 @@ export function accounts(clients, targets, env = process.env) {
     cacheSeconds,
     ledger,
     learning,
+    contextLearning,
     learnFromChecks = false,
     minimum = 5,
   } of clients) {
@@ -50,6 +52,7 @@ export function accounts(clients, targets, env = process.env) {
     const receipts = new Map();
     records.set(digest(key), {
       learning,
+      contextLearner: contextLearner(contextLearning, allow),
       learnFromChecks,
       minimum,
       ...memoryOutcomes(),

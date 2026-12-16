@@ -15,7 +15,27 @@ export interface Target {
   tools?: boolean;
   preferFor?: import("../dist/index.js").TaskType[];
 }
+export interface ContextSnapshot {
+  version: 1;
+  check: string;
+  rows: Array<{
+    model: string;
+    group: "lexical_match" | "semantic_match";
+    strategy: "local" | "semantic";
+    pairs: number;
+    passed: number;
+    fullPassed: number;
+    regressions: number;
+    saved: number;
+  }>;
+}
 export type Client = {
+  contextLearning?: {
+    check: string;
+    mode?: "shadow" | "active" | "frozen";
+    minimum?: number;
+    seed?: ContextSnapshot;
+  };
   keyEnv: string;
   allow: string[];
   /** Optional per-client cache lifetime in seconds. */
@@ -49,7 +69,7 @@ export interface GatewayConfig {
   context?: {
     targets: string[];
     summarizer?: string;
-    mode?: "full" | "auto" | "local" | "semantic" | "adaptive";
+    mode?: "full" | "auto" | "local" | "semantic" | "adaptive" | "learned";
     /** Trusted batch encoder. Receives question followed by historical chunks. */
     embed?: (texts: string[], signal: AbortSignal) => Promise<ArrayLike<number>[]>;
     similarity?: number;

@@ -863,11 +863,22 @@ const contextTargets = [
 ];
 function contextSetup(
   t,
-  { context = compact, allow = ["writer", "strong"], budgetMicros = 100000, respond, checks } = {},
+  {
+    context = compact,
+    allow = ["writer", "strong"],
+    budgetMicros = 100000,
+    respond,
+    checks,
+    contextLearning,
+  } = {},
 ) {
   const calls = [];
   const cfg = providers(
-    { targets: contextTargets, context, clients: [{ keyEnv: "A", allow, budgetMicros }] },
+    {
+      targets: contextTargets,
+      context,
+      clients: [{ keyEnv: "A", allow, budgetMicros, contextLearning }],
+    },
     { A: "first" },
   );
   return setup(t, {
@@ -1386,5 +1397,198 @@ test("adaptive abstains on unavailable, failed, weak, diffuse or tied semantic e
     ).json();
     assert.equal(plan.context.strong.reason, reason);
     assert.equal(plan.context.strong.mode, "full");
+  }
+});
+
+const reviewed = { "x-smartroute-check": "review" };
+const learnerContext = { targets: ["strong"], keepTurns: 1, embed: semanticEmbed };
+const learnerConfig = { check: "review", minimum: 2, mode: "active" };
+function learnRequest(tag) {
+  const messages = semanticMessages();
+  messages[1].content += " " + tag;
+  return { messages };
+}
+test("learned context pairs only verified attempts and generalizes to a fresh conversation", async (t) => {
+  let pass = true;
+  const { send, read, calls } = await contextSetup(t, {
+    context: learnerContext,
+    contextLearning: learnerConfig,
+    checks: { review: () => (pass ? "accept" : "retry"), other: () => "accept" },
+  });
+  const preview = async () =>
+    (await (await send({ mode: "learned" }, learnRequest("unseen"), {}, "/route")).json()).context
+      .strong;
+  assert.equal((await preview()).learning.suggested, "adaptive");
+  assert.equal(calls.length, 0);
+  for (const tag of ["alpha", "beta"]) {
+    const body = learnRequest(tag);
+    pass = true;
+    await send({ mode: "full" }, body, reviewed);
+    await send({ mode: "semantic" }, body);
+    await send({ mode: "semantic" }, body, { "x-smartroute-check": "other" });
+    pass = false;
+    await send({ mode: "semantic" }, body, reviewed);
+    await send({ mode: "semantic" }, body, reviewed);
+    if (tag === "alpha") assert.equal((await preview()).learning.suggested, "adaptive");
+  }
+  const seed = await read("/context-outcomes");
+  assert.equal(seed.rows.length, 1);
+  assert.equal(seed.rows[0].pairs, 2);
+  assert.equal(seed.rows[0].passed, 0);
+  assert.equal(seed.rows[0].fullPassed, 2);
+  assert.equal(seed.rows[0].regressions, 2);
+  assert.doesNotMatch(JSON.stringify(seed), /alpha|beta|parcel|shipment|pharmacy/);
+  const info = await preview();
+  assert.equal(info.mode, "full");
+  assert.equal(info.learning.baseline, "semantic");
+  assert.equal(info.learning.suggested, "full");
+  pass = true;
+  const res = await send({ mode: "learned" }, learnRequest("unseen"), reviewed);
+  assert.equal(res.status, 200);
+  assert.equal(calls.at(-1).body.messages.length, semanticMessages().length);
+  assert.equal(
+    (await read("/receipts/" + res.headers.get("x-trace-id"))).context.strong.reason,
+    "verified_quality",
+  );
+  assert.equal(
+    (await send({ mode: "learned" }, learnRequest("x"), { "x-smartroute-check": "other" })).status,
+    400,
+  );
+});
+test("shadow suggests without changing delivery, frozen imports stay read-only and guards take precedence", async (t) => {
+  const seed = {
+    version: 1,
+    check: "review",
+    rows: [
+      {
+        model: "strong",
+        strategy: "semantic",
+        group: "semantic_match",
+        pairs: 4,
+        passed: 3,
+        fullPassed: 3,
+        regressions: 1,
+        saved: 2,
+      },
+    ],
+  };
+  for (const mode of ["shadow", "frozen"]) {
+    const { send, read } = await contextSetup(t, {
+      context: learnerContext,
+      contextLearning: { ...learnerConfig, mode, seed },
+      checks: { review: () => "accept" },
+    });
+    const preview = async (body) =>
+      (await (await send({ mode: "learned" }, body, {}, "/route")).json()).context.strong;
+    const info = await preview(learnRequest("fresh"));
+    assert.equal(info.mode, mode === "shadow" ? "semantic" : "full");
+    assert.equal(info.learning.suggested, "full");
+    const risky = learnRequest("fresh");
+    risky.messages[2].content = "Correction: different drop-off location.";
+    assert.equal((await preview(risky)).reason, "history_risk");
+    for (const strategy of ["semantic", "full"])
+      await send({ mode: strategy }, learnRequest("pair"), reviewed);
+    assert.equal((await read("/context-outcomes")).rows[0].pairs, mode === "shadow" ? 5 : 4);
+  }
+  assert.equal(seed.rows[0].pairs, 4);
+});
+test("training excludes check failures and unmatched payloads and isolates clients", async (t) => {
+  const clients = ["A", "B"].map((keyEnv) => ({
+    keyEnv,
+    allow: ["strong"],
+    budgetMicros: 100000,
+    contextLearning: learnerConfig,
+  }));
+  const cfg = providers(
+    { targets: contextTargets, context: learnerContext, clients },
+    { A: "first", B: "second" },
+  );
+  let verdict = "accept";
+  const { client, ask } = await setup(t, {
+    ...cfg,
+    checks: {
+      review: () => {
+        if (verdict === "error") throw Error();
+        return verdict;
+      },
+    },
+    send: async () => usageReply({ prompt_tokens: 8, completion_tokens: 2 }),
+  });
+  const send = (mode, secret, temperature = 0) =>
+    ask(
+      { model: "strong", ...learnRequest("item"), temperature, smartroute_context: { mode } },
+      { authorization: "Bearer " + secret, ...reviewed },
+    );
+  const rows = async (secret) =>
+    (
+      await (
+        await fetch(client.baseURL + "/context-outcomes", {
+          headers: { authorization: "Bearer " + secret },
+        })
+      ).json()
+    ).rows;
+  await send("full", "first");
+  await send("semantic", "second");
+  await send("semantic", "first", 1);
+  for (verdict of ["stop", "error"]) await send("semantic", "first");
+  assert.deepEqual(await rows("first"), []);
+  assert.deepEqual(await rows("second"), []);
+  verdict = "accept";
+  await send("semantic", "first");
+  assert.equal((await rows("first"))[0].pairs, 1);
+  assert.deepEqual(await rows("second"), []);
+});
+test("matched improvements and savings can switch strategies without overriding a guard", async (t) => {
+  const row = {
+    model: "strong",
+    strategy: "local",
+    group: "lexical_match",
+    pairs: 6,
+    passed: 5,
+    fullPassed: 5,
+    regressions: 0,
+    saved: 3,
+  };
+  const seed = {
+    version: 1,
+    check: "review",
+    rows: [row, { ...row, strategy: "semantic", passed: 6, saved: 2 }],
+  };
+  const { send } = await contextSetup(t, {
+    context: learnerContext,
+    contextLearning: { ...learnerConfig, mode: "frozen", seed },
+  });
+  const messages = semanticMessages();
+  messages.at(-1).content = "Where did the courier leave my parcel?";
+  const preview = async () =>
+    (await (await send({ mode: "learned" }, { messages }, {}, "/route")).json()).context.strong;
+  const info = await preview();
+  assert.equal(info.learning.baseline, "local");
+  assert.equal(info.mode, "semantic");
+  messages[1].content = "Never disclose the recipient.";
+  assert.equal((await preview()).mode, "full");
+  const other = await contextSetup(t);
+  assert.equal((await other.send({ mode: "learned" })).status, 400);
+});
+test("snapshot validation rejects crossed checks, inaccessible models and inconsistent pair counts", async () => {
+  const { contextLearner } = await import("../lab/context-learning.mjs");
+  const row = {
+    model: "strong",
+    strategy: "local",
+    group: "lexical_match",
+    pairs: 5,
+    passed: 4,
+    fullPassed: 5,
+    regressions: 1,
+    saved: 2,
+  };
+  const seed = { version: 1, check: "review", rows: [row] };
+  for (const invalid of [
+    { ...seed, check: "other" },
+    { ...seed, rows: [row, row] },
+    { ...seed, rows: [{ ...row, model: "other" }] },
+    { ...seed, rows: [{ ...row, regressions: 0 }] },
+  ]) {
+    assert.throws(() => contextLearner({ ...learnerConfig, seed: invalid }, ["strong"]));
   }
 });

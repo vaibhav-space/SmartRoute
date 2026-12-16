@@ -37,7 +37,7 @@ export function contextPolicy(config, targets) {
     !Number.isFinite(similarity) ||
     similarity <= 0 ||
     similarity > 1 ||
-    !["full", "auto", "local", "semantic", "adaptive"].includes(mode) ||
+    !["full", "auto", "local", "semantic", "adaptive", "learned"].includes(mode) ||
     !positive(keepTurns) ||
     !positive(maxSummaryTokens) ||
     (mode === "auto" && !source) ||
@@ -50,13 +50,14 @@ export function contextRequest(policy, option, body) {
   if (option === undefined) option = { mode: policy?.mode ?? "full" };
   if (
     !known(option, ["mode", "summary", "keepTurns"]) ||
-    !["auto", "manual", "full", "local", "semantic", "adaptive"].includes(option.mode)
+    !["auto", "manual", "full", "local", "semantic", "adaptive", "learned"].includes(option.mode)
   )
     return;
   if (option.mode !== "manual" && Object.keys(option).length !== 1) return;
   if (option.mode === "full") return { mode: "full" };
   if (!policy) return;
   if (option.mode === "semantic") return policy.embed ? { mode: "semantic" } : undefined;
+  if (option.mode === "learned") return { mode: "learned" };
   if (option.mode === "adaptive") return { mode: "adaptive" };
   if (option.mode === "local") return { mode: "local" };
   if (option.mode === "auto") return policy.summarizer ? { mode: "auto" } : undefined;
@@ -102,11 +103,47 @@ function partition(messages, keep) {
 }
 const plain = (reason) => ({ mode: "full", reason });
 export async function contextPlan(args) {
-  const plan = await planHistory(args);
-  if (args.option.mode === "adaptive") plan.info.requested = "adaptive";
-  return plan;
+  const { learner, policy, model, outbound, option } = args;
+  const learned = option.mode === "learned";
+  const requested = learned ? "adaptive" : option.mode;
+  const plan = await planHistory({ ...args, option: learned ? { mode: "adaptive" } : option });
+  if (requested === "adaptive") plan.info.requested = option.mode;
+  if (
+    !learner ||
+    !policy?.ids.has(model) ||
+    !["adaptive", "full", "local", "semantic"].includes(requested) ||
+    unsafeShape(outbound)
+  )
+    return plan;
+  const { older } = partition(outbound.messages, policy.keepTurns);
+  const question = outbound.messages.at(-1).content;
+  const turns = eligibleTurns(older, question);
+  if (!turns) return plan;
+  const choice = strategy(turns, question, outbound.messages, policy);
+  if (choice.mode === "full") return plan;
+  const group = choice.reason;
+  plan.group = group;
+  if (!learned) return plan;
+  // A learned preference can never reopen a guard that kept full history.
+  if (plan.info.mode === "full") return plan;
+  const decision = learner.decide(model, group);
+  const pick = decision.suggested;
+  let selected = plan;
+  if (decision.mode !== "shadow" && pick !== "adaptive" && pick !== plan.info.mode) {
+    if (pick === "full") selected = { info: plain("verified_quality") };
+    else if (pick === "semantic" && !policy.embed) selected = { info: plain("encoder_unavailable") };
+    else selected = await planHistory({ ...args, option: { mode: pick }, strict: true });
+  }
+  selected.info = {
+    ...selected.info,
+    requested: "learned",
+    learning: { ...decision, baseline: plan.info.mode },
+  };
+  selected.group = group;
+  return selected;
 }
 async function planHistory({
+  strict = false,
   retrieval,
   policy,
   option,
@@ -162,7 +199,10 @@ async function planHistory({
       retrieval.result ??= retrieve(turns, question, policy, retrieval.signal, retrieval.timeout);
       hit = await retrieval.result;
       if (hit.reason) return { info: plain(hit.reason) };
-      if (adaptive && (hit.peak < 0.4 || hit.gap < 0.04 || hit.seeds.size > turns.length / 3))
+      if (
+        (adaptive || strict) &&
+        (hit.peak < 0.4 || hit.gap < 0.04 || hit.seeds.size > turns.length / 3)
+      )
         return { info: { ...plain("semantic_uncertain"), retrievalMs: hit.retrievalMs } };
     }
     const picked = selectTurns(older, question, hit?.seeds);
