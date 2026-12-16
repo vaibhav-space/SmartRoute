@@ -1,6 +1,7 @@
 import { createGateway } from "../../lab/server.mjs";
 import { localEncoder } from "./context.mjs";
-import { scenarios, history } from "./conversations.mjs";
+const hard = process.argv[2] === "--hard";
+const { scenarios, history } = await import(hard ? "./hard.mjs" : "./conversations.mjs");
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
@@ -18,10 +19,17 @@ const targets = models.map((model, i) => ({
   baseURL: "https://generativelanguage.googleapis.com/v1beta/openai",
 }));
 const modes = ["full", "local", "semantic"];
-const rows = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], "utf8")).rows : [];
+if (hard) modes.push("adaptive");
+const resume = process.argv[hard ? 3 : 2];
+const prior = resume ? JSON.parse(readFileSync(resume, "utf8")) : undefined;
+if (prior) {
+  assert.deepEqual(prior.models, models);
+  assert.equal(prior.suite ?? "semantic", hard ? "hard" : "semantic");
+}
+const rows = prior?.rows ?? [];
 const total = () => rows.reduce((s, r) => s + r.debit, 0);
 const previous = total();
-const file = "semantic.local.json";
+const file = hard ? "adaptive.local.json" : "semantic.local.json";
 const embed = await localEncoder();
 const server = createGateway({
   targets,
@@ -46,7 +54,11 @@ async function request(path, body) {
 function save(budget) {
   writeFileSync(
     file + ".tmp",
-    JSON.stringify({ recorded: new Date().toISOString(), models, rows, budget }, null, 2) + "\n",
+    JSON.stringify(
+      { suite: hard ? "hard" : "semantic", recorded: new Date().toISOString(), models, rows, budget },
+      null,
+      2,
+    ) + "\n",
   );
   renameSync(file + ".tmp", file);
 }
@@ -55,7 +67,7 @@ async function worker(m) {
   let consecutive = 0;
   for (let i = m; i < scenarios.length; i += 2) {
     for (let j = 0; j < modes.length; j++) {
-      const mode = modes[(i + j) % 3];
+      const mode = modes[(i + j) % modes.length];
       if (rows.some((r) => r.i === i && r.mode === mode && r.status === 200)) continue;
       for (let retry = 0; retry < 3; retry++) {
         const { trace, status, data } = await request("chat/completions", {

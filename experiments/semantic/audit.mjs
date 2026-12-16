@@ -2,10 +2,13 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { localEncoder } from "./context.mjs";
-import { scenarios, history } from "./conversations.mjs";
+
 import { contextPlan, contextPolicy } from "../../lab/context.mjs";
 
-const { rows, models } = JSON.parse(readFileSync(process.argv[2] ?? "reports/semantic.json", "utf8"));
+const { rows, models, suite } = JSON.parse(
+  readFileSync(process.argv[2] ?? "reports/semantic.json", "utf8"),
+);
+const { scenarios, history } = await import(suite === "hard" ? "./hard.mjs" : "./conversations.mjs");
 const targets = models.map((id) => ({ id }));
 const policy = contextPolicy({ targets: models, embed: await localEncoder(), keepTurns: 1 }, targets);
 const differences = [];
@@ -22,6 +25,7 @@ for (const r of rows) {
   });
   assert.equal(plan.info.mode, r.context.mode, "selection changed for " + r.i + " " + r.mode);
   assert.equal(plan.info.after, r.context.after);
+  if (r.mode === "adaptive") assert.equal(plan.info.reason, r.context.reason);
   const messages = plan.messages ?? original;
   const dropped = scenarios[r.i][0]
     .split("|")

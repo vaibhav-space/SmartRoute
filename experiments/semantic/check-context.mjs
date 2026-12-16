@@ -27,3 +27,43 @@ test("MiniLM keeps the outage evidence despite a paraphrase", async () => {
   const originalIndexes = semantic.messages.map((m) => messages.indexOf(m));
   assert.ok(originalIndexes.every((idx, i) => idx >= 0 && (!i || idx > originalIndexes[i - 1])));
 });
+
+test("adaptive replay exercises all strategies and retains distant exceptions", async () => {
+  const { history: hardHistory } = await import("./hard.mjs");
+  const embed = await localEncoder();
+  let batches = 0;
+  const policy = contextPolicy(
+    {
+      targets: ["answer"],
+      keepTurns: 1,
+      embed: (...args) => {
+        batches++;
+        return embed(...args);
+      },
+    },
+    [{ id: "answer" }],
+  );
+  for (const [i, expected] of [
+    [0, "local"],
+    [28, "full"],
+    [12, "semantic"],
+  ]) {
+    const messages = hardHistory(i);
+    const plan = await contextPlan({
+      policy,
+      model: "answer",
+      option: { mode: "adaptive" },
+      outbound: { messages },
+      route: {},
+      retrieval: { signal: new AbortController().signal, timeout: 1000 },
+    });
+    assert.equal(plan.info.mode, expected);
+    assert.equal(plan.info.requested, "adaptive");
+    if (i === 28) {
+      assert.equal(plan.info.reason, "history_risk");
+      assert.equal(plan.messages, undefined);
+    }
+    if (i === 12) assert.ok(plan.messages.some((m) => m.content.includes("ferry")));
+  }
+  assert.equal(batches, 1);
+});

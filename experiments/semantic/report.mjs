@@ -1,11 +1,18 @@
 // Offline consistency checks for every recorded request, including failed attempts.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { scenarios } from "./conversations.mjs";
-const { models, rows, budget } = JSON.parse(
-  readFileSync(process.argv[2] ?? "reports/semantic.json", "utf8"),
-);
+
+const {
+  models,
+  rows,
+  budget,
+  suite = "semantic",
+} = JSON.parse(readFileSync(process.argv[2] ?? "reports/semantic.json", "utf8"));
+assert.ok(["semantic", "hard"].includes(suite));
+const hard = suite === "hard";
+const { scenarios } = await import(hard ? "./hard.mjs" : "./conversations.mjs");
 const modes = ["full", "local", "semantic"];
+if (hard) modes.push("adaptive");
 const sum = (a, f) => a.reduce((n, r) => n + f(r), 0);
 function median(values) {
   const v = values.sort((a, b) => a - b);
@@ -27,8 +34,15 @@ for (const r of rows) {
   assert.equal(r.attempt.outcome, "success");
   assert.ok(Number.isFinite(r.attempt.inputTokens) && r.attempt.inputTokens > 0);
   assert.ok(!r.context?.called);
-  if (r.context?.mode === r.mode) assert.ok(r.context.after < r.context.before);
-  else assert.equal(r.context?.mode ?? "full", "full");
+  const applied = r.context?.mode ?? "full";
+  if (r.mode === "adaptive") {
+    assert.equal(r.context.requested, "adaptive");
+    assert.ok(["full", "local", "semantic"].includes(applied));
+    assert.ok(r.context.reason);
+    if (applied === "local") assert.equal(r.context.reason, "lexical_match");
+    if (applied === "semantic") assert.equal(r.context.reason, "semantic_match");
+  } else assert.ok(applied === "full" || applied === r.mode);
+  if (applied !== "full") assert.ok(r.context.after <= r.context.before * 0.9);
   answers.set(key, r);
 }
 assert.equal(answers.size, scenarios.length * modes.length);
@@ -38,13 +52,23 @@ assert.equal(
   sum(rows, (r) => r.debit),
 );
 assert.equal(budget.remainingMicros + budget.spentMicros, budget.limitMicros);
-for (const [name, start, end] of [
-  ["All", 0, 36],
-  ["Paraphrases", 0, 12],
-  ["Corrections", 12, 20],
-  ["Linked facts", 20, 28],
-  ["Other", 28, 36],
-]) {
+const groups = hard
+  ? [
+      ["All", 0, 40],
+      ["Similar references", 0, 10],
+      ["Paraphrases", 10, 20],
+      ["Revisions and exceptions", 20, 30],
+      ["Linked facts", 30, 36],
+      ["Unanswerable", 36, 40],
+    ]
+  : [
+      ["All", 0, 36],
+      ["Paraphrases", 0, 12],
+      ["Corrections", 12, 20],
+      ["Linked facts", 20, 28],
+      ["Other", 28, 36],
+    ];
+for (const [name, start, end] of groups) {
   console.log(name);
   console.table(
     modes.map((mode) => {
@@ -54,7 +78,7 @@ for (const [name, start, end] of [
         mode,
         completed: completed.length,
         strict: completed.filter((r) => r.passed).length,
-        compressed: completed.filter((r) => r.context?.mode === mode).length,
+        compressed: completed.filter((r) => r.context?.after < r.context?.before).length,
         input: sum(completed, (r) => r.attempt.inputTokens),
         medianMs: median(completed.map((r) => r.ms)),
         errors: attempts.length - completed.length,
@@ -71,3 +95,21 @@ console.table(
     return [{ i, expected, ...Object.fromEntries(group.map((r) => [r.mode, r.answer])) }];
   }),
 );
+
+if (hard) {
+  const choices = [...answers.values()].filter((r) => r.mode === "adaptive");
+  console.table(
+    ["local", "semantic", "full"].map((mode) => {
+      const group = choices.filter((r) => r.context.mode === mode);
+      const baseline = group.map((r) => answers.get(r.i + ":full"));
+      return {
+        selected: mode,
+        cases: group.length,
+        strict: group.filter((r) => r.passed).length,
+        fullStrict: baseline.filter((r) => r.passed).length,
+        input: sum(group, (r) => r.attempt.inputTokens),
+        fullInput: sum(baseline, (r) => r.attempt.inputTokens),
+      };
+    }),
+  );
+}

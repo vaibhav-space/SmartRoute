@@ -181,7 +181,7 @@ export const scenarios = [
     "June",
   ],
 ];
-const notes = [
+export const notes = [
   "Facilities inspected the stair railings and refreshed the directory near the front entrance.",
   "Engineering tested a new search index and measured the delay under sustained traffic.",
   "The afternoon training session covers interview techniques and how to welcome new employees.",
