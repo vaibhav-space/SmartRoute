@@ -1056,6 +1056,192 @@
       body:has(#pause[aria-pressed="true"]) .wire:after {
         animation-play-state: paused;
       }
+
+      #journey.enabled header {
+        position: sticky;
+        top: 0;
+        background-color: white;
+      }
+      #journey.enabled .distance {
+        height: 245svh;
+      }
+      #journey.enabled .hero {
+        min-height: min(92svh, 940px);
+      }
+      #journey.enabled .introBlock {
+        display: grid;
+        align-items: center;
+      }
+      #journey.enabled .introBlock > div {
+        grid-area: 1/1;
+      }
+      #journey:not(.enabled) .chapter,
+      .introBlock > div[aria-hidden="true"] {
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .chapter {
+        max-width: 93%;
+      }
+      .chapter small,
+      .follow {
+        font: 600 13px var(--code);
+        color: var(--hot);
+      }
+      .chapter h2 {
+        font-size: clamp(38px, 4.3vw, 76px);
+        margin: 20px 0 0;
+        line-height: 1.06;
+        letter-spacing: -0.055em;
+      }
+      .chapter p {
+        margin: 20px 0 24px;
+        max-width: 43ch;
+      }
+      .chapter strong {
+        color: var(--ink);
+      }
+      .follow {
+        margin-top: 26px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .follow:before {
+        content: "↓";
+        font-size: 19px;
+      }
+      #journey:not(.enabled) .follow {
+        display: none;
+      }
+      #journey.tracing #expand {
+        display: none;
+      }
+      .tracing #layers span {
+        color: #50617a;
+        background: transparent;
+      }
+      .tracing #layers span.active {
+        color: var(--signal);
+        font-weight: 800;
+      }
+      .tracing #layers span:after {
+        display: none;
+      }
+      .timeline {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 22px;
+      }
+      .timeline i {
+        height: 3px;
+        width: 42px;
+        background: #dbe5f7;
+        border-radius: 4px;
+      }
+      .timeline i.done {
+        background: var(--signal);
+      }
+      @media (min-width: 821px) {
+        #journey.enabled .sceneControls {
+          bottom: max(6%, calc(50% - 38svh));
+        }
+      }
+      @media (max-width: 820px) {
+        #journey.enabled .hero {
+          justify-content: center;
+        }
+        #journey.enabled .introBlock {
+          padding: 20px 0 0;
+          width: 100%;
+        }
+        #journey.enabled .device {
+          width: min(110%, 54svh);
+        }
+        .chapter {
+          max-width: 100%;
+        }
+        .chapter h2 {
+          font-size: clamp(30px, 8vw, 48px);
+          margin-top: 12px;
+        }
+        .chapter p {
+          font-size: 16px;
+          margin: 14px 0;
+          width: 100%;
+        }
+        .follow {
+          margin-top: 14px;
+        }
+        .timeline {
+          margin-bottom: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .introBlock > div[aria-hidden="false"] {
+          animation: arrive 0.28s ease-out;
+        }
+        @keyframes arrive {
+          from {
+            opacity: 0.2;
+            transform: translateY(9px);
+          }
+        }
+      }
+      @media (max-height: 680px) and (max-width: 820px) {
+        #journey.enabled .hero {
+          min-height: 98svh;
+        }
+        #journey.enabled .introBlock {
+          padding-top: 6px;
+        }
+        #journey.enabled .introBlock p {
+          font-size: 14px;
+          line-height: 1.4;
+          margin: 10px 0;
+        }
+        #journey.enabled .introBlock h1 {
+          font-size: 36px;
+        }
+        #journey.enabled .introBlock h2 {
+          font-size: 27px;
+        }
+        #journey.enabled .device {
+          width: min(96%, 50svh);
+        }
+      }
+      @media (max-height: 500px) and (min-width: 580px) {
+        #journey.enabled .hero {
+          flex-direction: row;
+          justify-content: space-between;
+          min-height: 100svh;
+        }
+        #journey.enabled .introBlock {
+          width: 53%;
+          padding: 10px 0;
+        }
+        #journey.enabled .introBlock h1,
+        #journey.enabled .introBlock h2 {
+          font-size: 4vw;
+        }
+        #journey.enabled .introBlock p {
+          font-size: 14px;
+          margin: 10px 0;
+        }
+        #journey.enabled .device {
+          position: relative;
+          top: auto;
+          right: auto;
+          transform: none;
+          width: 47%;
+          margin: 0;
+        }
+        #journey.enabled .heroActions .btn {
+          padding: 0 8px;
+          font-size: 12px;
+          height: 36px;
+        }
+      }
     </style>
     <!-- Manrope via Fontsource 5.3.2. Icons via Simple Icons 13.21.0, CC0.
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -1207,107 +1393,174 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </svg>
       </button>
     </nav>
-    <header id="home">
-      <div class="wrap hero">
-        <div class="introBlock">
-          <h1>Route smarter.<br />Verify answers<span>.</span></h1>
-          <p>
-            SmartRoute is an open-source LLM gateway that selects a model, checks its answer against your
-            rules, and retries within budget.
-          </p>
-          <div class="heroActions">
-            <a href="#start" class="btn primary"
-              >Get started
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.9"
-                aria-hidden="true"
-              >
-                <path d="M3 12H21M14 5l7 7-7 7" /></svg></a
-            ><a href="#demo" class="btn"
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.9"
-                aria-hidden="true"
-              >
-                <path d="M6 4L20 12L6 20Z" />
-              </svg>
-              See it in action</a
-            >
+    <div id="journey">
+      <header id="home">
+        <div class="wrap hero">
+          <div class="introBlock">
+            <div>
+              <h1>Route smarter.<br />Verify answers<span>.</span></h1>
+              <p>
+                SmartRoute is an open-source LLM gateway that selects a model, checks its answer against
+                your rules, and retries within budget.
+              </p>
+              <div class="heroActions">
+                <a href="#start" class="btn primary"
+                  >Get started
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    stroke-width="1.9"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 12H21M14 5l7 7-7 7" /></svg></a
+                ><a href="#demo" class="btn"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    stroke-width="1.9"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 4L20 12L6 20Z" />
+                  </svg>
+                  See it in action</a
+                >
+              </div>
+              <a href="#request" class="follow">Follow the request</a>
+            </div>
+            <div class="chapter" aria-hidden="true">
+              <div class="timeline" aria-hidden="true">
+                <i class="done"></i><i></i><i></i><i></i><i></i>
+              </div>
+              <small>SR-020 / 01 &nbsp; Request</small>
+              <h2>“Refund my latest<br />eligible order.”</h2>
+              <p>
+                One order was final sale. The other arrived <strong>15 days ago</strong>, just outside
+                the 14-day return window. Can either be refunded?
+              </p>
+              <a class="inline" href="#demo">Skip to replay ↓</a>
+            </div>
+            <div class="chapter" aria-hidden="true">
+              <div class="timeline" aria-hidden="true">
+                <i class="done"></i><i class="done"></i><i></i><i></i><i></i>
+              </div>
+              <small>SR-020 / 02 &nbsp; Route</small>
+              <h2>Start with the<br />lower estimate.</h2>
+              <p>
+                SmartRoute checks which models are available and fit the budget. For this request,
+                <strong>Gemini 3.1 Flash-Lite</strong> has the lowest estimated cost.
+              </p>
+              <a class="inline" href="#demo">Skip to replay ↓</a>
+            </div>
+            <div class="chapter" aria-hidden="true">
+              <div class="timeline" aria-hidden="true">
+                <i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i>
+              </div>
+              <small>SR-020 / 03 &nbsp; Fallback</small>
+              <h2>The first model<br />is unavailable.</h2>
+              <p>
+                Gemini 3.1 returns <strong>HTTP 503</strong>. The budget covers another attempt, so
+                SmartRoute sends the request to <strong>Gemini 3.5 Flash-Lite</strong>.
+              </p>
+              <a class="inline" href="#demo">Skip to replay ↓</a>
+            </div>
+            <div class="chapter" aria-hidden="true">
+              <div class="timeline" aria-hidden="true">
+                <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i></i>
+              </div>
+              <small>SR-020 / 04 &nbsp; Verify</small>
+              <h2>Check the answer<br />against the rule.</h2>
+              <p>
+                Gemini 3.5 replies <strong>clarify</strong>. Neither order qualifies. The application’s
+                verifier compares the action and order ID with its expected result. Both match.
+              </p>
+              <a class="inline" href="#demo">Skip to replay ↓</a>
+            </div>
+            <div class="chapter" aria-hidden="true">
+              <div class="timeline" aria-hidden="true">
+                <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i
+                ><i class="done"></i>
+              </div>
+              <small>SR-020 / 05 &nbsp; Return</small>
+              <h2>One verified<br />answer.</h2>
+              <p>
+                The app receives <strong>clarify</strong> with an empty order ID. No refund is issued.
+                The receipt records both attempts and the budget they used.
+              </p>
+              <a class="inline" href="#demo">Inspect the receipt ↓</a>
+            </div>
           </div>
+          <figure
+            class="device"
+            aria-label="A rotating three-dimensional cutaway of the gateway with signals flowing between its layers"
+          >
+            <canvas width="800" height="680" aria-hidden="true"></canvas>
+            <figcaption id="layers" hidden>
+              <span>Route</span><span>Verify</span><span>Return</span>
+            </figcaption>
+            <div class="sceneControls">
+              <button
+                type="button"
+                aria-controls="layers"
+                id="expand"
+                aria-pressed="false"
+                title="Separate layers"
+                aria-label="Separate layers"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.9"
+                  aria-hidden="true"
+                >
+                  <path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="pause"
+                aria-pressed="false"
+                title="Pause animation"
+                aria-label="Pause animation"
+              >
+                <span class="playIcon"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    stroke-width="1.9"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 4L20 12L6 20Z" /></svg></span
+                ><span class="pauseIcon"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    stroke-width="1.9"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5V19M16 5V19" /></svg
+                ></span>
+              </button>
+            </div>
+          </figure>
         </div>
-        <figure
-          class="device"
-          aria-label="A rotating three-dimensional cutaway of the gateway with signals flowing between its layers"
-        >
-          <canvas width="800" height="680" aria-hidden="true"></canvas>
-          <figcaption id="layers" hidden>
-            <span>Route</span><span>Verify</span><span>Return</span>
-          </figcaption>
-          <div class="sceneControls">
-            <button
-              type="button"
-              aria-controls="layers"
-              id="expand"
-              aria-pressed="false"
-              title="Separate layers"
-              aria-label="Separate layers"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="1.9"
-                aria-hidden="true"
-              >
-                <path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              id="pause"
-              aria-pressed="false"
-              title="Pause animation"
-              aria-label="Pause animation"
-            >
-              <span class="playIcon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  stroke-width="1.9"
-                  aria-hidden="true"
-                >
-                  <path d="M6 4L20 12L6 20Z" /></svg></span
-              ><span class="pauseIcon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  stroke-width="1.9"
-                  aria-hidden="true"
-                >
-                  <path d="M8 5V19M16 5V19" /></svg
-              ></span>
-            </button>
-          </div>
-        </figure>
-      </div>
-    </header>
+      </header>
+      <div class="distance"><span id="request"></span></div>
+    </div>
     <div class="band">
       <div class="wrap platforms">
         <small>Works with</small
@@ -1890,6 +2143,33 @@ npm run fleet</pre
           pitch = 0,
           last,
           frame;
+        const journey = $("journey"),
+          chapters = [...journey.querySelectorAll(".introBlock>div")];
+        const labels = [...$("layers").children];
+        let progress = 0,
+          stage = 0;
+        function syncStory() {
+          const track = journey.querySelector(".distance").offsetHeight;
+          const fraction = track ? clamp(-journey.getBoundingClientRect().top / track, 0, 1) : 0;
+          const position = Math.min(5, fraction * 5.4);
+          if (position === progress) return;
+          progress = position;
+          const next = Math.round(progress);
+          if (next !== stage) {
+            stage = next;
+            journey.classList.toggle("tracing", stage > 0);
+            chapters.forEach((chapter, i) => chapter.setAttribute("aria-hidden", i !== stage));
+            labels.forEach((label, i) =>
+              label.classList.toggle("active", i === [-1, 0, 0, 0, 1, 2][stage]),
+            );
+            journey.style.setProperty("--signal", signalColor());
+            update();
+          }
+          request();
+        }
+        function signalColor() {
+          return stage === 3 ? "#c14313" : stage === 5 ? "#007358" : "#2057eb";
+        }
         const glyph = new Path2D(
           "M5 67H24L55 22H94L82 40H64L33 85H5Z M8 50L27 22H46L27 50Z M45 85L70 49H96L84 67H79L66 85Z",
         );
@@ -2245,10 +2525,101 @@ npm run fleet</pre
             ctx.restore();
           });
         }
+        // The packet follows the projected front edge of each plate. The detour
+        // on the routing layer represents the 503 and second model call.
+        function packet() {
+          // Pause briefly at each waypoint so the text and motion stay in sync.
+          const start = Math.floor(progress);
+          const u = clamp((progress - start - 0.2) / 0.8, 0, 1);
+          const t = paused ? stage : start + u * u * (3 - 2 * u);
+          const color = signalColor();
+          const points = [
+            [105, 160],
+            [262, 172],
+            [480, 232],
+            [480, 232],
+            [495, 353],
+            [492, 478],
+          ];
+          const retry = [
+            [480, 232],
+            [603, 193],
+            [716, 239],
+            [621, 295],
+            [480, 232],
+          ];
+          const segments = points.slice(1).map((end, i) => (i === 2 ? retry : [points[i], end]));
+          function trace(path, part, ink) {
+            const n = (path.length - 1) * part;
+            const j = Math.min(Math.floor(n), path.length - 2);
+            const tip = path[j].map((v, k) => v + (path[j + 1][k] - v) * (n - j));
+            const trail = drawPath([...path.slice(0, j + 1), tip]);
+            line(trail, "#ffffffde", 9);
+            line(trail, ink, 4);
+            return tip;
+          }
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          let tip;
+          for (const [i, path] of segments.entries()) {
+            if (t <= i) break;
+            tip = trace(path, Math.min(1, t - i), i === 2 ? "#d84d14" : i === 4 ? "#007358" : "#2057eb");
+          }
+          const [x, y] = tip;
+          const status = [
+            "",
+            "SR-020  /  Refund",
+            "Gemini 3.1 Flash-Lite",
+            "503  →  Gemini 3.5 Flash-Lite",
+            "Check passed  /  clarify",
+            "Verified  /  clarify",
+          ][stage];
+          ctx.font = "600 24px system-ui";
+          ctx.textAlign = "center";
+          const w = ctx.measureText(status).width + 46;
+          fill(round(463 - w / 2, 547, w, 54, 12), "#ffffffee");
+          line(round(463 - w / 2, 547, w, 54, 12), color + "44", 2);
+          ctx.fillStyle = color;
+          ctx.fillText(status, 463, 582);
+          glow(x, y, 56, 56, color + "88");
+          fill(circle(x, y, 19), "#ffffff");
+          fill(circle(x, y, 15), color);
+          line(
+            drawPath(
+              stage === 5
+                ? [
+                    [x - 7, y],
+                    [x - 2, y + 5],
+                    [x + 8, y - 6],
+                  ]
+                : [
+                    [x - 5, y - 3],
+                    [x + 5, y - 3],
+                  ],
+            ),
+            "white",
+            3,
+          );
+          if (stage !== 5)
+            line(
+              drawPath([
+                [x - 5, y + 3],
+                [x + 2, y + 3],
+              ]),
+              "white",
+              3,
+            );
+          ctx.restore();
+        }
         function render() {
           ctx.setTransform(scale, 0, 0, scale, 0, 0);
           ctx.clearRect(0, 0, 800, 680);
-          const r = 0.73 + angle + 0.028 * Math.sin(clock * 0.00048),
+          const r =
+              0.73 +
+              (stage && !paused ? 0.12 * Math.sin(progress * 2) : 0) +
+              angle +
+              0.028 * Math.sin(clock * 0.00048),
             f = 0.53 + tilt - 0.13 * amount;
           ax = Math.cos(r);
           ay = Math.sin(r) * f;
@@ -2271,6 +2642,7 @@ npm run fleet</pre
             linear(0, 0, 0, 680, "#0000", [0.13, "#000"], [0.82, "#000"], "#0000"),
           );
           ctx.globalCompositeOperation = "source-over";
+          if (stage) packet();
         }
         function step(now) {
           frame = 0;
@@ -2280,9 +2652,13 @@ npm run fleet</pre
           if (!paused) clock += dt;
           angle += (aim - angle) * 0.1;
           tilt += (pitch - tilt) * 0.1;
-          amount += ((open ? 1 : 0) - amount) * 0.14;
+          amount = stage
+            ? paused
+              ? 1
+              : Math.min(1, progress * 1.5)
+            : amount + (Number(open) - amount) * 0.14;
           render();
-          if (!paused || Math.abs(Number(open) - amount) > 0.001) request();
+          if (!paused || (!stage && Math.abs(Number(open) - amount) > 0.001)) request();
         }
         function request() {
           if (!frame && visible && !document.hidden) frame = requestAnimationFrame(step);
@@ -2298,7 +2674,7 @@ npm run fleet</pre
           render();
         }
         function update() {
-          $("layers").hidden = !open;
+          $("layers").hidden = !open && !stage;
           $("pause").setAttribute("aria-pressed", paused);
           $("pause").title = paused ? "Play animation" : "Pause animation";
           $("pause").setAttribute("aria-label", $("pause").title);
@@ -2330,6 +2706,21 @@ npm run fleet</pre
           aim = 0;
           pitch = 0;
         };
+        journey.classList.add("enabled");
+        journey.querySelector(".chapter:last-child a").onclick = () => {
+          load(original);
+          $("receipt").closest("details").open = true;
+        };
+        journey.querySelector(".follow").onclick = (e) => {
+          e.preventDefault();
+          scrollBy(
+            0,
+            journey.getBoundingClientRect().top + journey.querySelector(".distance").offsetHeight / 5.4,
+          );
+        };
+        window.addEventListener("scroll", syncStory, { passive: true });
+        window.addEventListener("resize", syncStory);
+        syncStory();
         new ResizeObserver(resize).observe(canvas);
         new IntersectionObserver((entries) => {
           visible = entries[0].isIntersecting;
