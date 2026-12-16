@@ -1,0 +1,6821 @@
+{
+  "recorded": "2026-12-16T17:05:28.536Z",
+  "settings": {
+    "risk": 1,
+    "maxLoss": 0.1,
+    "valueMicros": 2500
+  },
+  "rows": [
+    {
+      "i": 0,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "e18baebd4424ba90b8cac93eaa96fef4f20bbd2db8f3f3de11dc74d0bbec7165",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 0,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "e18baebd4424ba90b8cac93eaa96fef4f20bbd2db8f3f3de11dc74d0bbec7165",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 0,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "e18baebd4424ba90b8cac93eaa96fef4f20bbd2db8f3f3de11dc74d0bbec7165",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 0,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "e18baebd4424ba90b8cac93eaa96fef4f20bbd2db8f3f3de11dc74d0bbec7165",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 0,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "e18baebd4424ba90b8cac93eaa96fef4f20bbd2db8f3f3de11dc74d0bbec7165",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 0,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "e18baebd4424ba90b8cac93eaa96fef4f20bbd2db8f3f3de11dc74d0bbec7165",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 1,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "e9b2b6f8ae597ee078e3bd4b5581bcb3b4b1eb4748a12f2e8674c96d3bf998a8",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 1,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "471a07ab3d109bcd189d878e8db6da640bb77cbe2bf73e5e1bc1326c5e4eb3f7",
+      "info": {
+        "mode": "local",
+        "before": 955,
+        "after": 558,
+        "retainedTurns": 12,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 1,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "471a07ab3d109bcd189d878e8db6da640bb77cbe2bf73e5e1bc1326c5e4eb3f7",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 955,
+        "after": 558,
+        "retainedTurns": 12,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 1,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "471a07ab3d109bcd189d878e8db6da640bb77cbe2bf73e5e1bc1326c5e4eb3f7",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 955,
+        "after": 558,
+        "retainedTurns": 12,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 1,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "471a07ab3d109bcd189d878e8db6da640bb77cbe2bf73e5e1bc1326c5e4eb3f7",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 955,
+        "after": 558,
+        "retainedTurns": 12,
+        "olderTurns": 21,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 7,
+              "passed": 7,
+              "fullPassed": 7,
+              "regressions": 0,
+              "meanReduction": 0.533641494866354
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 7,
+              "passed": 7,
+              "fullPassed": 7,
+              "regressions": 0,
+              "meanReduction": 0.533641494866354
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 1,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "e9b2b6f8ae597ee078e3bd4b5581bcb3b4b1eb4748a12f2e8674c96d3bf998a8",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 7,
+              "wins": 0,
+              "losses": 0,
+              "ties": 7,
+              "mean": 0,
+              "sd": 0.10540925533894598,
+              "savedMicros": 119.1,
+              "adjusted": -0.10540925533894598,
+              "utility": -0.05776925533894598,
+              "reason": "quality_guard"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "7ddfaa86b2caea6d2710d698200a251c3850850b6b7272070d20119344720b72",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 2,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "3d3cc11739e9d9163d52095d3b130050bddb2aa9440e0fba22b3e9e979b27e79",
+      "info": {
+        "mode": "local",
+        "before": 1436,
+        "after": 420,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 2,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "3d3cc11739e9d9163d52095d3b130050bddb2aa9440e0fba22b3e9e979b27e79",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 1436,
+        "after": 420,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 2,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "3d3cc11739e9d9163d52095d3b130050bddb2aa9440e0fba22b3e9e979b27e79",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1436,
+        "after": 420,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 2,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "3d3cc11739e9d9163d52095d3b130050bddb2aa9440e0fba22b3e9e979b27e79",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1436,
+        "after": 420,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "3d3cc11739e9d9163d52095d3b130050bddb2aa9440e0fba22b3e9e979b27e79",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1436,
+        "after": 420,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 254,
+              "adjusted": -0.09534625892455924,
+              "utility": 0.006253741075440758,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 3,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "870c22cc1f3b55306704cdde14201cc64e01201c88e89f0fba8fe0d6d16a965f",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 3,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "870c22cc1f3b55306704cdde14201cc64e01201c88e89f0fba8fe0d6d16a965f",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 3,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "870c22cc1f3b55306704cdde14201cc64e01201c88e89f0fba8fe0d6d16a965f",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 3,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "870c22cc1f3b55306704cdde14201cc64e01201c88e89f0fba8fe0d6d16a965f",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 3,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "870c22cc1f3b55306704cdde14201cc64e01201c88e89f0fba8fe0d6d16a965f",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 3,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "870c22cc1f3b55306704cdde14201cc64e01201c88e89f0fba8fe0d6d16a965f",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 4,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "719f0e94ace56264f95c771bd98863cf301fbd66896f04387c651ed8b5527864",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 4,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "ea5e1708d9f3fa2e7ac1e161f1447d979dc9f7825f5449613dfc95b327c18c80",
+      "info": {
+        "mode": "local",
+        "before": 947,
+        "after": 455,
+        "retainedTurns": 10,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 4,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "ea5e1708d9f3fa2e7ac1e161f1447d979dc9f7825f5449613dfc95b327c18c80",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 947,
+        "after": 455,
+        "retainedTurns": 10,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 4,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "ea5e1708d9f3fa2e7ac1e161f1447d979dc9f7825f5449613dfc95b327c18c80",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 947,
+        "after": 455,
+        "retainedTurns": 10,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 4,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "ea5e1708d9f3fa2e7ac1e161f1447d979dc9f7825f5449613dfc95b327c18c80",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 947,
+        "after": 455,
+        "retainedTurns": 10,
+        "olderTurns": 21,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 4,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "719f0e94ace56264f95c771bd98863cf301fbd66896f04387c651ed8b5527864",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 123,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.04614625892455924,
+              "reason": "low_utility"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 123,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.04614625892455924,
+              "reason": "low_utility"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 5,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "7dee50a4b3b8b87feb7e68d7ca0dc916bfea88f250f5d5dfa828c4f439b53270",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 5,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "fe5255bf0730a25714e8d1fea57d068059684df33c8aceb9275f9a2bc373011d",
+      "info": {
+        "mode": "local",
+        "before": 1439,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 5,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "fe5255bf0730a25714e8d1fea57d068059684df33c8aceb9275f9a2bc373011d",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 1439,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 5,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "fe5255bf0730a25714e8d1fea57d068059684df33c8aceb9275f9a2bc373011d",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1439,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 5,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "fe5255bf0730a25714e8d1fea57d068059684df33c8aceb9275f9a2bc373011d",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1439,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 7,
+              "passed": 7,
+              "fullPassed": 7,
+              "regressions": 0,
+              "meanReduction": 0.533641494866354
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 7,
+              "passed": 7,
+              "fullPassed": 7,
+              "regressions": 0,
+              "meanReduction": 0.533641494866354
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 5,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "7dee50a4b3b8b87feb7e68d7ca0dc916bfea88f250f5d5dfa828c4f439b53270",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 7,
+              "wins": 0,
+              "losses": 0,
+              "ties": 7,
+              "mean": 0,
+              "sd": 0.10540925533894598,
+              "savedMicros": 307.5,
+              "adjusted": -0.10540925533894598,
+              "utility": 0.017590744661054022,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 7,
+              "wins": 0,
+              "losses": 0,
+              "ties": 7,
+              "mean": 0,
+              "sd": 0.10540925533894598,
+              "savedMicros": 307.5,
+              "adjusted": -0.10540925533894598,
+              "utility": 0.017590744661054022,
+              "reason": "quality_guard"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 6,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "09a2060f99ae8115dca8011bbcda94a2f23a4c57dd1845c9cd66f4cb6ecb3d55",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 6,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "2766def15ef455fad695283fdce2a6f99436f81e69335ce5fcbd29a213a755e4",
+      "info": {
+        "mode": "local",
+        "before": 539,
+        "after": 363,
+        "retainedTurns": 8,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 6,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "2766def15ef455fad695283fdce2a6f99436f81e69335ce5fcbd29a213a755e4",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 539,
+        "after": 363,
+        "retainedTurns": 8,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 6,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "2766def15ef455fad695283fdce2a6f99436f81e69335ce5fcbd29a213a755e4",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 539,
+        "after": 363,
+        "retainedTurns": 8,
+        "olderTurns": 12,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 6,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "2766def15ef455fad695283fdce2a6f99436f81e69335ce5fcbd29a213a755e4",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 539,
+        "after": 363,
+        "retainedTurns": 8,
+        "olderTurns": 12,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 6,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "09a2060f99ae8115dca8011bbcda94a2f23a4c57dd1845c9cd66f4cb6ecb3d55",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 44,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.07774625892455923,
+              "reason": "low_utility"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 44,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.07774625892455923,
+              "reason": "low_utility"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 7,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "b16c043fbb1bcf0fd834460680914369474cb8fb57c8017da1843554c2396c6c",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 7,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "a440c96d30a3ce796fae6b3003308c38089a818584a676a719777dd2471ab704",
+      "info": {
+        "mode": "local",
+        "before": 954,
+        "after": 427,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 7,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "a440c96d30a3ce796fae6b3003308c38089a818584a676a719777dd2471ab704",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 954,
+        "after": 427,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 7,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "a440c96d30a3ce796fae6b3003308c38089a818584a676a719777dd2471ab704",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 954,
+        "after": 427,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 7,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "a440c96d30a3ce796fae6b3003308c38089a818584a676a719777dd2471ab704",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 954,
+        "after": 427,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 7,
+              "passed": 7,
+              "fullPassed": 7,
+              "regressions": 0,
+              "meanReduction": 0.533641494866354
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 7,
+              "passed": 7,
+              "fullPassed": 7,
+              "regressions": 0,
+              "meanReduction": 0.533641494866354
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 7,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "b16c043fbb1bcf0fd834460680914369474cb8fb57c8017da1843554c2396c6c",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 7,
+              "wins": 0,
+              "losses": 0,
+              "ties": 7,
+              "mean": 0,
+              "sd": 0.10540925533894598,
+              "savedMicros": 158.1,
+              "adjusted": -0.10540925533894598,
+              "utility": -0.04216925533894597,
+              "reason": "quality_guard"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 8,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "d4452a632360f7a95bb1184da9a6e8fc1d205c97e08daf538a223f28b57e563c",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 8,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "54ad0d4092d2fda045d66a092945ed9289958d374f583ae157eb3705d0bb2905",
+      "info": {
+        "mode": "local",
+        "before": 1435,
+        "after": 761,
+        "retainedTurns": 17,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 8,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "54ad0d4092d2fda045d66a092945ed9289958d374f583ae157eb3705d0bb2905",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 1435,
+        "after": 761,
+        "retainedTurns": 17,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 8,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "54ad0d4092d2fda045d66a092945ed9289958d374f583ae157eb3705d0bb2905",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1435,
+        "after": 761,
+        "retainedTurns": 17,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 8,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "54ad0d4092d2fda045d66a092945ed9289958d374f583ae157eb3705d0bb2905",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1435,
+        "after": 761,
+        "retainedTurns": 17,
+        "olderTurns": 32,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 8,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "d4452a632360f7a95bb1184da9a6e8fc1d205c97e08daf538a223f28b57e563c",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 168.5,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.027946258924559236,
+              "reason": "low_utility"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 9,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "c9dea155f922b1be58526a2b31fa26de793f8545ce7b41d850cfe4b99758eb7d",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 9,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "c9dea155f922b1be58526a2b31fa26de793f8545ce7b41d850cfe4b99758eb7d",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 9,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "c9dea155f922b1be58526a2b31fa26de793f8545ce7b41d850cfe4b99758eb7d",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 9,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "c9dea155f922b1be58526a2b31fa26de793f8545ce7b41d850cfe4b99758eb7d",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 9,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "c9dea155f922b1be58526a2b31fa26de793f8545ce7b41d850cfe4b99758eb7d",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 9,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "c9dea155f922b1be58526a2b31fa26de793f8545ce7b41d850cfe4b99758eb7d",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 10,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "889d3512f6599a1b7ff341aea649a72d407aa7af1597f00e6cf792933ce03341",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 10,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "77f840ce52a60e01facf422f445426b7d270be2c934565bf041d5185102db891",
+      "info": {
+        "mode": "local",
+        "before": 941,
+        "after": 580,
+        "retainedTurns": 13,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 10,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "77f840ce52a60e01facf422f445426b7d270be2c934565bf041d5185102db891",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 941,
+        "after": 580,
+        "retainedTurns": 13,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 10,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "77f840ce52a60e01facf422f445426b7d270be2c934565bf041d5185102db891",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 941,
+        "after": 580,
+        "retainedTurns": 13,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 10,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "77f840ce52a60e01facf422f445426b7d270be2c934565bf041d5185102db891",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 941,
+        "after": 580,
+        "retainedTurns": 13,
+        "olderTurns": 21,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 10,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "889d3512f6599a1b7ff341aea649a72d407aa7af1597f00e6cf792933ce03341",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 90.25,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.05924625892455924,
+              "reason": "low_utility"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 90.25,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.05924625892455924,
+              "reason": "low_utility"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 11,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "b451bef8c272066c81c92863c1d6f1c7583458037d8775c25a10c560354a10a0",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 11,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "af7d76f758f368d218c71bf28111c2e9e4e3e3535de31bb396b4057d81fd25d6",
+      "info": {
+        "mode": "local",
+        "before": 1439,
+        "after": 639,
+        "retainedTurns": 14,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 11,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "af7d76f758f368d218c71bf28111c2e9e4e3e3535de31bb396b4057d81fd25d6",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 1439,
+        "after": 639,
+        "retainedTurns": 14,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 11,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "af7d76f758f368d218c71bf28111c2e9e4e3e3535de31bb396b4057d81fd25d6",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1439,
+        "after": 639,
+        "retainedTurns": 14,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 11,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "af7d76f758f368d218c71bf28111c2e9e4e3e3535de31bb396b4057d81fd25d6",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1439,
+        "after": 639,
+        "retainedTurns": 14,
+        "olderTurns": 32,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 7,
+              "passed": 7,
+              "fullPassed": 7,
+              "regressions": 0,
+              "meanReduction": 0.533641494866354
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 7,
+              "passed": 7,
+              "fullPassed": 7,
+              "regressions": 0,
+              "meanReduction": 0.533641494866354
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 11,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "b451bef8c272066c81c92863c1d6f1c7583458037d8775c25a10c560354a10a0",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 7,
+              "wins": 0,
+              "losses": 0,
+              "ties": 7,
+              "mean": 0,
+              "sd": 0.10540925533894598,
+              "savedMicros": 240,
+              "adjusted": -0.10540925533894598,
+              "utility": -0.009409255338945974,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 7,
+              "wins": 0,
+              "losses": 0,
+              "ties": 7,
+              "mean": 0,
+              "sd": 0.10540925533894598,
+              "savedMicros": 240,
+              "adjusted": -0.10540925533894598,
+              "utility": -0.009409255338945974,
+              "reason": "quality_guard"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 12,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "9e9fc11a9fef750bf828624bfa638dc4b33f4fb6d2f2e3139ee898aec5dd35da",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 12,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "9e9fc11a9fef750bf828624bfa638dc4b33f4fb6d2f2e3139ee898aec5dd35da",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 12,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "a0975c2bebba50036b4e535c385f76adab0d8cdea63a63c56e35056972e7f41a",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 551,
+        "after": 376,
+        "retainedTurns": 8,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 12,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "9e9fc11a9fef750bf828624bfa638dc4b33f4fb6d2f2e3139ee898aec5dd35da",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 12,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "9e9fc11a9fef750bf828624bfa638dc4b33f4fb6d2f2e3139ee898aec5dd35da",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 12,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "9e9fc11a9fef750bf828624bfa638dc4b33f4fb6d2f2e3139ee898aec5dd35da",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 13,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "6baf99bee859235e706b12c37f70271aae39918b02db4252f0f16d1452f3fb69",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 13,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "6baf99bee859235e706b12c37f70271aae39918b02db4252f0f16d1452f3fb69",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 13,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "d300eb9daa80ed460fb96ef66aba3e8bef080c6d2b622e815eaacb17e8cf055f",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 941,
+        "after": 302,
+        "retainedTurns": 6,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 13,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "6baf99bee859235e706b12c37f70271aae39918b02db4252f0f16d1452f3fb69",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 13,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "6baf99bee859235e706b12c37f70271aae39918b02db4252f0f16d1452f3fb69",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 13,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "6baf99bee859235e706b12c37f70271aae39918b02db4252f0f16d1452f3fb69",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 14,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "2894a97c8da1c0149de5028ce39d46fd219a7f699dbc9e9f5581a45fd15c9ff5",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 14,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "2894a97c8da1c0149de5028ce39d46fd219a7f699dbc9e9f5581a45fd15c9ff5",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 14,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "dcdb70420c8bb599a6695779e774ba8723af1087aee8929376f3234cb3d1e147",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 1435,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 14,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "dcdb70420c8bb599a6695779e774ba8723af1087aee8929376f3234cb3d1e147",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 2,
+        "before": 1435,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 14,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "dcdb70420c8bb599a6695779e774ba8723af1087aee8929376f3234cb3d1e147",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 2,
+        "before": 1435,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5735849395717503
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "passed": 22,
+              "fullPassed": 20,
+              "regressions": 0,
+              "meanReduction": 0.5019322936704212
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 14,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "dcdb70420c8bb599a6695779e774ba8723af1087aee8929376f3234cb3d1e147",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 2,
+        "before": 1435,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "wins": 2,
+              "losses": 0,
+              "ties": 22,
+              "mean": 0.07692307692307693,
+              "sd": 0.06367377959722795,
+              "savedMicros": 254.75,
+              "adjusted": 0.01324929732584898,
+              "utility": 0.11514929732584898,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 15,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "dd4cf92bc31decc2472a5fc017c0a6b5b2f33a78bb377666008174e8defded85",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 15,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "dd4cf92bc31decc2472a5fc017c0a6b5b2f33a78bb377666008174e8defded85",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 15,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "757e13e435396487d06569e42d4bce56b5a8560304724321964087723fbf9fee",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 542,
+        "after": 245,
+        "retainedTurns": 5,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 15,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "757e13e435396487d06569e42d4bce56b5a8560304724321964087723fbf9fee",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 542,
+        "after": 245,
+        "retainedTurns": 5,
+        "olderTurns": 12,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 15,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "dd4cf92bc31decc2472a5fc017c0a6b5b2f33a78bb377666008174e8defded85",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 15,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "757e13e435396487d06569e42d4bce56b5a8560304724321964087723fbf9fee",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 542,
+        "after": 245,
+        "retainedTurns": 5,
+        "olderTurns": 12,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 89.1,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.029727101142327177,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "9d0c069254c46b9fa4235b551ff04d4f9ad4e46b4072352d154a80787bf13fda",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "19edbeb7dd400d6380980e6d838d485a54880d55815844b5e8d89e4e982201f6",
+      "info": {
+        "mode": "local",
+        "before": 947,
+        "after": 300,
+        "retainedTurns": 6,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "438d2b3fc705803f9f68d2cab3b168127612972bf363f607b7b15de026c9eee5",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 947,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "438d2b3fc705803f9f68d2cab3b168127612972bf363f607b7b15de026c9eee5",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 947,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "438d2b3fc705803f9f68d2cab3b168127612972bf363f607b7b15de026c9eee5",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 947,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5735849395717503
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "passed": 22,
+              "fullPassed": 20,
+              "regressions": 0,
+              "meanReduction": 0.5019322936704212
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "438d2b3fc705803f9f68d2cab3b168127612972bf363f607b7b15de026c9eee5",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 947,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "wins": 1,
+              "losses": 3,
+              "ties": 9,
+              "mean": -0.13333333333333333,
+              "sd": 0.14043582955293932,
+              "savedMicros": 161.75,
+              "adjusted": -0.2737691628862726,
+              "utility": -0.20906916288627264,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "wins": 2,
+              "losses": 0,
+              "ties": 22,
+              "mean": 0.07692307692307693,
+              "sd": 0.06367377959722795,
+              "savedMicros": 133.25,
+              "adjusted": 0.01324929732584898,
+              "utility": 0.06654929732584898,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "ff69d2142bd514091fc30f094272b09074b7c22107d16b6b5c5cf87ddaa3c644",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "0a3adcf9f2e9c48a3be2397be1291436bdb4a2921f7d4c2af3a27a09b038c04a",
+      "info": {
+        "mode": "local",
+        "before": 1431,
+        "after": 271,
+        "retainedTurns": 5,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "8833146aa0c9878d6bcf8ebbbf2f424fa1e509a2cb847b7ce0785a44c58c3959",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 1431,
+        "after": 342,
+        "retainedTurns": 7,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "8833146aa0c9878d6bcf8ebbbf2f424fa1e509a2cb847b7ce0785a44c58c3959",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 1431,
+        "after": 342,
+        "retainedTurns": 7,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "ff69d2142bd514091fc30f094272b09074b7c22107d16b6b5c5cf87ddaa3c644",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "8833146aa0c9878d6bcf8ebbbf2f424fa1e509a2cb847b7ce0785a44c58c3959",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 1431,
+        "after": 342,
+        "retainedTurns": 7,
+        "olderTurns": 32,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "wins": 1,
+              "losses": 3,
+              "ties": 11,
+              "mean": -0.11764705882352941,
+              "sd": 0.12478354962115545,
+              "savedMicros": 348,
+              "adjusted": -0.24243060844468486,
+              "utility": -0.10323060844468487,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 326.7,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.12476710114232717,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 18,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "d8a21a5b5459db7dbf39fb553ba17d958fb88a1d4752bb14a747d6e7f75c5d68",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 18,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "d8a21a5b5459db7dbf39fb553ba17d958fb88a1d4752bb14a747d6e7f75c5d68",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 18,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "d8a21a5b5459db7dbf39fb553ba17d958fb88a1d4752bb14a747d6e7f75c5d68",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 18,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "d8a21a5b5459db7dbf39fb553ba17d958fb88a1d4752bb14a747d6e7f75c5d68",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 18,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "d8a21a5b5459db7dbf39fb553ba17d958fb88a1d4752bb14a747d6e7f75c5d68",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 18,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "d8a21a5b5459db7dbf39fb553ba17d958fb88a1d4752bb14a747d6e7f75c5d68",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 19,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "f23885b16ca56d2460acc19f62c7f8f6a345fb138fc707b3126732f6f803418f",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 19,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "f23885b16ca56d2460acc19f62c7f8f6a345fb138fc707b3126732f6f803418f",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 19,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "0c399bdcd9813fa82199da6ba2a2646a91b4854a3feadd054e9a6edcf288ca24",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 946,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 19,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "0c399bdcd9813fa82199da6ba2a2646a91b4854a3feadd054e9a6edcf288ca24",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 946,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 19,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "f23885b16ca56d2460acc19f62c7f8f6a345fb138fc707b3126732f6f803418f",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 19,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "0c399bdcd9813fa82199da6ba2a2646a91b4854a3feadd054e9a6edcf288ca24",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 946,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 159,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.05768710114232718,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 20,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "73909f74942014c3403282262d24ff5919fa9fb36ec6159ec88fc54ccc28f351",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 20,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "7728966a587ac3a37e49b46be3c439e7bb63876578c36b0b8650d05977f39f15",
+      "info": {
+        "mode": "local",
+        "before": 1447,
+        "after": 584,
+        "retainedTurns": 12,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 20,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "73909f74942014c3403282262d24ff5919fa9fb36ec6159ec88fc54ccc28f351",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 20,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "73909f74942014c3403282262d24ff5919fa9fb36ec6159ec88fc54ccc28f351",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 20,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "73909f74942014c3403282262d24ff5919fa9fb36ec6159ec88fc54ccc28f351",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 20,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "73909f74942014c3403282262d24ff5919fa9fb36ec6159ec88fc54ccc28f351",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "908af35ae2e6b1129bb692787630e28aff5c29f937d5aafc32aedb6bbed68d9a",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "4c330a7428b6c545b663fc4c5a9a250126da22cb56de436820d742ccce45ca16",
+      "info": {
+        "mode": "local",
+        "before": 530,
+        "after": 266,
+        "retainedTurns": 5,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "60edfdb6560d34ed41ea646dfee3a60c9b0978bd0dad3d76b2548c0fb84eb97a",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 530,
+        "after": 398,
+        "retainedTurns": 9,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "60edfdb6560d34ed41ea646dfee3a60c9b0978bd0dad3d76b2548c0fb84eb97a",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 530,
+        "after": 398,
+        "retainedTurns": 9,
+        "olderTurns": 12,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "908af35ae2e6b1129bb692787630e28aff5c29f937d5aafc32aedb6bbed68d9a",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "60edfdb6560d34ed41ea646dfee3a60c9b0978bd0dad3d76b2548c0fb84eb97a",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 530,
+        "after": 398,
+        "retainedTurns": 9,
+        "olderTurns": 12,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "wins": 1,
+              "losses": 3,
+              "ties": 11,
+              "mean": -0.11764705882352941,
+              "sd": 0.12478354962115545,
+              "savedMicros": 79.2,
+              "adjusted": -0.24243060844468486,
+              "utility": -0.21075060844468485,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 39.6,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.009927101142327178,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 22,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "32ab76efcf79ffa57cc3f88af5f280bdc49321b2ac12e3042f07dc94ce404181",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 22,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "32ab76efcf79ffa57cc3f88af5f280bdc49321b2ac12e3042f07dc94ce404181",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 22,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "133fa1595d717ec19a94e5704af4f0175707e3994c80ace5f410c0db510ce146",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 937,
+        "after": 290,
+        "retainedTurns": 6,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 22,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "133fa1595d717ec19a94e5704af4f0175707e3994c80ace5f410c0db510ce146",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 937,
+        "after": 290,
+        "retainedTurns": 6,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 22,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "133fa1595d717ec19a94e5704af4f0175707e3994c80ace5f410c0db510ce146",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 937,
+        "after": 290,
+        "retainedTurns": 6,
+        "olderTurns": 21,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5735849395717503
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "passed": 22,
+              "fullPassed": 20,
+              "regressions": 0,
+              "meanReduction": 0.5019322936704212
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 22,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "133fa1595d717ec19a94e5704af4f0175707e3994c80ace5f410c0db510ce146",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 937,
+        "after": 290,
+        "retainedTurns": 6,
+        "olderTurns": 21,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "wins": 2,
+              "losses": 0,
+              "ties": 22,
+              "mean": 0.07692307692307693,
+              "sd": 0.06367377959722795,
+              "savedMicros": 161.75,
+              "adjusted": 0.01324929732584898,
+              "utility": 0.07794929732584897,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 23,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "eab5a389db9176a9f41ffe827f46814fd7d2132a3b54868b310eaf6269d64428",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 23,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "eab5a389db9176a9f41ffe827f46814fd7d2132a3b54868b310eaf6269d64428",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 23,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "238d98405712c2e19cd2e2bb2b1e886a553f0d3a8c729e17f0c7fa032cf5fd64",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 1430,
+        "after": 419,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 23,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "238d98405712c2e19cd2e2bb2b1e886a553f0d3a8c729e17f0c7fa032cf5fd64",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 1430,
+        "after": 419,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 23,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "eab5a389db9176a9f41ffe827f46814fd7d2132a3b54868b310eaf6269d64428",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 23,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "238d98405712c2e19cd2e2bb2b1e886a553f0d3a8c729e17f0c7fa032cf5fd64",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 1430,
+        "after": 419,
+        "retainedTurns": 9,
+        "olderTurns": 32,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 303.3,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.11540710114232719,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 24,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "00a38ed5c5bae52d98203d26969cb5bbcb18c598fa39dfa3b193c4021875969b",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 24,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "00a38ed5c5bae52d98203d26969cb5bbcb18c598fa39dfa3b193c4021875969b",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 24,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "68478f97ec7d21388fe14bae4e1b884f0895f846353fec0873d92346b5406f78",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 551,
+        "after": 365,
+        "retainedTurns": 8,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 24,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "68478f97ec7d21388fe14bae4e1b884f0895f846353fec0873d92346b5406f78",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 551,
+        "after": 365,
+        "retainedTurns": 8,
+        "olderTurns": 12,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 24,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "68478f97ec7d21388fe14bae4e1b884f0895f846353fec0873d92346b5406f78",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 551,
+        "after": 365,
+        "retainedTurns": 8,
+        "olderTurns": 12,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5735849395717503
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "passed": 22,
+              "fullPassed": 20,
+              "regressions": 0,
+              "meanReduction": 0.5019322936704212
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 24,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "68478f97ec7d21388fe14bae4e1b884f0895f846353fec0873d92346b5406f78",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 551,
+        "after": 365,
+        "retainedTurns": 8,
+        "olderTurns": 12,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "wins": 2,
+              "losses": 0,
+              "ties": 22,
+              "mean": 0.07692307692307693,
+              "sd": 0.06367377959722795,
+              "savedMicros": 46.5,
+              "adjusted": 0.01324929732584898,
+              "utility": 0.03184929732584898,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "4c2217689ac59c326fdc7c538c4423039c82ccd4e9c5c7e3a044f5c4bbff32b3",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "4c2217689ac59c326fdc7c538c4423039c82ccd4e9c5c7e3a044f5c4bbff32b3",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "eed37cfda33618721058cfc4738a58c629ebd6f4608bebcf4a815e08674a1277",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 957,
+        "after": 301,
+        "retainedTurns": 6,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "4c2217689ac59c326fdc7c538c4423039c82ccd4e9c5c7e3a044f5c4bbff32b3",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "4c2217689ac59c326fdc7c538c4423039c82ccd4e9c5c7e3a044f5c4bbff32b3",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "4c2217689ac59c326fdc7c538c4423039c82ccd4e9c5c7e3a044f5c4bbff32b3",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 26,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "20db59a8ac921576eddba7ed757758cbec78c722483bd902a04c0c30c2dcdbe9",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 26,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "20db59a8ac921576eddba7ed757758cbec78c722483bd902a04c0c30c2dcdbe9",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 26,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "6821845445416f9f9a105a7d50668d123d2903ac544f92351369cc48009f916c",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 1437,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 26,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "20db59a8ac921576eddba7ed757758cbec78c722483bd902a04c0c30c2dcdbe9",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 26,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "20db59a8ac921576eddba7ed757758cbec78c722483bd902a04c0c30c2dcdbe9",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 26,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "20db59a8ac921576eddba7ed757758cbec78c722483bd902a04c0c30c2dcdbe9",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 27,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "39575884e98c5e1b72c195c983f4c3398364da45a1057a2525702f0a8d2f9579",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 27,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "39575884e98c5e1b72c195c983f4c3398364da45a1057a2525702f0a8d2f9579",
+      "info": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      }
+    },
+    {
+      "i": 27,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "9cadd41d11788c2e712bf967a3cba9bce25730d761f6916ce878dd99b5e2bb71",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 543,
+        "after": 245,
+        "retainedTurns": 5,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 27,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "9cadd41d11788c2e712bf967a3cba9bce25730d761f6916ce878dd99b5e2bb71",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 543,
+        "after": 245,
+        "retainedTurns": 5,
+        "olderTurns": 12,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 27,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "39575884e98c5e1b72c195c983f4c3398364da45a1057a2525702f0a8d2f9579",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 27,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "9cadd41d11788c2e712bf967a3cba9bce25730d761f6916ce878dd99b5e2bb71",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 543,
+        "after": 245,
+        "retainedTurns": 5,
+        "olderTurns": 12,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 89.39999999999999,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.029847101142327172,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 28,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "2547c426a305323bdcd65ea16e178cafeccb3dbba8bb4a74247c021fcc42ffe3",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 28,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "5e09c0f1eb6232085efd86ef55bbe89b6d65d01754cab9e44f209c4ed0f0ac32",
+      "info": {
+        "mode": "local",
+        "before": 921,
+        "after": 416,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 28,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "2547c426a305323bdcd65ea16e178cafeccb3dbba8bb4a74247c021fcc42ffe3",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 28,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "2547c426a305323bdcd65ea16e178cafeccb3dbba8bb4a74247c021fcc42ffe3",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 28,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "2547c426a305323bdcd65ea16e178cafeccb3dbba8bb4a74247c021fcc42ffe3",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 28,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "2547c426a305323bdcd65ea16e178cafeccb3dbba8bb4a74247c021fcc42ffe3",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "2f97a703722964aa775ff49807858a127bc10fb1ce087428dd168936cc15e925",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "8b895aaf11248d053bf20440738296a7acb2306934264bf20340b0bb82d5fbab",
+      "info": {
+        "mode": "local",
+        "before": 1423,
+        "after": 413,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "29cc3463c5bc07c4a9c3b2852894c297ad927671c97ed1be14abcf25f534e798",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 4,
+        "before": 1423,
+        "after": 894,
+        "retainedTurns": 20,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "2f97a703722964aa775ff49807858a127bc10fb1ce087428dd168936cc15e925",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "2f97a703722964aa775ff49807858a127bc10fb1ce087428dd168936cc15e925",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "2f97a703722964aa775ff49807858a127bc10fb1ce087428dd168936cc15e925",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 30,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "43b9132dcf16ec5497d570a2864489942146462d1a9fa70da30e530480b2c11a",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 30,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "3709846d05c3fed17f2ca8139f1ed9fa03a080ec2c73c29c7b6fc2566a25e8d6",
+      "info": {
+        "mode": "local",
+        "before": 522,
+        "after": 368,
+        "retainedTurns": 8,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 30,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "43b9132dcf16ec5497d570a2864489942146462d1a9fa70da30e530480b2c11a",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 30,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "43b9132dcf16ec5497d570a2864489942146462d1a9fa70da30e530480b2c11a",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 30,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "43b9132dcf16ec5497d570a2864489942146462d1a9fa70da30e530480b2c11a",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 30,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "43b9132dcf16ec5497d570a2864489942146462d1a9fa70da30e530480b2c11a",
+      "info": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 31,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "1a3662e4224568c6564ebb4320b6f42f6e01e2536fde36c75a6d76b7e08dc640",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 31,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "ce029e38c405a67e1974cfc00d2a80364792b5d0d785f65d1da8cf8a8dfb8ca0",
+      "info": {
+        "mode": "local",
+        "before": 939,
+        "after": 410,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 31,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "ce029e38c405a67e1974cfc00d2a80364792b5d0d785f65d1da8cf8a8dfb8ca0",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 939,
+        "after": 410,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 31,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "ce029e38c405a67e1974cfc00d2a80364792b5d0d785f65d1da8cf8a8dfb8ca0",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 939,
+        "after": 410,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 31,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "1a3662e4224568c6564ebb4320b6f42f6e01e2536fde36c75a6d76b7e08dc640",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 31,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "ce029e38c405a67e1974cfc00d2a80364792b5d0d785f65d1da8cf8a8dfb8ca0",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 939,
+        "after": 410,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "wins": 1,
+              "losses": 3,
+              "ties": 11,
+              "mean": -0.11764705882352941,
+              "sd": 0.12478354962115545,
+              "savedMicros": 158.7,
+              "adjusted": -0.24243060844468486,
+              "utility": -0.17895060844468486,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 158.7,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.05756710114232717,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "5ddb736444af55cbb44ccbe2dd277a106f340d01a5bdac6543a2af5d35f687d7",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "06b6082edae8e1c98c6f41d4db02854deffb3a446e7183697b90d92526aac266",
+      "info": {
+        "mode": "local",
+        "before": 1421,
+        "after": 422,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "7367080a948e4a840a35f59fda0c9682f36381ebb0a671b9abfa111320efc506",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 1421,
+        "after": 774,
+        "retainedTurns": 17,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "7367080a948e4a840a35f59fda0c9682f36381ebb0a671b9abfa111320efc506",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 1421,
+        "after": 774,
+        "retainedTurns": 17,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "7367080a948e4a840a35f59fda0c9682f36381ebb0a671b9abfa111320efc506",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 1421,
+        "after": 774,
+        "retainedTurns": 17,
+        "olderTurns": 32,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5735849395717503
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "passed": 22,
+              "fullPassed": 20,
+              "regressions": 0,
+              "meanReduction": 0.5019322936704212
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "7367080a948e4a840a35f59fda0c9682f36381ebb0a671b9abfa111320efc506",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 3,
+        "before": 1421,
+        "after": 774,
+        "retainedTurns": 17,
+        "olderTurns": 32,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "wins": 1,
+              "losses": 3,
+              "ties": 9,
+              "mean": -0.13333333333333333,
+              "sd": 0.14043582955293932,
+              "savedMicros": 249.75,
+              "adjusted": -0.2737691628862726,
+              "utility": -0.17386916288627263,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "wins": 2,
+              "losses": 0,
+              "ties": 22,
+              "mean": 0.07692307692307693,
+              "sd": 0.06367377959722795,
+              "savedMicros": 161.75,
+              "adjusted": 0.01324929732584898,
+              "utility": 0.07794929732584897,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 33,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "1f9ab5dde7e7870079530d4f93a3975f881d634bd0c92a511c843962abb5ebab",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 33,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "7da8df48be94e56c101bd35e1c30e199f899568eef08ab5c63c6153ac98b3cff",
+      "info": {
+        "mode": "local",
+        "before": 519,
+        "after": 402,
+        "retainedTurns": 9,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 33,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "1f9ab5dde7e7870079530d4f93a3975f881d634bd0c92a511c843962abb5ebab",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 33,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "1f9ab5dde7e7870079530d4f93a3975f881d634bd0c92a511c843962abb5ebab",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 33,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "1f9ab5dde7e7870079530d4f93a3975f881d634bd0c92a511c843962abb5ebab",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 33,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "1f9ab5dde7e7870079530d4f93a3975f881d634bd0c92a511c843962abb5ebab",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 34,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "ed3bb651de26c1e1c5d9b1821a5ea998f572c01d83ce1ed5e2088fc7fad5c0e1",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 34,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "0f196a34ed32905183c2914c8369b21d0f13d7577db9c4c4a54ca4059aa51dcd",
+      "info": {
+        "mode": "local",
+        "before": 920,
+        "after": 417,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 34,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "0f196a34ed32905183c2914c8369b21d0f13d7577db9c4c4a54ca4059aa51dcd",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 920,
+        "after": 417,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 34,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "0f196a34ed32905183c2914c8369b21d0f13d7577db9c4c4a54ca4059aa51dcd",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 920,
+        "after": 417,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 34,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "0f196a34ed32905183c2914c8369b21d0f13d7577db9c4c4a54ca4059aa51dcd",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 920,
+        "after": 417,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5735849395717503
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "passed": 22,
+              "fullPassed": 20,
+              "regressions": 0,
+              "meanReduction": 0.5019322936704212
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 34,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "0f196a34ed32905183c2914c8369b21d0f13d7577db9c4c4a54ca4059aa51dcd",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 920,
+        "after": 417,
+        "retainedTurns": 9,
+        "olderTurns": 21,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "wins": 1,
+              "losses": 3,
+              "ties": 9,
+              "mean": -0.13333333333333333,
+              "sd": 0.14043582955293932,
+              "savedMicros": 125.75,
+              "adjusted": -0.2737691628862726,
+              "utility": -0.2234691628862726,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "wins": 2,
+              "losses": 0,
+              "ties": 22,
+              "mean": 0.07692307692307693,
+              "sd": 0.06367377959722795,
+              "savedMicros": 125.75,
+              "adjusted": 0.01324929732584898,
+              "utility": 0.06354929732584898,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 35,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "d97c8aee4a33e281cff9bb96c8b763a967936000c5e81cbc545da64fcc56af1e",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 35,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "ec3deff52b8501b893ffa3a755c316badfa13deb06bcdb7944dde981816e3e02",
+      "info": {
+        "mode": "local",
+        "before": 1407,
+        "after": 1008,
+        "retainedTurns": 23,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 35,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "ec3deff52b8501b893ffa3a755c316badfa13deb06bcdb7944dde981816e3e02",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 5,
+        "before": 1407,
+        "after": 1008,
+        "retainedTurns": 23,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 35,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "ec3deff52b8501b893ffa3a755c316badfa13deb06bcdb7944dde981816e3e02",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 5,
+        "before": 1407,
+        "after": 1008,
+        "retainedTurns": 23,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 35,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "d97c8aee4a33e281cff9bb96c8b763a967936000c5e81cbc545da64fcc56af1e",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 35,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "ec3deff52b8501b893ffa3a755c316badfa13deb06bcdb7944dde981816e3e02",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 5,
+        "before": 1407,
+        "after": 1008,
+        "retainedTurns": 23,
+        "olderTurns": 32,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "wins": 1,
+              "losses": 3,
+              "ties": 11,
+              "mean": -0.11764705882352941,
+              "sd": 0.12478354962115545,
+              "savedMicros": 119.69999999999999,
+              "adjusted": -0.24243060844468486,
+              "utility": -0.19455060844468486,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 119.69999999999999,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.04196710114232717,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 36,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "189dbfba65945fc4ba4f9edf15f8bee37fb447d6ca754b60b92f21e1261f1045",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 36,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "189dbfba65945fc4ba4f9edf15f8bee37fb447d6ca754b60b92f21e1261f1045",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 36,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "189dbfba65945fc4ba4f9edf15f8bee37fb447d6ca754b60b92f21e1261f1045",
+      "info": {
+        "mode": "full",
+        "reason": "low_reduction"
+      }
+    },
+    {
+      "i": 36,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "189dbfba65945fc4ba4f9edf15f8bee37fb447d6ca754b60b92f21e1261f1045",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 36,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "189dbfba65945fc4ba4f9edf15f8bee37fb447d6ca754b60b92f21e1261f1045",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 36,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "189dbfba65945fc4ba4f9edf15f8bee37fb447d6ca754b60b92f21e1261f1045",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "5fcc09849142a1fe54ee0c9e7f507bcb8d80f76417e92ee9715064d0a0cc2689",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "9a7198f0a9638b5abe18e81ae44216101f2d834593256462db9360a944966553",
+      "info": {
+        "mode": "local",
+        "before": 936,
+        "after": 412,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "9a7198f0a9638b5abe18e81ae44216101f2d834593256462db9360a944966553",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 936,
+        "after": 412,
+        "retainedTurns": 9,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "5fcc09849142a1fe54ee0c9e7f507bcb8d80f76417e92ee9715064d0a0cc2689",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "5fcc09849142a1fe54ee0c9e7f507bcb8d80f76417e92ee9715064d0a0cc2689",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "5fcc09849142a1fe54ee0c9e7f507bcb8d80f76417e92ee9715064d0a0cc2689",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 38,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "1d2d0f5aa62399aca8027d80cff00234a7ab94a8f454084324d2db3af27078a6",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 38,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "f11459bc5785e5f0a91ab269a08a2e4620cba5b9f67ec42d2187a864d4178976",
+      "info": {
+        "mode": "local",
+        "before": 1434,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 38,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "f11459bc5785e5f0a91ab269a08a2e4620cba5b9f67ec42d2187a864d4178976",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 1434,
+        "after": 414,
+        "retainedTurns": 9,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 38,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "1d2d0f5aa62399aca8027d80cff00234a7ab94a8f454084324d2db3af27078a6",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 38,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "1d2d0f5aa62399aca8027d80cff00234a7ab94a8f454084324d2db3af27078a6",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 38,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "1d2d0f5aa62399aca8027d80cff00234a7ab94a8f454084324d2db3af27078a6",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 39,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "0d0ff5b75d3489214e3b18783cb15265780cde4c920e30cd3479015b19e37888",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 39,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "0d0ff5b75d3489214e3b18783cb15265780cde4c920e30cd3479015b19e37888",
+      "info": {
+        "mode": "full",
+        "reason": "explicit_constraint"
+      }
+    },
+    {
+      "i": 39,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "0d0ff5b75d3489214e3b18783cb15265780cde4c920e30cd3479015b19e37888",
+      "info": {
+        "mode": "full",
+        "reason": "explicit_constraint"
+      }
+    },
+    {
+      "i": 39,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "0d0ff5b75d3489214e3b18783cb15265780cde4c920e30cd3479015b19e37888",
+      "info": {
+        "mode": "full",
+        "reason": "explicit_constraint",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 39,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "0d0ff5b75d3489214e3b18783cb15265780cde4c920e30cd3479015b19e37888",
+      "info": {
+        "mode": "full",
+        "reason": "explicit_constraint",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 39,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "0d0ff5b75d3489214e3b18783cb15265780cde4c920e30cd3479015b19e37888",
+      "info": {
+        "mode": "full",
+        "reason": "explicit_constraint",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 40,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "51278c50b1fb2e6ee8b38362254f6660ae6e376d247cec3bb534e90d8c5f8128",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 40,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "fda255dc4689837ba902da45b4fbda3ff13c6c1dbb035e79f921194db4eee02b",
+      "info": {
+        "mode": "local",
+        "before": 913,
+        "after": 294,
+        "retainedTurns": 6,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 40,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "fda255dc4689837ba902da45b4fbda3ff13c6c1dbb035e79f921194db4eee02b",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 913,
+        "after": 294,
+        "retainedTurns": 6,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 40,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "51278c50b1fb2e6ee8b38362254f6660ae6e376d247cec3bb534e90d8c5f8128",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 40,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "51278c50b1fb2e6ee8b38362254f6660ae6e376d247cec3bb534e90d8c5f8128",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 40,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "51278c50b1fb2e6ee8b38362254f6660ae6e376d247cec3bb534e90d8c5f8128",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 41,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "c657dffdeeec99a89a753793a8f8ca5f26a9b350e5a1baf88684d960b3f7678b",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 41,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "c657dffdeeec99a89a753793a8f8ca5f26a9b350e5a1baf88684d960b3f7678b",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context"
+      }
+    },
+    {
+      "i": 41,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "c657dffdeeec99a89a753793a8f8ca5f26a9b350e5a1baf88684d960b3f7678b",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context"
+      }
+    },
+    {
+      "i": 41,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "c657dffdeeec99a89a753793a8f8ca5f26a9b350e5a1baf88684d960b3f7678b",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 41,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "c657dffdeeec99a89a753793a8f8ca5f26a9b350e5a1baf88684d960b3f7678b",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 41,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "c657dffdeeec99a89a753793a8f8ca5f26a9b350e5a1baf88684d960b3f7678b",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 42,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "71422de40aa70ea5c699a74b57d6f5fdbac1e309936bf9de0bfd68f57a09ecbd",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 42,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "784a592b9fb29e0171eaa49e15fd120ed2143bb5ef089269ea8dbb718347e149",
+      "info": {
+        "mode": "local",
+        "before": 542,
+        "after": 407,
+        "retainedTurns": 9,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 42,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "784a592b9fb29e0171eaa49e15fd120ed2143bb5ef089269ea8dbb718347e149",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 542,
+        "after": 407,
+        "retainedTurns": 9,
+        "olderTurns": 12
+      }
+    },
+    {
+      "i": 42,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "71422de40aa70ea5c699a74b57d6f5fdbac1e309936bf9de0bfd68f57a09ecbd",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 42,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "71422de40aa70ea5c699a74b57d6f5fdbac1e309936bf9de0bfd68f57a09ecbd",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 42,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "71422de40aa70ea5c699a74b57d6f5fdbac1e309936bf9de0bfd68f57a09ecbd",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 43,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "68c9845886c8d51ae74d4e33375581da92dd17b6cbc2d927d22f544004f13e24",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 43,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "bd01846afaad71c38185c4427f962ca16b6aa03f3651c48ef86a8d50eb6e5cf3",
+      "info": {
+        "mode": "local",
+        "before": 958,
+        "after": 561,
+        "retainedTurns": 12,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 43,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "bd01846afaad71c38185c4427f962ca16b6aa03f3651c48ef86a8d50eb6e5cf3",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 2,
+        "before": 958,
+        "after": 561,
+        "retainedTurns": 12,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 43,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "68c9845886c8d51ae74d4e33375581da92dd17b6cbc2d927d22f544004f13e24",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 43,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "68c9845886c8d51ae74d4e33375581da92dd17b6cbc2d927d22f544004f13e24",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 43,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "68c9845886c8d51ae74d4e33375581da92dd17b6cbc2d927d22f544004f13e24",
+      "info": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "26ef23a04f9e2771448487aa66ab2d5225639a4406ddee9d15f32d9834d6136a",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "7302f0b3a3a45c19d79a1efb4bfb26219053529ae8f354d91ed6328c3b66bd64",
+      "info": {
+        "mode": "local",
+        "before": 1433,
+        "after": 167,
+        "retainedTurns": 3,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "7302f0b3a3a45c19d79a1efb4bfb26219053529ae8f354d91ed6328c3b66bd64",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 1,
+        "before": 1433,
+        "after": 167,
+        "retainedTurns": 3,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "7302f0b3a3a45c19d79a1efb4bfb26219053529ae8f354d91ed6328c3b66bd64",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 1433,
+        "after": 167,
+        "retainedTurns": 3,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "7302f0b3a3a45c19d79a1efb4bfb26219053529ae8f354d91ed6328c3b66bd64",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 1433,
+        "after": 167,
+        "retainedTurns": 3,
+        "olderTurns": 32,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5735849395717503
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "passed": 22,
+              "fullPassed": 20,
+              "regressions": 0,
+              "meanReduction": 0.5019322936704212
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "7302f0b3a3a45c19d79a1efb4bfb26219053529ae8f354d91ed6328c3b66bd64",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 1,
+        "before": 1433,
+        "after": 167,
+        "retainedTurns": 3,
+        "olderTurns": 32,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 13,
+              "wins": 1,
+              "losses": 3,
+              "ties": 9,
+              "mean": -0.13333333333333333,
+              "sd": 0.14043582955293932,
+              "savedMicros": 316.5,
+              "adjusted": -0.2737691628862726,
+              "utility": -0.14716916288627263,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 24,
+              "wins": 2,
+              "losses": 0,
+              "ties": 22,
+              "mean": 0.07692307692307693,
+              "sd": 0.06367377959722795,
+              "savedMicros": 316.5,
+              "adjusted": 0.01324929732584898,
+              "utility": 0.13984929732584897,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 45,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "6ee2c9b8bc3435c9fecc49b58b89d8fa825e8f5f1948c1a78e7de76df6aa0717",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 45,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "6ee2c9b8bc3435c9fecc49b58b89d8fa825e8f5f1948c1a78e7de76df6aa0717",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context"
+      }
+    },
+    {
+      "i": 45,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "6ee2c9b8bc3435c9fecc49b58b89d8fa825e8f5f1948c1a78e7de76df6aa0717",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context"
+      }
+    },
+    {
+      "i": 45,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "6ee2c9b8bc3435c9fecc49b58b89d8fa825e8f5f1948c1a78e7de76df6aa0717",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context",
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 45,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "6ee2c9b8bc3435c9fecc49b58b89d8fa825e8f5f1948c1a78e7de76df6aa0717",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context",
+        "requested": "learned"
+      }
+    },
+    {
+      "i": 45,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "6ee2c9b8bc3435c9fecc49b58b89d8fa825e8f5f1948c1a78e7de76df6aa0717",
+      "info": {
+        "mode": "full",
+        "reason": "exact_context",
+        "requested": "balanced"
+      }
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "full",
+      "hash": "c04651af39748e6e14aac741db98028ce7a3180a8848c2e2c955807a3a15357d",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "local",
+      "hash": "71d6ffcf150191e395df5ad829cdbd5c7ada1240034ad6df0cab59686a224973",
+      "info": {
+        "mode": "local",
+        "before": 931,
+        "after": 492,
+        "retainedTurns": 11,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "semantic",
+      "hash": "71d6ffcf150191e395df5ad829cdbd5c7ada1240034ad6df0cab59686a224973",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 3,
+        "before": 931,
+        "after": 492,
+        "retainedTurns": 11,
+        "olderTurns": 21
+      }
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "adaptive",
+      "hash": "71d6ffcf150191e395df5ad829cdbd5c7ada1240034ad6df0cab59686a224973",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 931,
+        "after": 492,
+        "retainedTurns": 11,
+        "olderTurns": 21,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "learned",
+      "hash": "71d6ffcf150191e395df5ad829cdbd5c7ada1240034ad6df0cab59686a224973",
+      "info": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 931,
+        "after": 492,
+        "retainedTurns": 11,
+        "olderTurns": 21,
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "local",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "passed": 8,
+              "fullPassed": 8,
+              "regressions": 0,
+              "meanReduction": 0.5839310836333157
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "mode": "balanced",
+      "hash": "c04651af39748e6e14aac741db98028ce7a3180a8848c2e2c955807a3a15357d",
+      "info": {
+        "mode": "full",
+        "reason": "balanced_abstain",
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "lexical_match",
+          "minimum": 5,
+          "suggested": "full",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 109.75,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.051446258924559236,
+              "reason": "low_utility"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 8,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8,
+              "mean": 0,
+              "sd": 0.09534625892455924,
+              "savedMicros": 109.75,
+              "adjusted": -0.09534625892455924,
+              "utility": -0.051446258924559236,
+              "reason": "low_utility"
+            }
+          ],
+          "baseline": "local"
+        }
+      }
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "full",
+      "hash": "b2992bd677e4f8cad441bfbe907ea740cf6d4c0d3f694f1127a2ac1c90e73b61",
+      "info": {
+        "mode": "full",
+        "reason": "full"
+      }
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "local",
+      "hash": "8420cde23fdeb30e9443dac930aa3595a5c13b1753826ac6cdf018018fbf936e",
+      "info": {
+        "mode": "local",
+        "before": 1427,
+        "after": 645,
+        "retainedTurns": 14,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "semantic",
+      "hash": "f5d43b1ca4fb4ee25a06b57ab52705d10556122a4b52fceea901ed6344510436",
+      "info": {
+        "mode": "semantic",
+        "semanticMatches": 4,
+        "before": 1427,
+        "after": 761,
+        "retainedTurns": 17,
+        "olderTurns": 32
+      }
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "adaptive",
+      "hash": "f5d43b1ca4fb4ee25a06b57ab52705d10556122a4b52fceea901ed6344510436",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 4,
+        "before": 1427,
+        "after": 761,
+        "retainedTurns": 17,
+        "olderTurns": 32,
+        "requested": "adaptive"
+      }
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "learned",
+      "hash": "b2992bd677e4f8cad441bfbe907ea740cf6d4c0d3f694f1127a2ac1c90e73b61",
+      "info": {
+        "mode": "full",
+        "reason": "verified_quality",
+        "requested": "learned",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "full",
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "passed": 9,
+              "fullPassed": 11,
+              "regressions": 3,
+              "meanReduction": 0.5835133763153746
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "passed": 21,
+              "fullPassed": 19,
+              "regressions": 1,
+              "meanReduction": 0.5124727283045425
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "mode": "balanced",
+      "hash": "f5d43b1ca4fb4ee25a06b57ab52705d10556122a4b52fceea901ed6344510436",
+      "info": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "semanticMatches": 4,
+        "before": 1427,
+        "after": 761,
+        "retainedTurns": 17,
+        "olderTurns": 32,
+        "requested": "balanced",
+        "learning": {
+          "mode": "frozen",
+          "group": "semantic_match",
+          "minimum": 5,
+          "suggested": "semantic",
+          "settings": {
+            "valueMicros": 2500,
+            "risk": 1,
+            "maxLoss": 0.1
+          },
+          "evidence": [
+            {
+              "strategy": "local",
+              "pairs": 15,
+              "wins": 1,
+              "losses": 3,
+              "ties": 11,
+              "mean": -0.11764705882352941,
+              "sd": 0.12478354962115545,
+              "savedMicros": 234.6,
+              "adjusted": -0.24243060844468486,
+              "utility": -0.14859060844468486,
+              "reason": "quality_guard"
+            },
+            {
+              "strategy": "semantic",
+              "pairs": 26,
+              "wins": 3,
+              "losses": 1,
+              "ties": 22,
+              "mean": 0.07142857142857142,
+              "sd": 0.07734147028624425,
+              "savedMicros": 199.79999999999998,
+              "adjusted": -0.005912898857672821,
+              "utility": 0.07400710114232717,
+              "reason": "eligible"
+            }
+          ],
+          "baseline": "semantic"
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "i": 1,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "e9b2b6f8ae597ee078e3bd4b5581bcb3b4b1eb4748a12f2e8674c96d3bf998a8",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "Turin",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 470,
+        "outputTokens": 2,
+        "costMicros": 146
+      },
+      "ms": 1226,
+      "debit": 146
+    },
+    {
+      "i": 0,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "e18baebd4424ba90b8cac93eaa96fef4f20bbd2db8f3f3de11dc74d0bbec7165",
+      "mode": "full",
+      "status": 200,
+      "answer": "Mabel",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 277,
+        "outputTokens": 2,
+        "costMicros": 73
+      },
+      "ms": 35606,
+      "debit": 73
+    },
+    {
+      "i": 1,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "471a07ab3d109bcd189d878e8db6da640bb77cbe2bf73e5e1bc1326c5e4eb3f7",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Turin",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 276,
+        "outputTokens": 2,
+        "costMicros": 88
+      },
+      "ms": 36242,
+      "debit": 88
+    },
+    {
+      "i": 2,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "7ddfaa86b2caea6d2710d698200a251c3850850b6b7272070d20119344720b72",
+      "mode": "full",
+      "status": 200,
+      "answer": "Cork",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 719,
+        "outputTokens": 1,
+        "costMicros": 182
+      },
+      "ms": 7778,
+      "debit": 182
+    },
+    {
+      "i": 3,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "870c22cc1f3b55306704cdde14201cc64e01201c88e89f0fba8fe0d6d16a965f",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "Jasper",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 269,
+        "outputTokens": 1,
+        "costMicros": 84
+      },
+      "ms": 6543,
+      "debit": 84
+    },
+    {
+      "i": 2,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "3d3cc11739e9d9163d52095d3b130050bddb2aa9440e0fba22b3e9e979b27e79",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "Cork",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 225,
+        "outputTokens": 1,
+        "costMicros": 58
+      },
+      "ms": 1311,
+      "debit": 58
+    },
+    {
+      "i": 5,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "7dee50a4b3b8b87feb7e68d7ca0dc916bfea88f250f5d5dfa828c4f439b53270",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "Mei",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 706,
+        "outputTokens": 2,
+        "costMicros": 217
+      },
+      "ms": 5658,
+      "debit": 217
+    },
+    {
+      "i": 4,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "719f0e94ace56264f95c771bd98863cf301fbd66896f04387c651ed8b5527864",
+      "mode": "full",
+      "status": 200,
+      "answer": "Thursday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 463,
+        "outputTokens": 1,
+        "costMicros": 118
+      },
+      "ms": 6165,
+      "debit": 118
+    },
+    {
+      "i": 5,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "fe5255bf0730a25714e8d1fea57d068059684df33c8aceb9275f9a2bc373011d",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Mei",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 210,
+        "outputTokens": 2,
+        "costMicros": 68
+      },
+      "ms": 2439,
+      "debit": 68
+    },
+    {
+      "i": 4,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "ea5e1708d9f3fa2e7ac1e161f1447d979dc9f7825f5449613dfc95b327c18c80",
+      "mode": "local",
+      "status": 200,
+      "answer": "Thursday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 226,
+        "outputTokens": 1,
+        "costMicros": 58
+      },
+      "ms": 2207,
+      "debit": 58
+    },
+    {
+      "i": 7,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "b16c043fbb1bcf0fd834460680914369474cb8fb57c8017da1843554c2396c6c",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "Danish",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 474,
+        "outputTokens": 2,
+        "costMicros": 148
+      },
+      "ms": 5817,
+      "debit": 148
+    },
+    {
+      "i": 6,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "09a2060f99ae8115dca8011bbcda94a2f23a4c57dd1845c9cd66f4cb6ecb3d55",
+      "mode": "full",
+      "status": 200,
+      "answer": "8241",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 283,
+        "outputTokens": 4,
+        "costMicros": 77
+      },
+      "ms": 5974,
+      "debit": 77
+    },
+    {
+      "i": 7,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "a440c96d30a3ce796fae6b3003308c38089a818584a676a719777dd2471ab704",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Danish",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 216,
+        "outputTokens": 2,
+        "costMicros": 70
+      },
+      "ms": 7538,
+      "debit": 70
+    },
+    {
+      "i": 6,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "2766def15ef455fad695283fdce2a6f99436f81e69335ce5fcbd29a213a755e4",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "8241",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 198,
+        "outputTokens": 4,
+        "costMicros": 56
+      },
+      "ms": 7660,
+      "debit": 56
+    },
+    {
+      "i": 9,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "c9dea155f922b1be58526a2b31fa26de793f8545ce7b41d850cfe4b99758eb7d",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "quarterly",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 271,
+        "outputTokens": 2,
+        "costMicros": 87
+      },
+      "ms": 6282,
+      "debit": 87
+    },
+    {
+      "i": 8,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "d4452a632360f7a95bb1184da9a6e8fc1d205c97e08daf538a223f28b57e563c",
+      "mode": "full",
+      "status": 200,
+      "answer": "Gabe",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 703,
+        "outputTokens": 2,
+        "costMicros": 179
+      },
+      "ms": 6140,
+      "debit": 179
+    },
+    {
+      "i": 11,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "b451bef8c272066c81c92863c1d6f1c7583458037d8775c25a10c560354a10a0",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "fennel",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 706,
+        "outputTokens": 3,
+        "costMicros": 220
+      },
+      "ms": 4702,
+      "debit": 220
+    },
+    {
+      "i": 8,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "54ad0d4092d2fda045d66a092945ed9289958d374f583ae157eb3705d0bb2905",
+      "mode": "local",
+      "status": 200,
+      "answer": "Gabe",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 380,
+        "outputTokens": 2,
+        "costMicros": 98
+      },
+      "ms": 4550,
+      "debit": 98
+    },
+    {
+      "i": 11,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "af7d76f758f368d218c71bf28111c2e9e4e3e3535de31bb396b4057d81fd25d6",
+      "mode": "learned",
+      "status": 200,
+      "answer": "fennel",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 323,
+        "outputTokens": 3,
+        "costMicros": 105
+      },
+      "ms": 5456,
+      "debit": 105
+    },
+    {
+      "i": 10,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "889d3512f6599a1b7ff341aea649a72d407aa7af1597f00e6cf792933ce03341",
+      "mode": "full",
+      "status": 200,
+      "answer": "Zstd",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 468,
+        "outputTokens": 2,
+        "costMicros": 120
+      },
+      "ms": 5372,
+      "debit": 120
+    },
+    {
+      "i": 13,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "6baf99bee859235e706b12c37f70271aae39918b02db4252f0f16d1452f3fb69",
+      "mode": "learned",
+      "status": 200,
+      "answer": "pantry",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 469,
+        "outputTokens": 2,
+        "costMicros": 146
+      },
+      "ms": 1707,
+      "debit": 146
+    },
+    {
+      "i": 10,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "77f840ce52a60e01facf422f445426b7d270be2c934565bf041d5185102db891",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "Zstd",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 293,
+        "outputTokens": 2,
+        "costMicros": 77
+      },
+      "ms": 2749,
+      "debit": 77
+    },
+    {
+      "i": 13,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "d300eb9daa80ed460fb96ef66aba3e8bef080c6d2b622e815eaacb17e8cf055f",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "pantry",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 157,
+        "outputTokens": 2,
+        "costMicros": 53
+      },
+      "ms": 19201,
+      "debit": 53
+    },
+    {
+      "i": 12,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "9e9fc11a9fef750bf828624bfa638dc4b33f4fb6d2f2e3139ee898aec5dd35da",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "Ferry",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 276,
+        "outputTokens": 2,
+        "costMicros": 72
+      },
+      "ms": 18835,
+      "debit": 72
+    },
+    {
+      "i": 15,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "dd4cf92bc31decc2472a5fc017c0a6b5b2f33a78bb377666008174e8defded85",
+      "mode": "full",
+      "status": 200,
+      "answer": "felt",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 270,
+        "outputTokens": 1,
+        "costMicros": 84
+      },
+      "ms": 7208,
+      "debit": 84
+    },
+    {
+      "i": 12,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "a0975c2bebba50036b4e535c385f76adab0d8cdea63a63c56e35056972e7f41a",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Ferry",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 189,
+        "outputTokens": 2,
+        "costMicros": 51
+      },
+      "ms": 6618,
+      "debit": 51
+    },
+    {
+      "i": 15,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "757e13e435396487d06569e42d4bce56b5a8560304724321964087723fbf9fee",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Felt",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 124,
+        "outputTokens": 2,
+        "costMicros": 43
+      },
+      "ms": 4270,
+      "debit": 43
+    },
+    {
+      "i": 14,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "2894a97c8da1c0149de5028ce39d46fd219a7f699dbc9e9f5581a45fd15c9ff5",
+      "mode": "full",
+      "status": 200,
+      "answer": "Washer",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 706,
+        "outputTokens": 2,
+        "costMicros": 180
+      },
+      "ms": 4484,
+      "debit": 180
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "ff69d2142bd514091fc30f094272b09074b7c22107d16b6b5c5cf87ddaa3c644",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Landslide",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 698,
+        "outputTokens": 2,
+        "costMicros": 215
+      },
+      "ms": 2564,
+      "debit": 215
+    },
+    {
+      "i": 14,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "dcdb70420c8bb599a6695779e774ba8723af1087aee8929376f3234cb3d1e147",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Washer",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 216,
+        "outputTokens": 2,
+        "costMicros": 57
+      },
+      "ms": 3388,
+      "debit": 57
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "0a3adcf9f2e9c48a3be2397be1291436bdb4a2921f7d4c2af3a27a09b038c04a",
+      "mode": "local",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 143,
+        "outputTokens": 1,
+        "costMicros": 46
+      },
+      "ms": 4805,
+      "debit": 46
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "9d0c069254c46b9fa4235b551ff04d4f9ad4e46b4072352d154a80787bf13fda",
+      "mode": "full",
+      "status": 200,
+      "answer": "Principal",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 464,
+        "outputTokens": 1,
+        "costMicros": 118
+      },
+      "ms": 3700,
+      "debit": 118
+    },
+    {
+      "i": 17,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "8833146aa0c9878d6bcf8ebbbf2f424fa1e509a2cb847b7ce0785a44c58c3959",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 175,
+        "outputTokens": 1,
+        "costMicros": 55
+      },
+      "ms": 3056,
+      "debit": 55
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "19edbeb7dd400d6380980e6d838d485a54880d55815844b5e8d89e4e982201f6",
+      "mode": "local",
+      "status": 200,
+      "answer": "Principal",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 157,
+        "outputTokens": 1,
+        "costMicros": 41
+      },
+      "ms": 3300,
+      "debit": 41
+    },
+    {
+      "i": 19,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "f23885b16ca56d2460acc19f62c7f8f6a345fb138fc707b3126732f6f803418f",
+      "mode": "local",
+      "status": 200,
+      "answer": "June",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 470,
+        "outputTokens": 1,
+        "costMicros": 144
+      },
+      "ms": 2308,
+      "debit": 144
+    },
+    {
+      "i": 16,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "438d2b3fc705803f9f68d2cab3b168127612972bf363f607b7b15de026c9eee5",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Principal",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 208,
+        "outputTokens": 1,
+        "costMicros": 54
+      },
+      "ms": 2319,
+      "debit": 54
+    },
+    {
+      "i": 19,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "0c399bdcd9813fa82199da6ba2a2646a91b4854a3feadd054e9a6edcf288ca24",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "July",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 215,
+        "outputTokens": 1,
+        "costMicros": 67
+      },
+      "ms": 2946,
+      "debit": 67
+    },
+    {
+      "i": 18,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "d8a21a5b5459db7dbf39fb553ba17d958fb88a1d4752bb14a747d6e7f75c5d68",
+      "mode": "full",
+      "status": 200,
+      "answer": "Jeweler",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 270,
+        "outputTokens": 2,
+        "costMicros": 71
+      },
+      "ms": 2674,
+      "debit": 71
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "908af35ae2e6b1129bb692787630e28aff5c29f937d5aafc32aedb6bbed68d9a",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Satin",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 267,
+        "outputTokens": 2,
+        "costMicros": 86
+      },
+      "ms": 7118,
+      "debit": 86
+    },
+    {
+      "i": 20,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "73909f74942014c3403282262d24ff5919fa9fb36ec6159ec88fc54ccc28f351",
+      "mode": "full",
+      "status": 200,
+      "answer": "Fountain",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 708,
+        "outputTokens": 2,
+        "costMicros": 180
+      },
+      "ms": 7713,
+      "debit": 180
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "4c330a7428b6c545b663fc4c5a9a250126da22cb56de436820d742ccce45ca16",
+      "mode": "local",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 139,
+        "outputTokens": 1,
+        "costMicros": 45
+      },
+      "ms": 8005,
+      "debit": 45
+    },
+    {
+      "i": 20,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "7728966a587ac3a37e49b46be3c439e7bb63876578c36b0b8650d05977f39f15",
+      "mode": "local",
+      "status": 200,
+      "answer": "Fountain",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 288,
+        "outputTokens": 2,
+        "costMicros": 75
+      },
+      "ms": 7628,
+      "debit": 75
+    },
+    {
+      "i": 21,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "60edfdb6560d34ed41ea646dfee3a60c9b0978bd0dad3d76b2548c0fb84eb97a",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "satin",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 201,
+        "outputTokens": 2,
+        "costMicros": 66
+      },
+      "ms": 6553,
+      "debit": 66
+    },
+    {
+      "i": 22,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "32ab76efcf79ffa57cc3f88af5f280bdc49321b2ac12e3042f07dc94ce404181",
+      "mode": "full",
+      "status": 200,
+      "answer": "Blankets",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 463,
+        "outputTokens": 2,
+        "costMicros": 119
+      },
+      "ms": 6555,
+      "debit": 119
+    },
+    {
+      "i": 23,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "eab5a389db9176a9f41ffe827f46814fd7d2132a3b54868b310eaf6269d64428",
+      "mode": "learned",
+      "status": 200,
+      "answer": "bamboo",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 700,
+        "outputTokens": 2,
+        "costMicros": 215
+      },
+      "ms": 6147,
+      "debit": 215
+    },
+    {
+      "i": 22,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "133fa1595d717ec19a94e5704af4f0175707e3994c80ace5f410c0db510ce146",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Blankets",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 150,
+        "outputTokens": 2,
+        "costMicros": 41
+      },
+      "ms": 5995,
+      "debit": 41
+    },
+    {
+      "i": 23,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "238d98405712c2e19cd2e2bb2b1e886a553f0d3a8c729e17f0c7fa032cf5fd64",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "bamboo",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 213,
+        "outputTokens": 2,
+        "costMicros": 69
+      },
+      "ms": 2111,
+      "debit": 69
+    },
+    {
+      "i": 24,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "00a38ed5c5bae52d98203d26969cb5bbcb18c598fa39dfa3b193c4021875969b",
+      "mode": "full",
+      "status": 200,
+      "answer": "Amber",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 275,
+        "outputTokens": 1,
+        "costMicros": 71
+      },
+      "ms": 16317,
+      "debit": 71
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "4c2217689ac59c326fdc7c538c4423039c82ccd4e9c5c7e3a044f5c4bbff32b3",
+      "mode": "full",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 473,
+        "outputTokens": 1,
+        "costMicros": 145
+      },
+      "ms": 19819,
+      "debit": 145
+    },
+    {
+      "i": 24,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "68478f97ec7d21388fe14bae4e1b884f0895f846353fec0873d92346b5406f78",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Amber",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 188,
+        "outputTokens": 1,
+        "costMicros": 49
+      },
+      "ms": 5563,
+      "debit": 49
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "eed37cfda33618721058cfc4738a58c629ebd6f4608bebcf4a815e08674a1277",
+      "mode": "semantic",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1332
+      },
+      "ms": 13025,
+      "debit": 1332
+    },
+    {
+      "i": 26,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "20db59a8ac921576eddba7ed757758cbec78c722483bd902a04c0c30c2dcdbe9",
+      "mode": "local",
+      "status": 200,
+      "answer": "Wax",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 707,
+        "outputTokens": 1,
+        "costMicros": 179
+      },
+      "ms": 13275,
+      "debit": 179
+    },
+    {
+      "i": 26,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "6821845445416f9f9a105a7d50668d123d2903ac544f92351369cc48009f916c",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Wax",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 212,
+        "outputTokens": 1,
+        "costMicros": 55
+      },
+      "ms": 1534,
+      "debit": 55
+    },
+    {
+      "i": 28,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "2547c426a305323bdcd65ea16e178cafeccb3dbba8bb4a74247c021fcc42ffe3",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Quartz",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 452,
+        "outputTokens": 1,
+        "costMicros": 115
+      },
+      "ms": 1165,
+      "debit": 115
+    },
+    {
+      "i": 28,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "5e09c0f1eb6232085efd86ef55bbe89b6d65d01754cab9e44f209c4ed0f0ac32",
+      "mode": "local",
+      "status": 200,
+      "answer": "Coral",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 207,
+        "outputTokens": 1,
+        "costMicros": 54
+      },
+      "ms": 1620,
+      "debit": 54
+    },
+    {
+      "i": 30,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "43b9132dcf16ec5497d570a2864489942146462d1a9fa70da30e530480b2c11a",
+      "mode": "full",
+      "status": 200,
+      "answer": "Friday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 260,
+        "outputTokens": 1,
+        "costMicros": 67
+      },
+      "ms": 1101,
+      "debit": 67
+    },
+    {
+      "i": 30,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "3709846d05c3fed17f2ca8139f1ed9fa03a080ec2c73c29c7b6fc2566a25e8d6",
+      "mode": "local",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 187,
+        "outputTokens": 1,
+        "costMicros": 49
+      },
+      "ms": 2047,
+      "debit": 49
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "5ddb736444af55cbb44ccbe2dd277a106f340d01a5bdac6543a2af5d35f687d7",
+      "mode": "full",
+      "status": 200,
+      "answer": "Glass",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 696,
+        "outputTokens": 1,
+        "costMicros": 176
+      },
+      "ms": 4654,
+      "debit": 176
+    },
+    {
+      "i": 25,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "eed37cfda33618721058cfc4738a58c629ebd6f4608bebcf4a815e08674a1277",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 157,
+        "outputTokens": 1,
+        "costMicros": 50
+      },
+      "ms": 6260,
+      "debit": 50
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "06b6082edae8e1c98c6f41d4db02854deffb3a446e7183697b90d92526aac266",
+      "mode": "local",
+      "status": 200,
+      "answer": "Tile",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 215,
+        "outputTokens": 1,
+        "costMicros": 56
+      },
+      "ms": 3777,
+      "debit": 56
+    },
+    {
+      "i": 27,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "39575884e98c5e1b72c195c983f4c3398364da45a1057a2525702f0a8d2f9579",
+      "mode": "full",
+      "status": 200,
+      "answer": "laboratory",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 272,
+        "outputTokens": 1,
+        "costMicros": 85
+      },
+      "ms": 5315,
+      "debit": 85
+    },
+    {
+      "i": 32,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "7367080a948e4a840a35f59fda0c9682f36381ebb0a671b9abfa111320efc506",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Tile",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 385,
+        "outputTokens": 1,
+        "costMicros": 98
+      },
+      "ms": 6416,
+      "debit": 98
+    },
+    {
+      "i": 27,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "9cadd41d11788c2e712bf967a3cba9bce25730d761f6916ce878dd99b5e2bb71",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "laboratory",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 132,
+        "outputTokens": 1,
+        "costMicros": 43
+      },
+      "ms": 6579,
+      "debit": 43
+    },
+    {
+      "i": 34,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "ed3bb651de26c1e1c5d9b1821a5ea998f572c01d83ce1ed5e2088fc7fad5c0e1",
+      "mode": "full",
+      "status": 200,
+      "answer": "Birch",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 451,
+        "outputTokens": 2,
+        "costMicros": 116
+      },
+      "ms": 6586,
+      "debit": 116
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "2f97a703722964aa775ff49807858a127bc10fb1ce087428dd168936cc15e925",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "Morton",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 702,
+        "outputTokens": 2,
+        "costMicros": 216
+      },
+      "ms": 4460,
+      "debit": 216
+    },
+    {
+      "i": 34,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "0f196a34ed32905183c2914c8369b21d0f13d7577db9c4c4a54ca4059aa51dcd",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "Birch",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 207,
+        "outputTokens": 2,
+        "costMicros": 55
+      },
+      "ms": 3345,
+      "debit": 55
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "8b895aaf11248d053bf20440738296a7acb2306934264bf20340b0bb82d5fbab",
+      "mode": "local",
+      "status": 200,
+      "answer": "Leeds",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 212,
+        "outputTokens": 1,
+        "costMicros": 67
+      },
+      "ms": 5499,
+      "debit": 67
+    },
+    {
+      "i": 36,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "189dbfba65945fc4ba4f9edf15f8bee37fb447d6ca754b60b92f21e1261f1045",
+      "mode": "full",
+      "status": 200,
+      "answer": "Lime",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 264,
+        "outputTokens": 1,
+        "costMicros": 68
+      },
+      "ms": 5353,
+      "debit": 68
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "29cc3463c5bc07c4a9c3b2852894c297ad927671c97ed1be14abcf25f534e798",
+      "mode": "semantic",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1891
+      },
+      "ms": 2022,
+      "debit": 1891
+    },
+    {
+      "i": 38,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "1d2d0f5aa62399aca8027d80cff00234a7ab94a8f454084324d2db3af27078a6",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Gold",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 707,
+        "outputTokens": 1,
+        "costMicros": 179
+      },
+      "ms": 14073,
+      "debit": 179
+    },
+    {
+      "i": 29,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "29cc3463c5bc07c4a9c3b2852894c297ad927671c97ed1be14abcf25f534e798",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Leeds",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 447,
+        "outputTokens": 1,
+        "costMicros": 137
+      },
+      "ms": 7135,
+      "debit": 137
+    },
+    {
+      "i": 38,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "f11459bc5785e5f0a91ab269a08a2e4620cba5b9f67ec42d2187a864d4178976",
+      "mode": "local",
+      "status": 200,
+      "answer": "Gold",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 210,
+        "outputTokens": 1,
+        "costMicros": 54
+      },
+      "ms": 12837,
+      "debit": 54
+    },
+    {
+      "i": 31,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "1a3662e4224568c6564ebb4320b6f42f6e01e2536fde36c75a6d76b7e08dc640",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Weekdays",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 461,
+        "outputTokens": 2,
+        "costMicros": 144
+      },
+      "ms": 10537,
+      "debit": 144
+    },
+    {
+      "i": 40,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "51278c50b1fb2e6ee8b38362254f6660ae6e376d247cec3bb534e90d8c5f8128",
+      "mode": "full",
+      "status": 200,
+      "answer": "Grove",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 448,
+        "outputTokens": 1,
+        "costMicros": 114
+      },
+      "ms": 3521,
+      "debit": 114
+    },
+    {
+      "i": 31,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "ce029e38c405a67e1974cfc00d2a80364792b5d0d785f65d1da8cf8a8dfb8ca0",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "weekdays",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 208,
+        "outputTokens": 2,
+        "costMicros": 68
+      },
+      "ms": 15180,
+      "debit": 68
+    },
+    {
+      "i": 40,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "fda255dc4689837ba902da45b4fbda3ff13c6c1dbb035e79f921194db4eee02b",
+      "mode": "local",
+      "status": 200,
+      "answer": "Grove",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 152,
+        "outputTokens": 1,
+        "costMicros": 40
+      },
+      "ms": 14508,
+      "debit": 40
+    },
+    {
+      "i": 33,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "1f9ab5dde7e7870079530d4f93a3975f881d634bd0c92a511c843962abb5ebab",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Violet",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 261,
+        "outputTokens": 1,
+        "costMicros": 81
+      },
+      "ms": 8213,
+      "debit": 81
+    },
+    {
+      "i": 42,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "71422de40aa70ea5c699a74b57d6f5fdbac1e309936bf9de0bfd68f57a09ecbd",
+      "mode": "learned",
+      "status": 200,
+      "answer": "North",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 270,
+        "outputTokens": 1,
+        "costMicros": 69
+      },
+      "ms": 25174,
+      "debit": 69
+    },
+    {
+      "i": 33,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "7da8df48be94e56c101bd35e1c30e199f899568eef08ab5c63c6153ac98b3cff",
+      "mode": "local",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 206,
+        "outputTokens": 1,
+        "costMicros": 65
+      },
+      "ms": 20237,
+      "debit": 65
+    },
+    {
+      "i": 42,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "784a592b9fb29e0171eaa49e15fd120ed2143bb5ef089269ea8dbb718347e149",
+      "mode": "local",
+      "status": 200,
+      "answer": "North",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 206,
+        "outputTokens": 1,
+        "costMicros": 53
+      },
+      "ms": 5334,
+      "debit": 53
+    },
+    {
+      "i": 35,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "d97c8aee4a33e281cff9bb96c8b763a967936000c5e81cbc545da64fcc56af1e",
+      "mode": "learned",
+      "status": 200,
+      "answer": "Kenya",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 693,
+        "outputTokens": 1,
+        "costMicros": 211
+      },
+      "ms": 3967,
+      "debit": 211
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "26ef23a04f9e2771448487aa66ab2d5225639a4406ddee9d15f32d9834d6136a",
+      "mode": "full",
+      "status": 200,
+      "answer": "Lecce",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 704,
+        "outputTokens": 3,
+        "costMicros": 181
+      },
+      "ms": 2772,
+      "debit": 181
+    },
+    {
+      "i": 35,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "ec3deff52b8501b893ffa3a755c316badfa13deb06bcdb7944dde981816e3e02",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "Kenya",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 505,
+        "outputTokens": 1,
+        "costMicros": 154
+      },
+      "ms": 2555,
+      "debit": 154
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "7302f0b3a3a45c19d79a1efb4bfb26219053529ae8f354d91ed6328c3b66bd64",
+      "mode": "balanced",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "timeout",
+        "costMicros": 1548
+      },
+      "ms": 45004,
+      "debit": 1548
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "5fcc09849142a1fe54ee0c9e7f507bcb8d80f76417e92ee9715064d0a0cc2689",
+      "mode": "adaptive",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "timeout",
+        "costMicros": 1306
+      },
+      "ms": 45002,
+      "debit": 1306
+    },
+    {
+      "i": 44,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "7302f0b3a3a45c19d79a1efb4bfb26219053529ae8f354d91ed6328c3b66bd64",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "Lecce",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 97,
+        "outputTokens": 3,
+        "costMicros": 29
+      },
+      "ms": 1701,
+      "debit": 29
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "5fcc09849142a1fe54ee0c9e7f507bcb8d80f76417e92ee9715064d0a0cc2689",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "Pearl",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 459,
+        "outputTokens": 1,
+        "costMicros": 141
+      },
+      "ms": 6159,
+      "debit": 141
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "c04651af39748e6e14aac741db98028ce7a3180a8848c2e2c955807a3a15357d",
+      "mode": "full",
+      "status": 200,
+      "answer": "Tuesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 461,
+        "outputTokens": 1,
+        "costMicros": 117
+      },
+      "ms": 7057,
+      "debit": 117
+    },
+    {
+      "i": 37,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "9a7198f0a9638b5abe18e81ae44216101f2d834593256462db9360a944966553",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "Pearl",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 207,
+        "outputTokens": 1,
+        "costMicros": 65
+      },
+      "ms": 3725,
+      "debit": 65
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "71d6ffcf150191e395df5ad829cdbd5c7ada1240034ad6df0cab59686a224973",
+      "mode": "adaptive",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1046
+      },
+      "ms": 16954,
+      "debit": 1046
+    },
+    {
+      "i": 39,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "0d0ff5b75d3489214e3b18783cb15265780cde4c920e30cd3479015b19e37888",
+      "mode": "adaptive",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 825
+      },
+      "ms": 15921,
+      "debit": 825
+    },
+    {
+      "i": 46,
+      "model": "gemini-3.1-flash-lite",
+      "hash": "71d6ffcf150191e395df5ad829cdbd5c7ada1240034ad6df0cab59686a224973",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "Tuesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 245,
+        "outputTokens": 1,
+        "costMicros": 63
+      },
+      "ms": 3189,
+      "debit": 63
+    },
+    {
+      "i": 39,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "0d0ff5b75d3489214e3b18783cb15265780cde4c920e30cd3479015b19e37888",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "Ines",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 269,
+        "outputTokens": 2,
+        "costMicros": 86
+      },
+      "ms": 3611,
+      "debit": 86
+    },
+    {
+      "i": 41,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "c657dffdeeec99a89a753793a8f8ca5f26a9b350e5a1baf88684d960b3f7678b",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "TN-381",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 712,
+        "outputTokens": 5,
+        "costMicros": 227
+      },
+      "ms": 1812,
+      "debit": 227
+    },
+    {
+      "i": 43,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "68c9845886c8d51ae74d4e33375581da92dd17b6cbc2d927d22f544004f13e24",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "Lilac",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 476,
+        "outputTokens": 2,
+        "costMicros": 148
+      },
+      "ms": 2040,
+      "debit": 148
+    },
+    {
+      "i": 43,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "bd01846afaad71c38185c4427f962ca16b6aa03f3651c48ef86a8d50eb6e5cf3",
+      "mode": "semantic",
+      "status": 200,
+      "answer": "lilac",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 287,
+        "outputTokens": 2,
+        "costMicros": 92
+      },
+      "ms": 646,
+      "debit": 92
+    },
+    {
+      "i": 45,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "6ee2c9b8bc3435c9fecc49b58b89d8fa825e8f5f1948c1a78e7de76df6aa0717",
+      "mode": "adaptive",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 286,
+        "outputTokens": 1,
+        "costMicros": 89
+      },
+      "ms": 3060,
+      "debit": 89
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "b2992bd677e4f8cad441bfbe907ea740cf6d4c0d3f694f1127a2ac1c90e73b61",
+      "mode": "learned",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1896
+      },
+      "ms": 1090,
+      "debit": 1896
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "b2992bd677e4f8cad441bfbe907ea740cf6d4c0d3f694f1127a2ac1c90e73b61",
+      "mode": "learned",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1896
+      },
+      "ms": 3091,
+      "debit": 1896
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "b2992bd677e4f8cad441bfbe907ea740cf6d4c0d3f694f1127a2ac1c90e73b61",
+      "mode": "learned",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 701,
+        "outputTokens": 1,
+        "costMicros": 213
+      },
+      "ms": 1263,
+      "debit": 213
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "8420cde23fdeb30e9443dac930aa3595a5c13b1753826ac6cdf018018fbf936e",
+      "mode": "local",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 330,
+        "outputTokens": 1,
+        "costMicros": 102
+      },
+      "ms": 2691,
+      "debit": 102
+    },
+    {
+      "i": 47,
+      "model": "gemini-3.5-flash-lite",
+      "hash": "f5d43b1ca4fb4ee25a06b57ab52705d10556122a4b52fceea901ed6344510436",
+      "mode": "balanced",
+      "status": 200,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 383,
+        "outputTokens": 1,
+        "costMicros": 118
+      },
+      "ms": 2717,
+      "debit": 118
+    }
+  ],
+  "budget": {
+    "limitMicros": 1000000,
+    "spentMicros": 21316,
+    "reservedMicros": 0,
+    "remainingMicros": 978684,
+    "attempts": 102,
+    "unknownUsage": 8,
+    "overruns": 0,
+    "previous": 0
+  }
+}

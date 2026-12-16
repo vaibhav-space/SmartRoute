@@ -90,6 +90,20 @@ console.table(
     };
   }),
 );
+console.table(
+  targets.flatMap(({ id }) =>
+    modes.map((mode) => {
+      const group = cases.map((i) => outcome(i, mode)).filter((r) => r.model === id);
+      return {
+        model: id,
+        mode,
+        cases: group.length,
+        correct: sum(group, (r) => +r.passed),
+        successfulMicros: sum(group, (r) => r.debit),
+      };
+    }),
+  ),
+);
 const baselines = modes.filter((mode) => mode !== "balanced");
 console.table(
   baselines.map((mode) => {

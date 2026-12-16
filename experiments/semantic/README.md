@@ -156,3 +156,43 @@ To resume a partial run, use `OFFLINE=1 node experiments/semantic/compare.mjs --
 The learner selected lightweight history six times, semantic history eight times and full history eighteen times. Replaying the selections reconstructed identical message arrays for learned and adaptive on 25 questions. The only grade difference on those inputs was case 11, where the grader expected “strawberries” and rejected “strawberry”. The secondary review accepts that variant and “Studio B” for “B” on case 27. The [recorded grades](../../reports/learned.json) and training data retain the original rules. Every mode guessed a city from an unrelated receipt in case 29 and inferred a competition date from a training day in case 31.
 
 Input tokens and medians cover completed calls, excluding waits between retries. All debits include conservative holds for two 503s, two timeouts and one 429 with missing usage. The figures use configured prices and exclude local CPU and training costs. They are budget estimates. A single answer per mode on 32 synthetic cases does not establish production performance. Semantic used the fewest tokens at the best observed score. Use shadow mode and measure changes on your own held-out workload before activating learned selection.
+
+## Balancing quality, cost and uncertainty
+
+[Gateway setup and tradeoffs](../../GATEWAY.md#balance-quality-cost-and-uncertainty) · [Frozen evidence](../../reports/balanced-training.json) · [Raw run](../../reports/balanced.json)
+
+The question here is how much history to send once a model has been selected. We froze both learners on the same 108 prior conversations from three earlier experiments. Balanced used five pairs minimum, a one standard deviation penalty, a 0.10 adjusted loss threshold and 2500 microdollars per additional correct answer. No holdout labels updated either learner.
+
+We wrote 48 English conversations with 12, 21 or 32 earlier exchanges, placing facts on both sides of the chat. Cases include named references, paraphrases, chained facts, revisions, exceptions and missing information. Before generation we removed two repeated filler phrases that triggered widespread risk abstentions. The split rejects repeated normalized questions and identical transcripts. These synthetic examples share templates and exercise retrieval under controlled conditions. They cannot establish performance on customer traffic.
+
+Each case pins one Gemini model across all six modes, alternating 3.1 and 3.5 Flash-Lite by case. Each model sees 24 different cases, so the breakdown cannot rank models. We hash each model and outgoing payload, verify it at dispatch and share a single generation for identical requests. This controls sampling noise on ties but does not measure run-to-run variability or compare end-to-end latency. We score exact short answers after trimming, lowercasing and removing one trailing period. The application supplies the expected answers. Manual histories and paid summaries require separate inputs or inference and are outside this comparison.
+
+### Reproduce
+
+Run from the repository root after building. The report works without credentials. Audit also rebuilds all decisions with the optional encoder described above. Set `OFFLINE=1` once its weights are cached. For a fresh paid run, supply `GEMINI_API_KEY` through the environment. The live command overwrites the local checkpoint. Resume an interrupted run with the final command instead.
+
+```sh
+npm run balanced:report
+npm run balanced:audit
+npm run balanced:live
+node experiments/semantic/live-paired.mjs balanced.local.json && node experiments/semantic/paired-report.mjs balanced.local.json
+```
+
+The report shows balanced wins and losses against each baseline on the same cases. It uses a two-sided exact McNemar test with Bonferroni correction across five comparisons. For simultaneous 95% intervals on pass-rate differences, it subtracts opposite Clopper–Pearson bounds on win and loss probabilities, allocating 0.05 / 20 to each one-sided limit. These conservative intervals assume independent sampling from a common population. Treat them as descriptive here given the shared templates and deliberate case selection.
+
+### Observed results
+
+| Mode | Correct / 48 | Shortened | Input tokens | Successful calls USD | With retry reserves USD |
+|---|---:|---:|---:|---:|---:|
+| Full | 44 | 0 | 23,030 | 0.006519 | 0.012442 |
+| Local | 37 | 29 | 14,454 | 0.004176 | 0.007595 |
+| Semantic | 40 | 36 | 12,722 | 0.003685 | 0.010327 |
+| Adaptive | 41 | 26 | 15,485 | 0.004444 | 0.009169 |
+| Learned | 43 | 17 | 17,861 | 0.005158 | 0.013675 |
+| Balanced | 41 | 17 | 17,852 | 0.005103 | 0.008782 |
+
+The 288 decisions required 94 distinct successes and eight failed attempts with unknown usage. The gateway debited $0.021316 including conservative charges for those failures. Each row assigns shared calls to that mode. Do not sum the rows. Costs use configured prices and reported tokens, exclude local compute and do not represent an invoice. Which requests hit transient errors can dominate the last column.
+
+Balanced matched adaptive on every verdict and spent 14.8% more on successful calls. Against learned it won zero and lost two (−4.17 percentage points, simultaneous interval −19.39 to +11.58). Against full it won zero and lost three (−6.25 points, −22.58 to +11.18). Every adjusted p-value was 1. This sample cannot establish equivalence. Keep balanced in shadow for this workload.
+
+Review zero-based cases 17, 19 and 32. Balanced lost the road obstruction, picked the wrong harvest month and answered with the shed roof instead of the event venue roof. All modes missed cases 25, 31, 44 and 46. Even full history failed to distinguish birthplace from childhood residence. Correct retrieval alone cannot guarantee a correct answer.

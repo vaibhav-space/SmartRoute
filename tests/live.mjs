@@ -129,3 +129,8 @@ test("balanced snapshot uses only the three prior suites", async () => {
     108,
   );
 });
+
+test("paired Gemini receipts reconcile every plan, answer, decision and budget", async () => {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["experiments/semantic/paired-report.mjs", "reports/balanced.json"]);
+});
