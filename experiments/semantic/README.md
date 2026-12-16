@@ -200,3 +200,55 @@ Review zero-based cases 17, 19 and 32. Balanced lost the road obstruction, picke
 ### Rollout check
 
 Run `npm run balanced:report -- --gate` to enforce the [example rollout criteria](../../GATEWAY.md#check-a-candidate-before-rollout). The checked-in run intentionally exits 2. Balanced failed 3 of the 44 baseline successes. The one-sided 95% upper bound is 16.69%, above the example 5% threshold. Observed savings including retry reserves were 29.42%. This post-run illustration on synthetic cases demonstrates the check. Set thresholds in advance and collect fresh independent data for an actual rollout.
+
+## Linked evidence and missing information
+
+[Gateway usage](../../GATEWAY.md#follow-linked-evidence-in-closed-book-qa) · [Scenarios and supporting facts](chains.mjs) · [Main receipts](../../reports/evidence.json) · [Prompt control](../../reports/extract.json)
+
+The question is whether shortening a conversation loses an intermediate fact or encourages a guess when the requested relationship is absent. The 40 synthetic English conversations have 20, 27 or 34 earlier exchanges. Facts appear on both sides of the conversation and in varying order. We reused background sentences from the previous evaluation. We checked normalized questions and transcript hashes against 156 previous cases. The learned and balanced baselines use the same frozen 108-case snapshot as before.
+
+| Zero-based cases | What makes them hard |
+|---|---|
+| 0–9 | Follow a four-fact chain past a competing answer |
+| 10–19 | Connect paraphrases to a chain of two or three notes |
+| 20–29 | Recognize insufficient information and answer UNKNOWN |
+| 30–39 | Resolve revisions, exceptions, similar names and near-matching IDs |
+
+We alternated Gemini 3.1 Flash-Lite and 3.5 Flash-Lite across cases, pinning the same model, temperature zero and 64-token output limit within each case. The gateway used the local MiniLM encoder and retained one recent turn. The application supplied no required phrases. Each distinct outgoing model and body received one successful generation shared across matching modes. The report counts charges once per mode using that request. Identical histories do not provide independent evidence, and timing differences between providers cannot be inferred from these grouped calls.
+
+We added an exploratory control during the run. It uses `context.grounding: false` (labeled `extract` in the report) to isolate the effect of the instruction added to compressed requests. Replay checks that both variants select identical turns. Only the 25 changed prompts needed separate generation. All 15 full-history fallbacks reuse the original answer.
+
+The offline audit checks exact presence of the labeled supporting notes, independent of the LLM verdict. Each of the 30 answerable cases requires every labeled fact. Missing-information cases have no complete support set and are excluded from this measure. A correct guess can score well on answer accuracy even if its source was dropped.
+
+### Reproduce the comparison
+
+Run `npm run evidence:report` from a built checkout to verify receipts and recompute answer scores without a key. Run `OFFLINE=1 npm run evidence:audit` after caching the pinned encoder described above to rebuild every provider payload and check supporting facts. Run `npm run evidence:live` with `GEMINI_API_KEY` for a fresh provider run. A fresh run overwrites local checkpoints. To resume a stage with an existing checkpoint, run the corresponding command below.
+
+```sh
+node experiments/semantic/live-paired.mjs --evidence evidence.local.json
+node experiments/semantic/live-paired.mjs --control extract.local.json
+node experiments/semantic/paired-report.mjs evidence.local.json --control extract.local.json --replay
+```
+
+Use `npm run evidence:report -- --gate` for the illustrative full-history rollout check. It includes retry reserves in spend. With at most 40 baseline successes even a perfect candidate cannot clear the default 5% upper regression limit at 95% confidence.
+
+### Linked evidence results
+
+| Mode | Correct / 40 | Chains / 10 | Paraphrases / 10 | Missing / 10 | Distractors / 10 | Complete support / 30 | Shortened | Input tokens | Successful USD | With retry reserves USD |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full | 29 | 7 | 8 | 6 | 8 | 30 | 0 | 23,067 | 0.006476 | 0.014876 |
+| Local | 24 | 6 | 6 | 6 | 6 | 16 | 35 | 11,745 | 0.003312 | 0.008466 |
+| Semantic | 28 | 7 | 8 | 6 | 7 | 24 | 36 | 14,093 | 0.004013 | 0.010169 |
+| Adaptive | 27 | 7 | 8 | 6 | 6 | 26 | 16 | 18,670 | 0.005285 | 0.008874 |
+| Learned | 28 | 7 | 8 | 6 | 7 | 27 | 10 | 20,224 | 0.005750 | 0.009339 |
+| Balanced | 27 | 7 | 8 | 6 | 6 | 26 | 14 | 19,420 | 0.005487 | 0.010717 |
+| Evidence | 31 | 8 | 8 | 7 | 8 | 30 | 25 | 12,718 | 0.003630 | 0.011056 |
+| Extract control | 31 | 8 | 8 | 7 | 8 | 30 | 25 | 11,693 | 0.003349 | 0.009809 |
+
+The 320 policy decisions used 141 successful generations and 16 unsuccessful attempts. Gateway debits totaled $0.033094 including conservative charges for unknown usage. Costs use configured token prices, exclude local encoding and are estimates. Retries were affected by provider availability. The extract control saved 48.3% of successful generation cost relative to full history and 34.1% including retry reserves. The reminder did not change any pass/fail verdict. Test extraction with the original system prompt first.
+
+The strict grader lowercases, trims and removes a trailing period. After observing a singular weekday answer, we also evaluated a post-hoc rule allowing singular and plural weekdays. It raised full to 30, semantic to 29 and both evidence variants to 32. The other four counts were unchanged. All primary statistics use strict grades.
+
+Evidence improved cases 5, 18 and 25 over full history. In case 18 it distinguished the lens repair city from its manufacturing location. In case 15 it abstained despite retaining the printer's accepted currency, losing a previously correct answer. In cases 21, 22 and 26 both variants still guessed from an unrelated person's lesson, a lessor's address or a different bicycle. Preserving facts does not establish that a requested relationship exists.
+
+The observed +5 percentage points over full history have a conservative simultaneous 95% interval of −18.95 to +27.42 points across seven paired comparisons. The two-sided exact McNemar p-value versus full is 0.625. No corrected comparison is significant. One of 29 full-history successes regressed, giving a one-sided upper regression bound of 15.34%. The 5% rollout gate therefore blocks promotion. These deliberately constructed tasks and shared templates limit generalization. Use a new independent sample before changing defaults.

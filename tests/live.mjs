@@ -185,3 +185,23 @@ test("unseen linked tasks have complete gold chains and a separate unanswerable 
     assert.equal(covers(i, withoutAnswer), false);
   }
 });
+
+test("linked evidence and prompt control receipts reconcile with both gateway budgets", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const report = execFileSync(
+    process.execPath,
+    [
+      "experiments/semantic/paired-report.mjs",
+      "reports/evidence.json",
+      "--control",
+      "reports/extract.json",
+    ],
+    { encoding: "utf8" },
+  );
+  assert.match(report, /Distinct answers 141 requests 157/);
+  const gate = JSON.parse(report.split("Rollout check ").at(-1));
+  assert.equal(gate.cases, 40);
+  assert.equal(gate.regressions, 1);
+  assert.equal(gate.wins, 3);
+  assert.deepEqual(gate.reasons, ["regression_risk"]);
+});

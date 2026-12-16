@@ -113,7 +113,16 @@ function outcome(i, mode) {
   const call = complete.get(row.hash);
   assert.equal(call.i, i);
   const answer = call.answer.trim().toLowerCase().replace(/\.$/, "");
-  return { ...call, passed: answer === scenarios[i][2].toLowerCase(), applied: row.info.mode };
+  const expected = scenarios[i][2].toLowerCase();
+  // Post-hoc sensitivity analysis only. Keep the original strict grade everywhere else.
+  const weekday = (s) =>
+    s.replace(/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s$/, "$1");
+  return {
+    ...call,
+    passed: answer === expected,
+    weekdayEquivalent: weekday(answer) === weekday(expected),
+    applied: row.info.mode,
+  };
 }
 const cases = [...scenarios.keys()];
 const sum = (group, f) => group.reduce((a, b) => a + f(b), 0);
@@ -151,6 +160,7 @@ if (suite === "evidence") {
       const groups = ["chains", "paraphrase", "unknown", "distractors"];
       return {
         mode,
+        weekdayAdjusted: cases.filter((i) => outcome(i, mode).weekdayEquivalent).length,
         ...Object.fromEntries(
           groups.map((name, k) => [
             name,
