@@ -1,3 +1,4 @@
+import { evidence, ground } from "./evidence.mjs";
 import { strategy } from "./strategy.mjs";
 import { retrieve } from "./semantic.mjs";
 import { eligibleTurns, selectTurns } from "./select.mjs";
@@ -33,11 +34,13 @@ export function contextPolicy(config, targets) {
     !ids.length ||
     ids.some((id) => !targets.some((t) => t.id === id)) ||
     (embed !== undefined && typeof embed !== "function") ||
-    (mode === "semantic" && !embed) ||
+    (["semantic", "evidence"].includes(mode) && !embed) ||
     !Number.isFinite(similarity) ||
     similarity <= 0 ||
     similarity > 1 ||
-    !["full", "auto", "local", "semantic", "adaptive", "learned", "balanced"].includes(mode) ||
+    !["full", "auto", "local", "semantic", "adaptive", "learned", "balanced", "evidence"].includes(
+      mode,
+    ) ||
     !positive(keepTurns) ||
     !positive(maxSummaryTokens) ||
     (mode === "auto" && !source) ||
@@ -50,15 +53,24 @@ export function contextRequest(policy, option, body) {
   if (option === undefined) option = { mode: policy?.mode ?? "full" };
   if (
     !known(option, ["mode", "summary", "keepTurns"]) ||
-    !["auto", "manual", "full", "local", "semantic", "adaptive", "learned", "balanced"].includes(
-      option.mode,
-    )
+    ![
+      "auto",
+      "manual",
+      "full",
+      "local",
+      "semantic",
+      "adaptive",
+      "learned",
+      "balanced",
+      "evidence",
+    ].includes(option.mode)
   )
     return;
   if (option.mode !== "manual" && Object.keys(option).length !== 1) return;
   if (option.mode === "full") return { mode: "full" };
   if (!policy) return;
-  if (option.mode === "semantic") return policy.embed ? { mode: "semantic" } : undefined;
+  if (["semantic", "evidence"].includes(option.mode))
+    return policy.embed ? { mode: option.mode } : undefined;
   if (option.mode === "learned" || option.mode === "balanced") return { mode: option.mode };
   if (option.mode === "adaptive") return { mode: "adaptive" };
   if (option.mode === "local") return { mode: "local" };
@@ -217,38 +229,57 @@ async function planHistory({
     )
   )
     return { info: plain("explicit_constraint") };
-  if (["local", "semantic", "adaptive"].includes(option.mode)) {
+  if (["local", "semantic", "adaptive", "evidence"].includes(option.mode)) {
     const question = outbound.messages.at(-1).content;
+    const grounded = option.mode === "evidence";
     const adaptive = option.mode === "adaptive";
     const turns = eligibleTurns(older, question);
     if (!turns) return { info: plain("insufficient_evidence") };
-    const choice = adaptive ? strategy(turns, question, outbound.messages, policy) : option;
+    const choice = adaptive || grounded ? strategy(turns, question, outbound.messages, policy) : option;
     if (choice.mode === "full") return { info: plain(choice.reason) };
     let hit;
-    if (choice.mode === "semantic") {
+    if (choice.mode === "semantic" || grounded) {
       retrieval.result ??= retrieve(turns, question, policy, retrieval.signal, retrieval.timeout);
       hit = await retrieval.result;
-      if (hit.reason) return { info: plain(hit.reason) };
+      if (hit.reason && !grounded) return { info: plain(hit.reason) };
       if (
         (adaptive || strict) &&
         (hit.peak < 0.4 || hit.gap < 0.04 || hit.seeds.size > turns.length / 3)
       )
         return { info: { ...plain("semantic_uncertain"), retrievalMs: hit.retrievalMs } };
     }
-    const picked = selectTurns(older, question, hit?.seeds);
-    if (!picked) return { info: plain("insufficient_evidence") };
     const start = outbound.messages.indexOf(older[0]);
-    const messages = [
+    const tail = outbound.messages
+      .slice(start + older.length, -1)
+      .map((m) => m.content)
+      .join(" ");
+    const picked = grounded
+      ? evidence(turns, question, tail, hit)
+      : selectTurns(older, question, hit?.seeds);
+    if (picked?.reason)
+      return {
+        info: {
+          ...plain(picked.reason),
+          ...(picked.missing ? { missingReferences: picked.missing } : {}),
+        },
+      };
+    if (!picked) return { info: plain("insufficient_evidence") };
+    let messages = [
       ...outbound.messages.slice(0, start),
       ...picked.messages,
       ...outbound.messages.slice(start + older.length),
     ];
+    if (grounded) {
+      messages = ground(messages);
+      if (bytes(messages) > bytes(outbound.messages)) return { info: plain("low_reduction") };
+    }
     const after = tokens(messages);
     if (after > before * 0.9) return { info: plain("low_reduction") };
     return {
       messages,
       info: {
-        mode: choice.mode,
+        mode: grounded ? "evidence" : choice.mode,
+        ...(grounded ? { evidence: picked.evidence } : {}),
         ...(adaptive ? { reason: choice.reason } : {}),
         ...(hit ? { retrievalMs: hit.retrievalMs, semanticMatches: hit.seeds.size } : {}),
         before,

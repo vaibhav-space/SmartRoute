@@ -1809,3 +1809,46 @@ test(
     assert.deepEqual(l.snapshot().rows, rows);
   },
 );
+
+test("evidence follows three links across speakers and keeps original turn order", async (t) => {
+  const messages = semanticMessages();
+  messages.at(-1).content = "Where is the parcel handler based?";
+  messages[5].content = "The parcel is for Hana.";
+  messages[10].content = "Hana works at Echo.";
+  messages[15].content = "Echo contracts Lark.";
+  messages[22].content = "Lark operates from Pisa.";
+  const { send, calls } = await contextSetup(t, { context: learnerContext });
+  const info = (await (await send({ mode: "evidence" }, { messages }, {}, "/route")).json()).context
+    .strong;
+  assert.equal(info.mode, "evidence");
+  assert.equal(info.evidence.depth, 3);
+  assert.doesNotMatch(JSON.stringify(info), /Pisa|Echo|Hana/);
+  assert.equal((await send({ mode: "evidence" }, { messages })).status, 200);
+  const output = calls[0].body.messages;
+  assert.match(output[0].content, /Preserve all names.*\nUse the conversation/);
+  assert.equal(messages[0].content, "Preserve all names.");
+  assert.deepEqual(JSON.parse(JSON.stringify(output.slice(1))), [
+    ...messages.slice(5, 7),
+    ...messages.slice(9, 11),
+    ...messages.slice(15, 17),
+    ...messages.slice(21, 23),
+    messages.at(-1),
+  ]);
+});
+test("evidence keeps full history on missing names, risky revisions and encoder failures", async (t) => {
+  const messages = semanticMessages();
+  const { send } = await contextSetup(t, { context: learnerContext });
+  const preview = async () =>
+    (await (await send({ mode: "evidence" }, { messages }, {}, "/route")).json()).context.strong;
+  messages.at(-1).content = "Where is Nola collecting the parcel?";
+  assert.equal((await preview()).missingReferences, 1);
+  messages[6].content = "Correction: use the second depot.";
+  assert.equal((await preview()).reason, "history_risk");
+  const bad = await contextSetup(t, { context: { ...learnerContext, embed: async () => [] } });
+  const info = (
+    await (await bad.send({ mode: "evidence" }, { messages: semanticMessages() }, {}, "/route")).json()
+  ).context.strong;
+  assert.equal(info.reason, "semantic_error");
+  const plain = await contextSetup(t);
+  assert.equal((await plain.send({ mode: "evidence" })).status, 400);
+});

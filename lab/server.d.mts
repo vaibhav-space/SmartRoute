@@ -76,7 +76,7 @@ export interface GatewayConfig {
   context?: {
     targets: string[];
     summarizer?: string;
-    mode?: "full" | "auto" | "local" | "semantic" | "adaptive" | "learned" | "balanced";
+    mode?: "full" | "auto" | "local" | "semantic" | "adaptive" | "learned" | "balanced" | "evidence";
     /** Trusted batch encoder. Receives question followed by historical chunks. */
     embed?: (texts: string[], signal: AbortSignal) => Promise<ArrayLike<number>[]>;
     similarity?: number;
