@@ -77,3 +77,41 @@ export function evidence(turns, question, recent, hit) {
     },
   };
 }
+
+// Each group must be witnessed by one historical message. Never satisfy a
+// requirement with the system prompt, the current question or generated text.
+const normalized = (text) => text.normalize("NFKC").toLowerCase().replace(/\s+/gu, " ").trim();
+export function validRequirements(groups) {
+  return (
+    Array.isArray(groups) &&
+    groups.length > 0 &&
+    groups.length <= 8 &&
+    groups.every(
+      (group) =>
+        Array.isArray(group) &&
+        group.length > 0 &&
+        group.length <= 6 &&
+        group.every(
+          (phrase) =>
+            typeof phrase === "string" &&
+            phrase.length <= 96 &&
+            /[\p{L}\p{N}]/u.test(normalized(phrase)),
+        ),
+    )
+  );
+}
+// Escape all metacharacters before adding fixed Unicode word boundaries.
+function literal(phrase) {
+  const value = normalized(phrase).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(?<![\\p{L}\\p{N}\\p{M}_])" + value + "(?![\\p{L}\\p{N}\\p{M}_])", "u");
+}
+export function missingEvidence(messages, groups) {
+  const notes = messages
+    .slice(0, -1)
+    .filter((m) => m.role === "user" || m.role === "assistant")
+    .map((m) => normalized(m.content));
+  return groups.flatMap((group, i) => {
+    const phrases = group.map(literal);
+    return notes.some((note) => phrases.every((phrase) => phrase.test(note))) ? [] : [i];
+  });
+}

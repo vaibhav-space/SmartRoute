@@ -170,6 +170,7 @@ Use `smartroute_context` in the request body (Python OpenAI SDK users can put it
 | `{"mode":"auto"}` | Leading system messages, a user-level summary of older turns and the most recent user turns, or full history if compression is skipped |
 | `{"mode":"learned"}` | Applies per-client evidence from a named application verifier, subject to adaptive safeguards |
 | `{"mode":"balanced"}` | Weighs verified quality, uncertainty and estimated input savings against full history |
+| `{"mode":"evidence"}` | Closed-book QA with linked turns, a grounding reminder on compression, and optional required phrases |
 | `{"mode":"adaptive"}` | Chooses local, semantic or full history from the request and available evidence |
 | `{"mode":"local"}` | Relevant original turns selected on the gateway, plus the leading system messages and recent turns |
 | `{"mode":"manual","summary":"Room changed from Cedar to Willow.","keepTurns":1}` | Leading system messages, the supplied summary and the latest user message |
@@ -369,3 +370,28 @@ if (!result.pass) process.exitCode = 2;
 The example defaults require at least 10% observed cost savings and a one-sided 95% Clopper–Pearson upper bound of at most 5% on the probability of a candidate failure **given a correct baseline answer**. With zero regressions this takes at least 59 correct baseline answers. Wins on other cases cannot offset regressions. No baseline successes or zero baseline spend blocks promotion. Cost is an observed total without a confidence bound. Use a separate absolute quality requirement if the existing baseline is unreliable.
 
 Score both strategies against the same application check and include failures. Keep IDs unique and avoid repeated users or correlated templates. Repeatedly peeking at the gate, selecting the best of several candidates on the holdout or recycling training cases invalidates the nominal confidence interpretation. Recheck critical cohorts individually with appropriate multiplicity control before broad deployment.
+
+### Follow linked evidence in closed-book QA
+
+Use `smartroute_context: { mode: "evidence" }` with the same trusted batch encoder as semantic selection. This mode is for questions that must be answered from the conversation. It changes the prompt when compression succeeds. It appends a fixed instruction to the first system message (or adds one) asking the model to verify each link, avoid unsupported inference and report missing information in the requested format. Retrieved content stays in its original roles. If your system text must remain byte-identical, use a different mode.
+
+For example, the question “Where does the night librarian's bus terminate?” may need three separate notes identifying the librarian, their bus and its terminal. The selector combines rare exact terms with embedding similarity, preserves near ties and follows shared names, identifiers and sparse terms up to three edges from the initial matches. It selects whole turns in order and preserves the recent tail. The gateway uses full history for risky revisions, weak or diffuse evidence, excess depth, encoder failures or less than 10% estimated reduction. Full-history fallback sends the original prompt unchanged.
+
+Inspect `context[model].evidence` on previews and receipts for the number of anchors, expansion depth, additional turns and initial support type. These are retrieval diagnostics. A missing capitalized name or identifier can trigger full history with `missing_reference` or `unmatched_identifier`. Capitalization and shared words are imperfect signals. They cannot prove that the requested relation holds, and the model can still guess. Use application checks for consequential answers.
+
+#### Require specific evidence before spending
+
+When your application knows which record must be present, add literal requirements to an evidence request.
+
+```json
+{
+  "smartroute_context": {
+    "mode": "evidence",
+    "require": [["order A-12", "delivered"], ["parcel", "pharmacy"]]
+  }
+}
+```
+
+Each inner group must appear within one earlier user or assistant message. Groups can match different messages. The system prompt and current question cannot satisfy them. Matching uses Unicode NFKC normalization, lowercase text, collapsed whitespace and literal phrases with word boundaries. Supply 1–8 groups of 1–6 phrases each, up to 96 UTF-16 code units per phrase. This option supports plain text conversations without tool calls.
+
+If a group is absent, both preview and completion return HTTP 422 with `{"error":"missing_evidence","missing":[0]}` (zero-based group indices) before encoding or provider spending. Look up the missing record or ask for clarification. Monitor `smartroute_missing_evidence_total`. If compression would remove the required match, full history is used with reason `required_evidence`. Requirements are caller-supplied filters. A statement denying delivery can contain the word “delivered”, so always verify the meaning against trusted records.

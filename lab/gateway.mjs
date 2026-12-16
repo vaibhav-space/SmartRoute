@@ -1,3 +1,4 @@
+import { missingEvidence } from "./evidence.mjs";
 import { contextRequest, contextPlan, materialize } from "./context.mjs";
 import { profile } from "./profile.mjs";
 import { learn, feedback } from "./outcomes.mjs";
@@ -101,6 +102,7 @@ export function gateway({
   const pending = new Set();
   const metrics = {
     context_write_errors: 0,
+    missing_evidence: 0,
     summaries: 0,
     overloaded: 0,
     requests: 0,
@@ -319,6 +321,13 @@ export function gateway({
         return json(res, 400, { error: "unsupported_request" });
       const option = contextRequest(context, body.smartroute_context, body);
       if (!option) return json(res, 400, { error: "invalid_context" });
+      if (option.require) {
+        const missing = missingEvidence(messages, option.require);
+        if (missing.length) {
+          metrics.missing_evidence++;
+          return json(res, 422, { error: "missing_evidence", missing });
+        }
+      }
       const prompt =
         body.tools || messages.some((m) => m.tool_calls || m.role === "tool")
           ? JSON.stringify({ messages, tools: body.tools })

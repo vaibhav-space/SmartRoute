@@ -1852,3 +1852,55 @@ test("evidence keeps full history on missing names, risky revisions and encoder 
   const plain = await contextSetup(t);
   assert.equal((await plain.send({ mode: "evidence" })).status, 400);
 });
+
+test("required evidence checks the same historical message before encoding or spending", async (t) => {
+  let batches = 0;
+  const { send, read, calls } = await contextSetup(t, {
+    context: {
+      ...learnerContext,
+      embed: async (...args) => {
+        batches++;
+        return semanticEmbed(...args);
+      },
+    },
+  });
+  const messages = semanticMessages();
+  messages[0].content = "Order A-12 arrived.";
+  messages[1].content = "Order A-123 arrived.";
+  messages[2].content = "The order A-12 shipped.";
+  messages.at(-1).content = "Has order A-12 arrived at the pharmacy?";
+  const option = {
+    mode: "evidence",
+    require: [
+      ["A-12", "arrived"],
+      ["parcel", "pharmacy"],
+    ],
+  };
+  const before = await read("/budget");
+  for (const path of ["/route", "/chat/completions"]) {
+    const res = await send(option, { messages }, {}, path);
+    assert.equal(res.status, 422);
+    assert.deepEqual(await res.json(), { error: "missing_evidence", missing: [0] });
+  }
+  assert.equal(batches, 0);
+  assert.equal(calls.length, 0);
+  assert.deepEqual(await read("/budget"), before);
+  messages[2].content = "Order Ａ-12 ARRIVED.";
+  assert.equal((await send(option, { messages })).status, 200);
+  assert.ok(calls[0].body.messages.some((m) => m.content === messages[2].content));
+  assert.equal(Object.hasOwn(calls[0].body, "smartroute_context"), false);
+  for (const require of [[], [[]], [[""]], ["one"], [["x".repeat(97)]], Array(9).fill(["x"])]) {
+    assert.equal((await send({ mode: "evidence", require }, { messages })).status, 400);
+  }
+});
+test("required evidence keeps omitted sources and treats metacharacters as literal", async (t) => {
+  const { send } = await contextSetup(t, { context: learnerContext });
+  const messages = semanticMessages();
+  messages[1].content = "Source R.3 is available.";
+  const preview = async (label) =>
+    send({ mode: "evidence", require: [[label]] }, { messages }, {}, "/route");
+  assert.equal((await preview("R.*")).status, 422);
+  const info = (await (await preview("R.3")).json()).context.strong;
+  assert.equal(info.mode, "full");
+  assert.equal(info.reason, "required_evidence");
+});

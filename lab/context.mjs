@@ -1,4 +1,4 @@
-import { evidence, ground } from "./evidence.mjs";
+import { evidence, ground, missingEvidence, validRequirements } from "./evidence.mjs";
 import { strategy } from "./strategy.mjs";
 import { retrieve } from "./semantic.mjs";
 import { eligibleTurns, selectTurns } from "./select.mjs";
@@ -51,6 +51,16 @@ export function contextPolicy(config, targets) {
 }
 export function contextRequest(policy, option, body) {
   if (option === undefined) option = { mode: policy?.mode ?? "full" };
+  if (option?.mode === "evidence" && option.require !== undefined) {
+    if (
+      !policy?.embed ||
+      !known(option, ["mode", "require"]) ||
+      unsafeShape(body) ||
+      !validRequirements(option.require)
+    )
+      return;
+    return option;
+  }
   if (
     !known(option, ["mode", "summary", "keepTurns"]) ||
     ![
@@ -270,6 +280,8 @@ async function planHistory({
       ...outbound.messages.slice(start + older.length),
     ];
     if (grounded) {
+      if (option.require && missingEvidence(messages, option.require).length)
+        return { info: plain("required_evidence") };
       messages = ground(messages);
       if (bytes(messages) > bytes(outbound.messages)) return { info: plain("low_reduction") };
     }
