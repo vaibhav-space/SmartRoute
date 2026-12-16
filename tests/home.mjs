@@ -45,6 +45,41 @@ try {
   await page.keyboard.press("Escape");
   assert.ok(await page.isHidden("nav .links"));
   await page.setViewportSize({ width: 1440, height: 770 });
+  const stages = ["Request", "Route", "Fallback", "Verify", "Return"];
+  for (const [width, height] of [
+    [1440, 800],
+    [390, 844],
+    [320, 568],
+    [812, 375],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.click(".follow");
+    const chapter = page.locator(".chapter[aria-hidden=false]");
+    await chapter.waitFor();
+    for (const i of [1, 2, 3, 4, 5, 3, 1]) {
+      await page.evaluate(
+        (i) =>
+          scrollTo(
+            0,
+            document.querySelector("#journey").offsetTop +
+              (document.querySelector(".distance").offsetHeight * i) / 5.4,
+          ),
+        i,
+      );
+      await page.waitForFunction(
+        (title) =>
+          document.querySelector(".chapter[aria-hidden=false] small")?.innerText.includes(title),
+        stages[i - 1],
+        { timeout: 2000 },
+      );
+      assert.ok(await page.isVisible("#layers"));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      assert.ok(await chapter.evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight));
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 770 });
+  await page.evaluate(() => scrollTo(0, 0));
   await page.locator('header a[href="#start"]').click();
   assert.equal(new URL(page.url()).hash, "#start");
   await page.evaluate(() =>
@@ -57,7 +92,8 @@ try {
     await page.evaluate(() => window.copied),
     "git clone https://github.com/vaibhav-space/SmartRoute.git\ncd SmartRoute\nnpm ci\nnpm run fleet",
   );
-  await page.locator('header a[href="#demo"]').click();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator('header .btn[href="#demo"]').click();
   assert.equal(new URL(page.url()).hash, "#demo");
   assert.equal(await page.locator("nav").count(), 1);
   for (const width of [1440, 1024, 900, 830, 820, 801, 390, 320]) {
@@ -79,6 +115,18 @@ try {
   await page.waitForSelector("#source:text('Imported run')");
   await page.click("#reset");
   assert.match(await page.textContent("#source"), /Gemini recording/);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    scrollTo(
+      0,
+      document.querySelector("#journey").offsetTop +
+        document.querySelector(".distance").offsetHeight * 0.95,
+    );
+  });
+  await page.getByText("Inspect the receipt ↓").click();
+  assert.ok(await page.isVisible("#receipt"));
+  assert.match(await page.textContent("#receipt"), /http_503/);
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
