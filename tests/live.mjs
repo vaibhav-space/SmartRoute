@@ -64,3 +64,8 @@ test("context experiments reconcile every hold and keep failed cases in the deno
     }
   }
 });
+
+test("live selection comparison covers every case and reconciles retries and summary usage", async () => {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["examples/selection-report.mjs"]);
+});

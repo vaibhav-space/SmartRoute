@@ -203,3 +203,22 @@ The [first run](reports/context-first.json) includes a five-second summary timeo
 | Manual | 3/3 | 0.959 s | 186 | 0 | $0.000079 |
 
 Auto compressed the room correction, timed out on the reference and preserved the shipping rule. The timeout outweighed savings. In a separate reference probe a real upstream 503 triggered fallback. The destination used 92 input tokens after a 3,832-token summarizer input and returned JUNIPER-81. The shipping probe deliberately rejected the first response and successfully retained the restriction. Three synthetic conversations are a regression check, too few to predict production savings.
+
+### Compare four modes on 32 conversations
+
+Local selection reduced answer input by **55.0%** against full history on this workload. It shortened 25 of 32 conversations and sent the full transcript for seven. Four lacked clear matches, two contained explicit restrictions and one requested literal details. The median latency difference between local and full was 202 ms, too small to conclude a speed advantage from this run.
+
+| Requested mode | Correct after retries | Histories shortened | Answer input tokens | Median final request | Budget debit including failures |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full | 32/32 | 0 | 103,902 | 8.82 s | $0.040466 |
+| Local | 32/32 | 25 | 46,802 | 8.62 s | $0.027504 |
+| Auto | 32/32 | 12 | 66,055 | 18.54 s | $0.095577 |
+| Manual | 32/32 | 32 | 1,822 | 8.53 s | $0.009571 |
+
+The [workload](examples/histories.mjs) uses synthetic English conversations with 14 prior exchanges, repeated distracting records and short, checkable answers. It includes corrections, related identifiers, missing information and linked facts. Gemini 3.5 Flash-Lite answered each question. Gemini 3.1 Flash-Lite handled automatic summaries. Manual received the relevant facts directly, so the table excludes any cost of identifying those facts in an application. The benchmark pins the destination to isolate context handling. Separate gateway tests exercise fallback.
+
+The input and latency columns describe the final successful gateway request for each case. Auto also used 57,679 reported summarizer input tokens on those requests, with usage missing for 11 summary calls. Budget debits include all recorded retries and conservative holds for unknown usage. Local spent 32.0% less than full on that measure. These amounts use the configured rates and do not represent provider invoices. Latency excludes waiting between retries.
+
+**Availability matters.** Of 228 gateway requests, 89 ended before an answer provider attempt, eight encountered upstream 429s and three encountered upstream 503s. The first pass used five workers and hit the circuit breaker. A second pass used two workers with backoff and repeated only requests without an answer. The eight completed local requests from the first pass selected identical messages when replayed after adding linked-term expansion. No answer was retried for failing the grader. The [combined receipts](reports/selection.json) include all failures. This comparison measures retrieval on a controlled workload. It cannot establish reliability on open-ended production chats.
+
+Run `npm run selection:report` offline to verify receipts and reproduce the tables. For a fresh experiment from a built checkout, set `GEMINI_API_KEY` and run `npm run selection:live`. It uses two workers and writes `selection.local.json`. To retry unanswered cases from a completed run, use `node examples/selection.mjs selection.local.json` and then `node examples/selection-report.mjs selection.local.json`. Use a prior snapshot only with the same models and fixtures.

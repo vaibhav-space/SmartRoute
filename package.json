@@ -52,6 +52,8 @@
     "sql": "node bin/smartroute.mjs sql reports/sql",
     "showcase": "node showcase/render.mjs",
     "fleet": "node examples/fleet.mjs",
+    "selection:live": "node examples/selection.mjs && node examples/selection-report.mjs selection.local.json",
+    "selection:report": "node examples/selection-report.mjs",
     "context:live": "node examples/context.mjs",
     "live": "node examples/live.mjs",
     "test:home": "node tests/home.mjs"
