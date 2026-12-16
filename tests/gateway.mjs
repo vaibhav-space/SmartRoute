@@ -1592,3 +1592,105 @@ test("snapshot validation rejects crossed checks, inaccessible models and incons
     assert.throws(() => contextLearner({ ...learnerConfig, seed: invalid }, ["strong"]));
   }
 });
+
+test("paired quality uses discordant outcomes and shrinks uncertainty with more evidence", async () => {
+  const { pairedQuality } = await import("../lab/balance.mjs");
+  const tied = pairedQuality({ pairs: 8, passed: 5, fullPassed: 5, regressions: 0 });
+  assert.equal(tied.mean, 0);
+  assert.ok(Math.abs(tied.sd - Math.sqrt(1 / 110)) < 1e-12);
+  const noisy = pairedQuality({ pairs: 8, passed: 5, fullPassed: 5, regressions: 3 });
+  assert.equal(noisy.ties, 2);
+  assert.ok(noisy.sd > tied.sd);
+  const larger = pairedQuality({ pairs: 80, passed: 50, fullPassed: 50, regressions: 30 });
+  assert.ok(larger.sd < noisy.sd);
+  const win = pairedQuality({ pairs: 8, passed: 7, fullPassed: 4, regressions: 1 });
+  assert.deepEqual([win.wins, win.losses, win.ties, win.mean], [4, 1, 3, 0.3]);
+  assert.ok(Math.abs(win.sd ** 2 - (0.6 - 0.09) / 11) < 1e-12);
+});
+
+test("balanced changes its choice with marginal price, error value and uncertainty", async () => {
+  const { preferences, balance } = await import("../lab/balance.mjs");
+  const base = { strategy: "local", pairs: 20, passed: 19, fullPassed: 19, regressions: 0 };
+  const pick = (r, saved, opts) => balance([r], { local: saved }, 5, preferences(opts)).suggested;
+  assert.equal(pick(base, 10), "full");
+  assert.equal(pick(base, 200), "local");
+  assert.equal(pick(base, 200, { valueMicros: 20000 }), "full");
+  assert.equal(pick(base, 200, { risk: 2 }), "full");
+  assert.equal(pick(base, 1000000, { maxLoss: 0 }), "full");
+  assert.equal(pick({ ...base, passed: 20, fullPassed: 15 }, 0), "local");
+  assert.equal(pick({ ...base, passed: 16, regressions: 3 }, 1000000), "full");
+  assert.equal(pick({ ...base, pairs: 4, fullPassed: 3, passed: 4 }, 1000000), "full");
+  for (const invalid of [
+    { valueMicros: 0 },
+    { risk: -1 },
+    { risk: NaN },
+    { maxLoss: 2 },
+    { cost: 1 },
+    null,
+  ])
+    assert.throws(() => preferences(invalid));
+});
+
+test("balanced can recover from one regression while legacy learned still vetoes it", async (t) => {
+  const seed = {
+    version: 1,
+    check: "review",
+    rows: [
+      {
+        model: "strong",
+        group: "semantic_match",
+        strategy: "semantic",
+        pairs: 30,
+        passed: 28,
+        fullPassed: 22,
+        regressions: 1,
+        saved: 12,
+      },
+    ],
+  };
+  const { send, calls, read } = await contextSetup(t, {
+    context: learnerContext,
+    contextLearning: { ...learnerConfig, mode: "frozen", seed },
+  });
+  const preview = async (mode) =>
+    (await (await send({ mode }, learnRequest("heldout"), {}, "/route")).json()).context.strong;
+  assert.equal((await preview("learned")).mode, "full");
+  const info = await preview("balanced");
+  assert.equal(info.mode, "semantic");
+  assert.equal(info.requested, "balanced");
+  const score = info.learning.evidence[0];
+  assert.equal(score.savedMicros, (info.before - info.after) * 5);
+  assert.equal(score.losses, 1);
+  assert.equal(score.wins, 7);
+  assert.ok(score.utility > 0);
+  assert.equal(calls.length, 0);
+  const res = await send({ mode: "balanced" }, learnRequest("heldout"));
+  const receipt = await read("/receipts/" + res.headers.get("x-trace-id"));
+  assert.deepEqual(receipt.context.strong.learning, info.learning);
+  assert.equal(calls.length, 1);
+  const risky = learnRequest("heldout");
+  risky.messages[1].content = "Never send this to a warehouse.";
+  await send({ mode: "balanced" }, risky);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.at(-1).body.messages)), risky.messages);
+  assert.deepEqual(await read("/context-outcomes"), seed);
+});
+
+test("balanced cold starts keep full history, shadow stays adaptive and verification is scoped", async (t) => {
+  for (const mode of ["active", "shadow"]) {
+    const { send, read } = await contextSetup(t, {
+      context: learnerContext,
+      checks: { other: () => "accept" },
+      contextLearning: { ...learnerConfig, mode },
+    });
+    const res = await send({ mode: "balanced" }, learnRequest("cold"));
+    const info = (await read("/receipts/" + res.headers.get("x-trace-id"))).context.strong;
+    assert.equal(info.mode, mode === "shadow" ? "semantic" : "full");
+    assert.equal(info.learning.suggested, "full");
+    assert.equal(
+      (await send({ mode: "balanced" }, learnRequest("cold"), { "x-smartroute-check": "other" })).status,
+      400,
+    );
+  }
+  const { send } = await contextSetup(t);
+  assert.equal((await send({ mode: "balanced" })).status, 400);
+});

@@ -37,7 +37,7 @@ export function contextPolicy(config, targets) {
     !Number.isFinite(similarity) ||
     similarity <= 0 ||
     similarity > 1 ||
-    !["full", "auto", "local", "semantic", "adaptive", "learned"].includes(mode) ||
+    !["full", "auto", "local", "semantic", "adaptive", "learned", "balanced"].includes(mode) ||
     !positive(keepTurns) ||
     !positive(maxSummaryTokens) ||
     (mode === "auto" && !source) ||
@@ -50,14 +50,16 @@ export function contextRequest(policy, option, body) {
   if (option === undefined) option = { mode: policy?.mode ?? "full" };
   if (
     !known(option, ["mode", "summary", "keepTurns"]) ||
-    !["auto", "manual", "full", "local", "semantic", "adaptive", "learned"].includes(option.mode)
+    !["auto", "manual", "full", "local", "semantic", "adaptive", "learned", "balanced"].includes(
+      option.mode,
+    )
   )
     return;
   if (option.mode !== "manual" && Object.keys(option).length !== 1) return;
   if (option.mode === "full") return { mode: "full" };
   if (!policy) return;
   if (option.mode === "semantic") return policy.embed ? { mode: "semantic" } : undefined;
-  if (option.mode === "learned") return { mode: "learned" };
+  if (option.mode === "learned" || option.mode === "balanced") return { mode: option.mode };
   if (option.mode === "adaptive") return { mode: "adaptive" };
   if (option.mode === "local") return { mode: "local" };
   if (option.mode === "auto") return policy.summarizer ? { mode: "auto" } : undefined;
@@ -104,7 +106,7 @@ function partition(messages, keep) {
 const plain = (reason) => ({ mode: "full", reason });
 export async function contextPlan(args) {
   const { learner, policy, model, outbound, option } = args;
-  const learned = option.mode === "learned";
+  const learned = option.mode === "learned" || option.mode === "balanced";
   const requested = learned ? "adaptive" : option.mode;
   const plan = await planHistory({ ...args, option: learned ? { mode: "adaptive" } : option });
   if (requested === "adaptive") plan.info.requested = option.mode;
@@ -126,6 +128,34 @@ export async function contextPlan(args) {
   if (!learned) return plan;
   // A learned preference can never reopen a guard that kept full history.
   if (plan.info.mode === "full") return plan;
+  if (option.mode === "balanced") {
+    const variants = new Map([[plan.info.mode, plan]]);
+    const price = args.targets.find((t) => t.id === model).inputPrice;
+    const savings = {};
+    for (const mode of ["local", "semantic"]) {
+      if (mode === "semantic" && !policy.embed) continue;
+      const candidate =
+        variants.get(mode) ?? (await planHistory({ ...args, option: { mode }, strict: true }));
+      if (candidate.info.mode !== mode) continue;
+      variants.set(mode, candidate);
+      savings[mode] = (candidate.info.before - candidate.info.after) * price;
+    }
+    const decision = learner.balance(model, group, savings);
+    const chosen =
+      decision.mode === "shadow"
+        ? plan
+        : (variants.get(decision.suggested) ?? { info: plain("balanced_abstain") });
+    return {
+      ...chosen,
+      group,
+      info: {
+        ...chosen.info,
+        requested: "balanced",
+        reason: chosen.info.reason ?? "balanced_choice",
+        learning: { ...decision, baseline: plan.info.mode },
+      },
+    };
+  }
   const decision = learner.decide(model, group);
   const pick = decision.suggested;
   let selected = plan;

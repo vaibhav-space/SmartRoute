@@ -410,7 +410,10 @@ export function gateway({
       const plans = new Map();
       const learner = account?.contextLearner;
       const matched = learner && name === learner.check;
-      if (option.mode === "learned" && (!learner || (name !== undefined && !matched)))
+      if (
+        ["learned", "balanced"].includes(option.mode) &&
+        (!learner || (name !== undefined && !matched))
+      )
         return json(res, 400, { error: "invalid_context_learner" });
       if (option.mode !== "full" || (matched && context)) {
         const retrieval = {

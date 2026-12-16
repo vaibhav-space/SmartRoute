@@ -35,6 +35,7 @@ export type Client = {
     mode?: "shadow" | "active" | "frozen";
     minimum?: number;
     seed?: ContextSnapshot;
+    tradeoff?: { valueMicros?: number; risk?: number; maxLoss?: number };
   };
   keyEnv: string;
   allow: string[];
@@ -69,7 +70,7 @@ export interface GatewayConfig {
   context?: {
     targets: string[];
     summarizer?: string;
-    mode?: "full" | "auto" | "local" | "semantic" | "adaptive" | "learned";
+    mode?: "full" | "auto" | "local" | "semantic" | "adaptive" | "learned" | "balanced";
     /** Trusted batch encoder. Receives question followed by historical chunks. */
     embed?: (texts: string[], signal: AbortSignal) => Promise<ArrayLike<number>[]>;
     similarity?: number;

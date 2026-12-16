@@ -1,5 +1,6 @@
 // A pair is one verified full answer and one verified compressed answer for
 // the same request. Only aggregate counters can cross a process boundary.
+import { balance, preferences } from "./balance.mjs";
 import { createHmac, randomBytes } from "node:crypto";
 const strategies = ["local", "semantic"];
 const groups = ["lexical_match", "semantic_match"];
@@ -15,6 +16,7 @@ export function contextLearner(config, allow) {
     !/^[-\w]{1,64}$/.test(check)
   )
     throw Error("Invalid context learning configuration");
+  const settings = preferences(config.tradeoff);
   const stats = new Map(),
     pending = new Map(),
     secret = randomBytes(32);
@@ -87,6 +89,10 @@ export function contextLearner(config, allow) {
         row.saved += observation.saving;
         stats.set(id, row);
       }
+    },
+    balance(model, group, savings) {
+      const rows = strategies.map((s) => stats.get(key(model, group, s))).filter(Boolean);
+      return { mode, group, minimum, ...balance(rows, savings, minimum, settings) };
     },
     decide(model, group) {
       const rows = strategies
