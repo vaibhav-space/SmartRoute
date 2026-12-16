@@ -1,0 +1,94 @@
+{
+  "routing": {
+    "requests": 200,
+    "connectionRetries": 132,
+    "p50": 161,
+    "p95": 239,
+    "max": 243
+  },
+  "burst": {
+    "requests": 200,
+    "connectionRetries": 0,
+    "p50": 3761,
+    "p95": 7802,
+    "max": 7803
+  },
+  "clients": [
+    {
+      "user": 0,
+      "i": 0,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-780\"}",
+      "correct": true,
+      "status": 200,
+      "joined": 49,
+      "hits": 0,
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "success",
+          "inputTokens": 58,
+          "outputTokens": 16,
+          "costMicros": 39
+        }
+      ],
+      "spent": 39
+    },
+    {
+      "user": 1,
+      "i": 5,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-781\"}",
+      "correct": true,
+      "status": 200,
+      "joined": 49,
+      "hits": 0,
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "success",
+          "inputTokens": 61,
+          "outputTokens": 16,
+          "costMicros": 40
+        }
+      ],
+      "spent": 40
+    },
+    {
+      "user": 2,
+      "i": 3,
+      "answer": "{\"action\": \"refund\", \"value\": \"Zm-410\"}",
+      "correct": true,
+      "status": 200,
+      "joined": 49,
+      "hits": 0,
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 111,
+          "outputTokens": 16,
+          "costMicros": 74
+        }
+      ],
+      "spent": 74
+    },
+    {
+      "user": 3,
+      "i": 8,
+      "answer": "{\n  \"action\": \"refund\",\n  \"value\": \"QR-781\"\n}",
+      "correct": true,
+      "status": 200,
+      "joined": 49,
+      "hits": 0,
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 111,
+          "outputTokens": 23,
+          "costMicros": 91
+        }
+      ],
+      "spent": 91
+    }
+  ]
+}

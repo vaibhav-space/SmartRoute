@@ -1,0 +1,200 @@
+{
+  "accounts": 200,
+  "maxSockets": 32,
+  "p50": 127,
+  "p95": 196,
+  "max": 201,
+  "runs": [
+    {
+      "i": 0,
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-780\"}",
+      "ms": 1215,
+      "first": "gemini-3.1-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "success",
+          "inputTokens": 58,
+          "outputTokens": 16,
+          "costMicros": 39
+        }
+      ],
+      "spent": 39
+    },
+    {
+      "i": 4,
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"353\"}",
+      "ms": 2230,
+      "first": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 101,
+          "outputTokens": 14,
+          "costMicros": 66
+        }
+      ],
+      "spent": 66
+    },
+    {
+      "i": 3,
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"Zm-410\"}",
+      "ms": 2263,
+      "first": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 111,
+          "outputTokens": 16,
+          "costMicros": 74
+        }
+      ],
+      "spent": 74
+    },
+    {
+      "i": 2,
+      "status": 200,
+      "answer": "{\"action\":\"clarify\",\"value\":\"\"}",
+      "ms": 2601,
+      "first": "gemini-3.1-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 77,
+          "outputTokens": 33,
+          "costMicros": 69
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 77,
+          "outputTokens": 10,
+          "costMicros": 49
+        }
+      ],
+      "spent": 118
+    },
+    {
+      "i": 1,
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-410\"}",
+      "ms": 2785,
+      "first": "gemini-3.1-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "success",
+          "inputTokens": 59,
+          "outputTokens": 16,
+          "costMicros": 39
+        }
+      ],
+      "spent": 39
+    },
+    {
+      "i": 28,
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"QR-785\"}",
+      "ms": 6277,
+      "first": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 111,
+          "outputTokens": 16,
+          "costMicros": 74
+        }
+      ],
+      "spent": 74
+    },
+    {
+      "i": 29,
+      "status": 503,
+      "answer": "",
+      "ms": 6903,
+      "first": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 15,
+          "costMicros": 68
+        }
+      ],
+      "spent": 68
+    },
+    {
+      "i": 27,
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "ms": 11412,
+      "first": "gemini-3.1-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "success",
+          "inputTokens": 72,
+          "outputTokens": 11,
+          "costMicros": 35
+        }
+      ],
+      "spent": 35
+    },
+    {
+      "i": 25,
+      "status": 200,
+      "answer": "{\"action\":\"lookup\",\"value\":\"QR-785\"}",
+      "ms": 12484,
+      "first": "gemini-3.1-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "malformed",
+          "inputTokens": 67,
+          "outputTokens": 55,
+          "costMicros": 100
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 67,
+          "outputTokens": 13,
+          "costMicros": 53
+        }
+      ],
+      "spent": 153
+    },
+    {
+      "i": 26,
+      "status": 503,
+      "answer": "",
+      "ms": 17931,
+      "first": "gemini-3.1-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 61,
+          "outputTokens": 16,
+          "costMicros": 40
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 61,
+          "outputTokens": 13,
+          "costMicros": 51
+        }
+      ],
+      "spent": 91
+    }
+  ]
+}

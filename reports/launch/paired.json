@@ -1,0 +1,1968 @@
+{
+  "plans": [
+    {
+      "i": 0,
+      "hash": "50ff430a15a65e7dde24229f99ae738187e6f3ea35bd882109b3f767aa233e15",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 1,
+      "hash": "eee0fdab171e59b3c1928dc6a66380cd791e307302775add71f4573bb8a5d57f",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 2,
+      "hash": "8307dd96fd6d28a5811f4ea338228f5880090de59d1a70739955235204fc457d",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 3,
+      "hash": "1a8b0315a419296be4a597f1ba68f5475e56579718b27c40759c0fac3590f4d1",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 4,
+      "hash": "fa08acccb099477df901067aca0f47987ef8b3ebbda110a971246ad63c40eec0",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 5,
+      "hash": "16bc7836f0f2f6a0985a329b2f0cfad92b93e2681896c11cf08fb759885e140b",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 6,
+      "hash": "154278bafc7ce64464686263d900ca55fad486a3fcdc71d4888210ba9203d324",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 7,
+      "hash": "9ab917240767e57c8bdb1d5cd73271d1db1a3d80f4671c7709de299e29838324",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 8,
+      "hash": "3a1e377e50f2fb5466838947d327560582698127d33d004899e971a8d7eb0c73",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 9,
+      "hash": "a8ba661f47fb41468bcc0d184e9ceddc2adbfee92981c3123bc98e06583ce698",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 10,
+      "hash": "5b11ea466a088cfdd537030499b2fd0ad6475e6b95b7d1cff19ebd04874540ca",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 11,
+      "hash": "446c66804ec55fb5d1bcdd4d782393c586ed8d08e59d3de067ae1c6b6b27c193",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 12,
+      "hash": "53a0aeeb5de36aef9ee4fa59bd976b07c94ec563e808e59901021ffb07998ae4",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 13,
+      "hash": "87dbd1e8d9202e7144eb7a1cf16e4c6da8d181968e6838960d0ef989e55913ea",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 14,
+      "hash": "2383929c204fe6c6ecbd53286d9405fe36bc037a503e96e4460b25cdc2a488c2",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 15,
+      "hash": "4f1029f3d9558ff42ac88f3cea293a6da9f8da33907fb0810c5dc02c3d6ff09d",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 16,
+      "hash": "78ed259abdfc384883e36a2c002008dc64a6057ab1f6628913cad7d1da94fa45",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 17,
+      "hash": "2993ae8dcbdd85a82865ced33bebfa3249e5c255f0f69b52a0c30b5e0ddcaae0",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 18,
+      "hash": "1bae74f65e78281ae8a2169e71c434c25f5df23fb64db391c9e90e27f5a637a4",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 19,
+      "hash": "68e48ff379105c382b1fff00689681081c4156eb093b585bc8bded7c2fa9e3f2",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 20,
+      "hash": "79ae58f6158ccaed9d36c6be598041ecacc165205f56c08d4c3a2e29127ea013",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 21,
+      "hash": "8730c60c3fbd47e463f814c991a062ee1892dae7d45f5e7dcb248ec5a8b18712",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 22,
+      "hash": "d5e22c3647773b5baf81bdfbe0b6cf9d8e7b570476da8022b1472e867de53369",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 23,
+      "hash": "18edb2d4f99b08ab7331caf662fa928d449b062a78bd99c95551f85a3a462c4f",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 24,
+      "hash": "17e1c2526025bcfc677257e7c80402f61cde29128f27e3e2e788244ba9e37910",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 25,
+      "hash": "317f1a127867e3349ffbc06b5924213657b6bfeb659b5959bf2e501e892f4544",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 26,
+      "hash": "37457c8bb6726b6b6af8a97d4fbf0a2d0fde8a355ad42765db5969236c78352b",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 27,
+      "hash": "e423b339103bc2d3e8cb7ef3c6edda782ff14d3fd6a90f2aeb42753126a60372",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 28,
+      "hash": "7ce44c9521f5a9f9ab5057c94a2d611d11899cc9c6c057e62c61d28029059206",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 29,
+      "hash": "9ee392834476fd08423dd87b5bbf8ce01f809531ffcdf6e669c22513c1bd69f8",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 30,
+      "hash": "931b04d5cc1627f3327031d260509c4da943a0dd8079152f748fc05858ec5884",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 31,
+      "hash": "d901560be9911fb1108d93cee2968bff6413f78f74ec69a381f2c4977e9f6d34",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 32,
+      "hash": "a8cd028d8c019bd08bd9e63dc2583bb1dd7c5a7a261b73630a928c1c6db8cfd8",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 33,
+      "hash": "1af6b80bef3dfb4b32face9d16e093b2e8506e25b0e0b6b85827471fa648cee3",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 34,
+      "hash": "f9c3be90e7f7ff263941734475155777b80833f49645fb708514d347e2de11ba",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 35,
+      "hash": "a7828fec91f47ae13bf4c9e4c9d097f6340c3bf8ed1eaf759c3d8d0641b07903",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 36,
+      "hash": "1a32a82c590adfcce7d200cddafe8dfb595a52bc3f6010e07a2c60edc1cb6104",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 37,
+      "hash": "cd35ba24197f765caed56e8e28704673038ebfffd79ef8efb6978d579b16f884",
+      "first": "gemini-3.1-flash-lite",
+      "difficulty": "MEDIUM",
+      "reason": "difficulty",
+      "decision": "abstain"
+    },
+    {
+      "i": 38,
+      "hash": "ed51e1328bfeec7a16990e629e95e3e219cec69d7f5ff3d08c8eee276c032c6a",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    },
+    {
+      "i": 39,
+      "hash": "697b6ce26e0f15c125ab016d89752e0e87093de00de5a8797a5d3d92ed62ecdf",
+      "first": "gemini-3.5-flash-lite",
+      "difficulty": "REASONING",
+      "reason": "difficulty",
+      "decision": null
+    }
+  ],
+  "runs": [
+    {
+      "user": 1,
+      "i": 0,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-780\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 58,
+        "outputTokens": 16,
+        "costMicros": 58
+      },
+      "debit": 58,
+      "began": 1797445544251,
+      "ms": 1063,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 0,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-780\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 58,
+        "outputTokens": 16,
+        "costMicros": 39
+      },
+      "debit": 39,
+      "began": 1797445544251,
+      "ms": 1699,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 2,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"\", \"value\": \"Please provide the specific ID you would like to track: QR-780 or Zm-410?\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 77,
+        "outputTokens": 33,
+        "costMicros": 69
+      },
+      "debit": 69,
+      "began": 1797445545320,
+      "ms": 1243,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 2,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"clarify\",\n  \"value\": \"\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 77,
+        "outputTokens": 18,
+        "costMicros": 69
+      },
+      "debit": 69,
+      "began": 1797445545955,
+      "ms": 1544,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 1,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"track\",\n  \"value\": \"Zm-410\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 59,
+        "outputTokens": 23,
+        "costMicros": 76
+      },
+      "debit": 76,
+      "began": 1797445544251,
+      "ms": 7069,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 3,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"refund\",\n  \"value\": \"Zm-410\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 111,
+        "outputTokens": 23,
+        "costMicros": 91
+      },
+      "debit": 91,
+      "began": 1797445546566,
+      "ms": 6203,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 1,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-410\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 59,
+        "outputTokens": 16,
+        "costMicros": 39
+      },
+      "debit": 39,
+      "began": 1797445544251,
+      "ms": 8533,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 3,
+      "id": "gemini-3.1-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 447
+      },
+      "debit": 447,
+      "began": 1797445547504,
+      "ms": 6325,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 4,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"308\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 14,
+        "costMicros": 47
+      },
+      "debit": 47,
+      "began": 1797445551325,
+      "ms": 3853,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 4,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"sum\",\n  \"value\": \"353\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 21,
+        "costMicros": 83
+      },
+      "debit": 83,
+      "began": 1797445552772,
+      "ms": 8141,
+      "overlap": 3
+    },
+    {
+      "user": 3,
+      "i": 5,
+      "id": "gemini-3.5-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 607
+      },
+      "debit": 607,
+      "began": 1797445552787,
+      "ms": 8902,
+      "overlap": 3
+    },
+    {
+      "user": 2,
+      "i": 5,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-781\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 61,
+        "outputTokens": 16,
+        "costMicros": 40
+      },
+      "debit": 40,
+      "began": 1797445555182,
+      "ms": 8644,
+      "overlap": 2
+    },
+    {
+      "user": 1,
+      "i": 6,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-411\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 57,
+        "outputTokens": 16,
+        "costMicros": 39
+      },
+      "debit": 39,
+      "began": 1797445560917,
+      "ms": 7367,
+      "overlap": 2
+    },
+    {
+      "user": 2,
+      "i": 6,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"track\",\"value\":\"Zm-411\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 57,
+        "outputTokens": 13,
+        "costMicros": 50
+      },
+      "debit": 50,
+      "began": 1797445563832,
+      "ms": 5785,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 7,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"clarify\",\n  \"value\": \"\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 18,
+        "costMicros": 63
+      },
+      "debit": 63,
+      "began": 1797445568288,
+      "ms": 7477,
+      "overlap": 3
+    },
+    {
+      "user": 0,
+      "i": 3,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"refund\",\"value\":\"Zm-410\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 111,
+        "outputTokens": 13,
+        "costMicros": 48
+      },
+      "debit": 48,
+      "began": 1797445568835,
+      "ms": 10377,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 7,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 11,
+        "costMicros": 32
+      },
+      "debit": 32,
+      "began": 1797445569620,
+      "ms": 10709,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 8,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"QR-781\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 111,
+        "outputTokens": 16,
+        "costMicros": 52
+      },
+      "debit": 52,
+      "began": 1797445575769,
+      "ms": 6782,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 5,
+      "id": "gemini-3.5-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 607
+      },
+      "debit": 607,
+      "began": 1797445576696,
+      "ms": 6940,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 8,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"refund\",\n  \"value\": \"QR-781\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 111,
+        "outputTokens": 23,
+        "costMicros": 91
+      },
+      "debit": 91,
+      "began": 1797445579217,
+      "ms": 8437,
+      "overlap": 3
+    },
+    {
+      "user": 2,
+      "i": 9,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"sum\",\n  \"value\": \"517\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 21,
+        "costMicros": 83
+      },
+      "debit": 83,
+      "began": 1797445580333,
+      "ms": 12293,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 9,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"551\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 14,
+        "costMicros": 47
+      },
+      "debit": 47,
+      "began": 1797445582556,
+      "ms": 12644,
+      "overlap": 3
+    },
+    {
+      "user": 0,
+      "i": 10,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-782\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 58,
+        "outputTokens": 16,
+        "costMicros": 39
+      },
+      "debit": 39,
+      "began": 1797445587658,
+      "ms": 12088,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 10,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-782\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 58,
+        "outputTokens": 16,
+        "costMicros": 58
+      },
+      "debit": 58,
+      "began": 1797445592631,
+      "ms": 8138,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 11,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"track\",\"value\":\"Zm-412\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 62,
+        "outputTokens": 13,
+        "costMicros": 52
+      },
+      "debit": 52,
+      "began": 1797445595203,
+      "ms": 7328,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 5,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-781\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 61,
+        "outputTokens": 16,
+        "costMicros": 59
+      },
+      "debit": 59,
+      "began": 1797445598644,
+      "ms": 10013,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 11,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-412\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 62,
+        "outputTokens": 16,
+        "costMicros": 40
+      },
+      "debit": 40,
+      "began": 1797445599750,
+      "ms": 10925,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 12,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 11,
+        "costMicros": 32
+      },
+      "debit": 32,
+      "began": 1797445600773,
+      "ms": 10562,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 12,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 11,
+        "costMicros": 46
+      },
+      "debit": 46,
+      "began": 1797445602536,
+      "ms": 9253,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 13,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"clarify\",\n  \"value\": \"\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 112,
+        "outputTokens": 18,
+        "costMicros": 79
+      },
+      "debit": 79,
+      "began": 1797445608661,
+      "ms": 4203,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 13,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"\", \"value\": \"Neither order qualifies for a refund: QR-782 is a final sale and both orders were delivered more than 14 days ago.\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 112,
+        "outputTokens": 38,
+        "costMicros": 85
+      },
+      "debit": 85,
+      "began": 1797445610679,
+      "ms": 4006,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 14,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"747\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 14,
+        "costMicros": 47
+      },
+      "debit": 47,
+      "began": 1797445611342,
+      "ms": 4611,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 14,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"sum\",\"value\":\"755\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 11,
+        "costMicros": 58
+      },
+      "debit": 58,
+      "began": 1797445611795,
+      "ms": 5013,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 15,
+      "id": "gemini-3.5-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 613
+      },
+      "debit": 613,
+      "began": 1797445612868,
+      "ms": 6942,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 15,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-783\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 71,
+        "outputTokens": 16,
+        "costMicros": 42
+      },
+      "debit": 42,
+      "began": 1797445614688,
+      "ms": 6149,
+      "overlap": 3
+    },
+    {
+      "user": 2,
+      "i": 16,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"track\",\"value\":\"Zm-413\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 13,
+        "costMicros": 35
+      },
+      "debit": 35,
+      "began": 1797445615966,
+      "ms": 5680,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 16,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"track\",\"value\":\"Zm-413\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 13,
+        "costMicros": 51
+      },
+      "debit": 51,
+      "began": 1797445616814,
+      "ms": 10825,
+      "overlap": 3
+    },
+    {
+      "user": 0,
+      "i": 17,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 78,
+        "outputTokens": 11,
+        "costMicros": 51
+      },
+      "debit": 51,
+      "began": 1797445620843,
+      "ms": 13355,
+      "overlap": 3
+    },
+    {
+      "user": 2,
+      "i": 17,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"\", \"value\": \"Could you please specify which order you would like to track, QR-783 or Zm-413?\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 78,
+        "outputTokens": 34,
+        "costMicros": 71
+      },
+      "debit": 71,
+      "began": 1797445621649,
+      "ms": 16931,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 18,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"QR-783\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 111,
+        "outputTokens": 16,
+        "costMicros": 52
+      },
+      "debit": 52,
+      "began": 1797445627643,
+      "ms": 12049,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 18,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"refund\",\"value\":\"QR-783\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 111,
+        "outputTokens": 13,
+        "costMicros": 66
+      },
+      "debit": 66,
+      "began": 1797445634203,
+      "ms": 12726,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 15,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-783\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 71,
+        "outputTokens": 16,
+        "costMicros": 62
+      },
+      "debit": 62,
+      "began": 1797445634817,
+      "ms": 13611,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 19,
+      "id": "gemini-3.5-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 657
+      },
+      "debit": 657,
+      "began": 1797445638586,
+      "ms": 10543,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 19,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"1067\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 15,
+        "costMicros": 48
+      },
+      "debit": 48,
+      "began": 1797445639697,
+      "ms": 10464,
+      "overlap": 3
+    },
+    {
+      "user": 0,
+      "i": 20,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-784\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 16,
+        "costMicros": 39
+      },
+      "debit": 39,
+      "began": 1797445646933,
+      "ms": 5897,
+      "overlap": 3
+    },
+    {
+      "user": 3,
+      "i": 20,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-784\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 16,
+        "costMicros": 58
+      },
+      "debit": 58,
+      "began": 1797445648432,
+      "ms": 11245,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 21,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-414\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 68,
+        "outputTokens": 16,
+        "costMicros": 61
+      },
+      "debit": 61,
+      "began": 1797445650166,
+      "ms": 15455,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 21,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-414\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 68,
+        "outputTokens": 16,
+        "costMicros": 41
+      },
+      "debit": 41,
+      "began": 1797445652835,
+      "ms": 13683,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 22,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 11,
+        "costMicros": 32
+      },
+      "debit": 32,
+      "began": 1797445659681,
+      "ms": 7717,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 19,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"sum\",\"value\":\"1067\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 12,
+        "costMicros": 61
+      },
+      "debit": 61,
+      "began": 1797445664135,
+      "ms": 4111,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 22,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 11,
+        "costMicros": 46
+      },
+      "debit": 46,
+      "began": 1797445665626,
+      "ms": 8892,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 23,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"Zm-414\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 112,
+        "outputTokens": 16,
+        "costMicros": 74
+      },
+      "debit": 74,
+      "began": 1797445666523,
+      "ms": 14802,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 23,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"Zm-414\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 112,
+        "outputTokens": 16,
+        "costMicros": 52
+      },
+      "debit": 52,
+      "began": 1797445667404,
+      "ms": 14656,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 24,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"1337\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 15,
+        "costMicros": 48
+      },
+      "debit": 48,
+      "began": 1797445668251,
+      "ms": 14960,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 24,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"1332\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 15,
+        "costMicros": 68
+      },
+      "debit": 68,
+      "began": 1797445674522,
+      "ms": 15237,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 25,
+      "id": "gemini-3.5-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 609
+      },
+      "debit": 609,
+      "began": 1797445681329,
+      "ms": 17978,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 25,
+      "id": "gemini-3.1-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "malformed",
+        "inputTokens": 67,
+        "outputTokens": 55,
+        "costMicros": 100
+      },
+      "debit": 100,
+      "began": 1797445682066,
+      "ms": 18542,
+      "overlap": 3
+    },
+    {
+      "user": 2,
+      "i": 26,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"Zm-415\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 61,
+        "outputTokens": 16,
+        "costMicros": 40
+      },
+      "debit": 40,
+      "began": 1797445683217,
+      "ms": 17999,
+      "overlap": 2
+    },
+    {
+      "user": 1,
+      "i": 26,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"lookup\",\n  \"value\": \"Zm-415\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 61,
+        "outputTokens": 23,
+        "costMicros": 76
+      },
+      "debit": 76,
+      "began": 1797445689765,
+      "ms": 13276,
+      "overlap": 2
+    },
+    {
+      "user": 2,
+      "i": 27,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"\",\"value\":\"\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 72,
+        "outputTokens": 7,
+        "costMicros": 40
+      },
+      "debit": 40,
+      "began": 1797445701219,
+      "ms": 12173,
+      "overlap": 2
+    },
+    {
+      "user": 1,
+      "i": 27,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 72,
+        "outputTokens": 11,
+        "costMicros": 35
+      },
+      "debit": 35,
+      "began": 1797445703045,
+      "ms": 11989,
+      "overlap": 3
+    },
+    {
+      "user": 2,
+      "i": 28,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"QR-785\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 111,
+        "outputTokens": 16,
+        "costMicros": 52
+      },
+      "debit": 52,
+      "began": 1797445713395,
+      "ms": 3510,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 25,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-785\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 67,
+        "outputTokens": 16,
+        "costMicros": 61
+      },
+      "debit": 61,
+      "began": 1797445714310,
+      "ms": 8751,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 28,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"refund\",\n  \"value\": \"QR-785\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 111,
+        "outputTokens": 23,
+        "costMicros": 91
+      },
+      "debit": 91,
+      "began": 1797445715038,
+      "ms": 9370,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 25,
+      "id": "gemini-3.1-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "malformed",
+        "inputTokens": 67,
+        "outputTokens": 55,
+        "costMicros": 100
+      },
+      "debit": 100,
+      "began": 1797445715611,
+      "ms": 21525,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 29,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"1691\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 15,
+        "costMicros": 68
+      },
+      "debit": 68,
+      "began": 1797445716909,
+      "ms": 26841,
+      "overlap": 3
+    },
+    {
+      "user": 0,
+      "i": 29,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"1687\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 15,
+        "costMicros": 48
+      },
+      "debit": 48,
+      "began": 1797445723066,
+      "ms": 23925,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 30,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"lookup\",\"value\":\"QR-786\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 13,
+        "costMicros": 35
+      },
+      "debit": 35,
+      "began": 1797445724413,
+      "ms": 23716,
+      "overlap": 3
+    },
+    {
+      "user": 2,
+      "i": 30,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"lookup\",\"value\":\"QR-786\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 60,
+        "outputTokens": 13,
+        "costMicros": 51
+      },
+      "debit": 51,
+      "began": 1797445743755,
+      "ms": 10672,
+      "overlap": 4
+    },
+    {
+      "user": 0,
+      "i": 31,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-416\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 62,
+        "outputTokens": 16,
+        "costMicros": 59
+      },
+      "debit": 59,
+      "began": 1797445746993,
+      "ms": 8495,
+      "overlap": 4
+    },
+    {
+      "user": 1,
+      "i": 31,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-416\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 62,
+        "outputTokens": 16,
+        "costMicros": 40
+      },
+      "debit": 40,
+      "began": 1797445748132,
+      "ms": 8067,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 25,
+      "id": "gemini-3.1-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "malformed",
+        "inputTokens": 67,
+        "outputTokens": 55,
+        "costMicros": 100
+      },
+      "debit": 100,
+      "began": 1797445752140,
+      "ms": 6597,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 32,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 65,
+        "outputTokens": 11,
+        "costMicros": 33
+      },
+      "debit": 33,
+      "began": 1797445754432,
+      "ms": 9276,
+      "overlap": 3
+    },
+    {
+      "user": 0,
+      "i": 32,
+      "id": "gemini-3.5-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 616
+      },
+      "debit": 616,
+      "began": 1797445755495,
+      "ms": 8989,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 33,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"clarify\",\"value\":\"\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 112,
+        "outputTokens": 10,
+        "costMicros": 59
+      },
+      "debit": 59,
+      "began": 1797445756203,
+      "ms": 9952,
+      "overlap": 2
+    },
+    {
+      "user": 2,
+      "i": 33,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\":\"\",\"value\":\"\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 112,
+        "outputTokens": 7,
+        "costMicros": 39
+      },
+      "debit": 39,
+      "began": 1797445763713,
+      "ms": 3320,
+      "overlap": 2
+    },
+    {
+      "user": 1,
+      "i": 34,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"2096\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 15,
+        "costMicros": 48
+      },
+      "debit": 48,
+      "began": 1797445766160,
+      "ms": 4191,
+      "overlap": 2
+    },
+    {
+      "user": 2,
+      "i": 34,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"2072\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 101,
+        "outputTokens": 15,
+        "costMicros": 68
+      },
+      "debit": 68,
+      "began": 1797445767039,
+      "ms": 4441,
+      "overlap": 2
+    },
+    {
+      "user": 1,
+      "i": 35,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"lookup\",\n  \"value\": \"QR-787\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 59,
+        "outputTokens": 23,
+        "costMicros": 76
+      },
+      "debit": 76,
+      "began": 1797445770355,
+      "ms": 4232,
+      "overlap": 3
+    },
+    {
+      "user": 2,
+      "i": 35,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"lookup\", \"value\": \"QR-787\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 59,
+        "outputTokens": 16,
+        "costMicros": 39
+      },
+      "debit": 39,
+      "began": 1797445771484,
+      "ms": 6682,
+      "overlap": 3
+    },
+    {
+      "user": 3,
+      "i": 36,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-417\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 66,
+        "outputTokens": 16,
+        "costMicros": 41
+      },
+      "debit": 41,
+      "began": 1797445773743,
+      "ms": 5415,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 36,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"track\", \"value\": \"Zm-417\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 66,
+        "outputTokens": 16,
+        "costMicros": 60
+      },
+      "debit": 60,
+      "began": 1797445774592,
+      "ms": 7962,
+      "overlap": 4
+    },
+    {
+      "user": 2,
+      "i": 37,
+      "id": "gemini-3.5-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 623
+      },
+      "debit": 623,
+      "began": 1797445778169,
+      "ms": 5598,
+      "overlap": 4
+    },
+    {
+      "user": 3,
+      "i": 37,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"\", \"value\": \"Could you please confirm which ID, QR-787 or Zm-417, corresponds to the return you would like to process?\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 79,
+        "outputTokens": 39,
+        "costMicros": 79
+      },
+      "debit": 79,
+      "began": 1797445779162,
+      "ms": 5340,
+      "overlap": 3
+    },
+    {
+      "user": 0,
+      "i": 32,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"clarify\", \"value\": \"\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 65,
+        "outputTokens": 11,
+        "costMicros": 47
+      },
+      "debit": 47,
+      "began": 1797445779491,
+      "ms": 5793,
+      "overlap": 3
+    },
+    {
+      "user": 1,
+      "i": 38,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"QR-787\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 110,
+        "outputTokens": 16,
+        "costMicros": 52
+      },
+      "debit": 52,
+      "began": 1797445782559,
+      "ms": 3973,
+      "overlap": 3
+    },
+    {
+      "user": 3,
+      "i": 38,
+      "id": "gemini-3.5-flash-lite",
+      "status": 503,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 670
+      },
+      "debit": 670,
+      "began": 1797445784507,
+      "ms": 2893,
+      "overlap": 3
+    },
+    {
+      "user": 0,
+      "i": 39,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"2457\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 102,
+        "outputTokens": 15,
+        "costMicros": 69
+      },
+      "debit": 69,
+      "began": 1797445785289,
+      "ms": 8609,
+      "overlap": 2
+    },
+    {
+      "user": 1,
+      "i": 39,
+      "id": "gemini-3.1-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"sum\", \"value\": \"2447\"}",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 102,
+        "outputTokens": 15,
+        "costMicros": 48
+      },
+      "debit": 48,
+      "began": 1797445786537,
+      "ms": 8182,
+      "overlap": 1
+    },
+    {
+      "user": 2,
+      "i": 37,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\n  \"action\": \"clarify\",\n  \"value\": \"\"\n}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 79,
+        "outputTokens": 18,
+        "costMicros": 69
+      },
+      "debit": 69,
+      "began": 1797445798772,
+      "ms": 3396,
+      "overlap": 1
+    },
+    {
+      "user": 3,
+      "i": 38,
+      "id": "gemini-3.5-flash-lite",
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"QR-787\"}",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 110,
+        "outputTokens": 16,
+        "costMicros": 73
+      },
+      "debit": 73,
+      "began": 1797445802404,
+      "ms": 1040,
+      "overlap": 1
+    }
+  ],
+  "balances": [
+    {
+      "user": 0,
+      "spent": 2680,
+      "reserved": 0
+    },
+    {
+      "user": 1,
+      "spent": 1604,
+      "reserved": 0
+    },
+    {
+      "user": 2,
+      "spent": 2459,
+      "reserved": 0
+    },
+    {
+      "user": 3,
+      "spent": 3371,
+      "reserved": 0
+    }
+  ]
+}
