@@ -53,6 +53,8 @@
     "showcase": "node showcase/render.mjs",
     "fleet": "node examples/fleet.mjs",
     "learned:live": "node experiments/semantic/compare.mjs --unseen && node experiments/semantic/report.mjs learned.local.json",
+    "launch:report": "node experiments/launch/report.mjs",
+    "launch:audit": "node experiments/launch/report.mjs --replay",
     "evidence:live": "node experiments/semantic/live-paired.mjs --evidence && node experiments/semantic/live-paired.mjs --control && node experiments/semantic/paired-report.mjs evidence.local.json --control extract.local.json",
     "evidence:report": "node experiments/semantic/paired-report.mjs reports/evidence.json --control reports/extract.json",
     "evidence:audit": "npm run evidence:report -- --replay",

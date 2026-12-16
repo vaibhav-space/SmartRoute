@@ -1,0 +1,201 @@
+{
+  "accounts": 200,
+  "maxSockets": 32,
+  "p50": 127,
+  "p95": 196,
+  "max": 202,
+  "runs": [
+    {
+      "i": 8,
+      "status": 200,
+      "answer": "{\"action\": \"refund\", \"value\": \"QR-781\"}",
+      "ms": 5635,
+      "first": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "success",
+          "inputTokens": 111,
+          "outputTokens": 16,
+          "costMicros": 74
+        }
+      ],
+      "spent": 74
+    },
+    {
+      "i": 14,
+      "status": 503,
+      "answer": "",
+      "ms": 8264,
+      "first": "gemini-3.5-flash-lite",
+      "error": "no_verified_answer",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 11,
+          "costMicros": 58
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 14,
+          "costMicros": 47
+        }
+      ],
+      "spent": 105
+    },
+    {
+      "i": 24,
+      "status": 503,
+      "answer": "",
+      "ms": 10349,
+      "first": "gemini-3.5-flash-lite",
+      "error": "no_verified_answer",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 12,
+          "costMicros": 61
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 15,
+          "costMicros": 48
+        }
+      ],
+      "spent": 109
+    },
+    {
+      "i": 19,
+      "status": 503,
+      "answer": "",
+      "ms": 13565,
+      "first": "gemini-3.5-flash-lite",
+      "error": "no_verified_answer",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 15,
+          "costMicros": 68
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 15,
+          "costMicros": 48
+        }
+      ],
+      "spent": 116
+    },
+    {
+      "i": 29,
+      "status": 503,
+      "answer": "",
+      "ms": 24388,
+      "first": "gemini-3.5-flash-lite",
+      "error": "no_verified_answer",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 15,
+          "costMicros": 68
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 15,
+          "costMicros": 48
+        }
+      ],
+      "spent": 116
+    },
+    {
+      "i": 34,
+      "status": 503,
+      "answer": "",
+      "ms": 25727,
+      "first": "gemini-3.5-flash-lite",
+      "error": "no_verified_answer",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 12,
+          "costMicros": 61
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 101,
+          "outputTokens": 15,
+          "costMicros": 48
+        }
+      ],
+      "spent": 109
+    },
+    {
+      "i": 26,
+      "status": 503,
+      "answer": "",
+      "ms": 31865,
+      "first": "gemini-3.1-flash-lite",
+      "error": "no_verified_answer",
+      "attempts": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 61,
+          "outputTokens": 16,
+          "costMicros": 40
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 61,
+          "outputTokens": 23,
+          "costMicros": 76
+        }
+      ],
+      "spent": 116
+    },
+    {
+      "i": 39,
+      "status": 503,
+      "answer": "",
+      "ms": 32466,
+      "first": "gemini-3.5-flash-lite",
+      "error": "no_verified_answer",
+      "attempts": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 102,
+          "outputTokens": 15,
+          "costMicros": 69
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "check_rejected",
+          "inputTokens": 102,
+          "outputTokens": 15,
+          "costMicros": 48
+        }
+      ],
+      "spent": 117
+    }
+  ]
+}

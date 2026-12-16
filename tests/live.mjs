@@ -205,3 +205,11 @@ test("linked evidence and prompt control receipts reconcile with both gateway bu
   assert.equal(gate.wins, 3);
   assert.deepEqual(gate.reasons, ["regression_risk"]);
 });
+
+test("launch benchmark reconciles every recorded model pair, withheld answer and isolated budget", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const output = execFileSync(process.execPath, ["experiments/launch/report.mjs"], { encoding: "utf8" });
+  assert.match(output, /Paired cases 40 both valid on first request 32 total attempts 91/);
+  assert.match(output, /matchesPreview: 40/);
+  assert.match(output, /verified 32 of 40/);
+});

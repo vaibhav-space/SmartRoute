@@ -10,6 +10,10 @@
 
 [![SmartRoute landing page with local and hosted model routing](assets/home.png)](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html)
 
+[Live routing and load tests](experiments/launch/README.md) · [Context retrieval evaluation](experiments/semantic/README.md#linked-evidence-results)
+
+In a checked run on 40 synthetic support requests with two real Gemini models, SmartRoute delivered 28 verified answers on the first call and recovered four through fallback. It withheld eight. The application supplied an exact answer key. Run `npm run launch:report` from a checkout to inspect the separate first-choice comparison and costs without a provider key.
+
 ## Follow a real request
 
 Open **SmartRoute.html** locally. The three tabs show [one recorded run](reports/live.json) with two Gemini Flash-Lite models. No hosting, browser API key or account required.
