@@ -6,9 +6,9 @@
 
 **An OpenAI-compatible gateway for applications that can check a model's work.** Start with the lowest estimated cost, validate the answer in your own code, and try a second eligible model if needed. Inspect every attempt through one request receipt.
 
-[Download the offline landing page and demo](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html) · [Watch the SQL walkthrough](showcase/smartroute.mp4) · [Gateway guide](GATEWAY.md) · [TypeScript API](LIBRARY.md)
+[Explore the interactive gateway](https://vaibhav-space.github.io/SmartRoute/) · [Download the latest release demo](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html) · [Watch the SQL walkthrough](showcase/smartroute.mp4) · [Gateway guide](GATEWAY.md) · [TypeScript API](LIBRARY.md)
 
-[![SmartRoute landing page with local and hosted model routing](assets/home.png)](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html)
+[![Explore the SmartRoute gateway and replay verified requests](assets/home.png)](https://vaibhav-space.github.io/SmartRoute/)
 
 [Live routing and load tests](experiments/launch/README.md) · [Context retrieval evaluation](experiments/semantic/README.md#linked-evidence-results)
 
@@ -16,7 +16,7 @@ In a checked run on 40 synthetic support requests with two real Gemini models, S
 
 ## Follow a real request
 
-Open **SmartRoute.html** locally. The three tabs show [one recorded run](reports/live.json) with two Gemini Flash-Lite models. No hosting, browser API key or account required.
+Open the [request replay](https://vaibhav-space.github.io/SmartRoute/#demo) or run **SmartRoute.html** locally. The three tabs show [one recorded run](reports/live.json) with two Gemini Flash-Lite models. No hosting, browser API key or account required.
 
 | Request | First attempt · 3.1 | Second attempt · 3.5 | Application received |
 |---|---|---|---|

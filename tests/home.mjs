@@ -17,7 +17,34 @@ try {
   );
   await page.setViewportSize({ width: 1440, height: 770 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(
+    () => document.querySelector("#pause").getAttribute("aria-pressed") === "true",
+  );
+  assert.deepEqual(
+    await page.evaluate(() =>
+      Array.from(document.links, (a) => a.getAttribute("href")).filter(
+        (h) =>
+          /[<>\s"]/.test(h) ||
+          (h.startsWith("#") && h.length > 1 && !document.getElementById(h.slice(1))),
+      ),
+    ),
+    [],
+  );
   await page.screenshot({ path: "/tmp/sr-landing.png", animations: "disabled" });
+  await page.click("#expand");
+  assert.ok(await page.isVisible("#layers"));
+  await page.click("#expand");
+  assert.ok(await page.isHidden("#layers"));
+  await page.click("#pause");
+  assert.equal(await page.getAttribute("#pause", "aria-pressed"), "false");
+  await page.click("#pause");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.click(".menu");
+  assert.ok(await page.isVisible("nav .links"));
+  await page.keyboard.press("Escape");
+  assert.ok(await page.isHidden("nav .links"));
+  await page.setViewportSize({ width: 1440, height: 770 });
   await page.locator('header a[href="#start"]').click();
   assert.equal(new URL(page.url()).hash, "#start");
   await page.evaluate(() =>
@@ -33,7 +60,7 @@ try {
   await page.locator('header a[href="#demo"]').click();
   assert.equal(new URL(page.url()).hash, "#demo");
   assert.equal(await page.locator("nav").count(), 1);
-  for (const width of [1440, 1024, 900, 801, 390, 320]) {
+  for (const width of [1440, 1024, 900, 830, 820, 801, 390, 320]) {
     await page.setViewportSize({ width, height: 960 });
     for (const i of [0, 1, 2]) {
       await page.locator("#tabs button").nth(i).click();
