@@ -71,6 +71,8 @@ export interface GatewayConfig {
     pair?: PairRouter;
     retryRate?: number;
     maxRetryInputTokens?: number;
+    /** Permit the next strongest eligible backup when a named application check is active. */
+    verifiedFallback?: boolean;
   };
   /** Models receiving compacted history. Default mode is full. */
   context?: {

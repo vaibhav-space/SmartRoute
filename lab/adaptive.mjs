@@ -1,8 +1,16 @@
 // Capability is deployment-specific. Price alone says nothing about quality.
 export function adaptivePolicy(config, targets) {
   if (config === undefined) return;
-  const { pair, order, mode = "shadow", retryRate, maxRetryInputTokens } = config ?? {};
+  const {
+    pair,
+    order,
+    mode = "shadow",
+    retryRate,
+    maxRetryInputTokens,
+    verifiedFallback = false,
+  } = config ?? {};
   if (
+    typeof verifiedFallback !== "boolean" ||
     !Array.isArray(order) ||
     (pair !== undefined &&
       (!pair ||
@@ -98,6 +106,15 @@ export function adaptivePolicy(config, targets) {
       reason = "retry_cost";
     }
     const candidates = selected === strong ? [strong] : [selected, strong];
+    // A lower-ranked backup is only eligible behind an application verifier.
+    // Never override the explicit retry input ceiling or change a pinned request.
+    if (
+      verifiedFallback &&
+      route.check &&
+      selected === strong &&
+      input <= (maxRetryInputTokens ?? Infinity)
+    )
+      candidates.push(eligible.at(-2));
     route.adaptive = {
       mode,
       reason,

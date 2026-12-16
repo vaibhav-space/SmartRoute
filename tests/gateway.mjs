@@ -1927,3 +1927,62 @@ test("evidence extraction can preserve system instructions and abstains on unres
   const result = await (await diffuse.send({ mode: "evidence" }, { messages }, {}, "/route")).json();
   assert.equal(result.context.strong.reason, "diffuse_evidence");
 });
+
+test("verified backup recovers a strong outage only with an explicit check and eligible target", async (t) => {
+  const request = conversation("Calculate my refund after a partial return.");
+  const headers = { "x-smartroute-check": "audit" };
+  const adaptive = { order, mode: "active", verifiedFallback: true };
+  const sent = [];
+  let verdict = "accept";
+  const { ask } = await setup(t, {
+    ...providers({ targets: levels, adaptive }),
+    checks: { audit: () => verdict },
+    send: (model) => {
+      sent.push(model);
+      return model === "strong"
+        ? new Response(null, { status: 503 })
+        : usageReply({ prompt_tokens: 5, completion_tokens: 2 });
+    },
+  });
+  const preview = async (model, h) => (await ask({ ...request, model }, h, "/route")).json();
+  assert.deepEqual((await preview("auto", {})).candidates, ["strong"]);
+  assert.deepEqual((await preview("auto", headers)).candidates, ["strong", "mid"]);
+  assert.deepEqual((await preview("strong", headers)).candidates, ["strong"]);
+  assert.deepEqual((await preview("local", headers)).candidates, ["small"]);
+  assert.equal((await ask(request, headers)).status, 200);
+  assert.deepEqual(sent, ["strong", "mid"]);
+  verdict = "retry";
+  assert.equal((await ask(request, headers)).status, 503);
+  assert.deepEqual(sent, ["strong", "mid", "strong", "mid"]);
+  assert.throws(() =>
+    providers({ targets: levels, adaptive: { ...adaptive, verifiedFallback: "yes" } }),
+  );
+  const limited = await setup(t, {
+    ...providers({ targets: levels, adaptive: { ...adaptive, maxRetryInputTokens: 0 } }),
+    checks: { audit: () => "retry" },
+  });
+  assert.deepEqual((await (await limited.ask(request, headers, "/route")).json()).candidates, [
+    "strong",
+  ]);
+});
+
+test("a verifier can request a second model or stop the verified backup", async (t) => {
+  for (const [verdict, status] of [
+    ["retry", 200],
+    ["stop", 502],
+  ]) {
+    const sent = [];
+    const { ask } = await setup(t, {
+      ...providers({ targets: levels, adaptive: { order, mode: "active", verifiedFallback: true } }),
+      checks: { audit: ({ model }) => (model === "strong" ? verdict : "accept") },
+      requiredCheck: "audit",
+      send: (model) => {
+        sent.push(model);
+        return usageReply({ prompt_tokens: 5, completion_tokens: 2 });
+      },
+    });
+    const result = await ask(conversation("Calculate my refund after a partial return."));
+    assert.equal(result.status, status);
+    assert.deepEqual(sent, verdict === "stop" ? ["strong"] : ["strong", "mid"]);
+  }
+});

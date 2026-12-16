@@ -8,6 +8,7 @@ import { Agent, request } from "node:http";
 import assert from "node:assert/strict";
 import { cases, ids, body, targets } from "./cases.mjs";
 const { pair, model } = await router();
+const retest = process.argv.includes("--retest");
 const clients = Array.from({ length: 200 }, (_, i) => {
   const keyEnv = "SR_POOL_" + i;
   process.env[keyEnv] = randomUUID();
@@ -21,7 +22,7 @@ const server = createGateway({
   clients,
   deadlineMs: 90000,
   checks,
-  adaptive: { mode: "active", order: ids, pair },
+  adaptive: { mode: "active", order: ids, pair, verifiedFallback: retest },
 });
 server.listen(0, "127.0.0.1");
 await once(server, "listening");
@@ -83,8 +84,15 @@ try {
   const times = previews.map((r) => r.ms).sort((a, b) => a - b);
   const runs = [];
   const extended = process.argv.includes("--remaining");
-  const file = extended ? "remaining.local.json" : "pool.local.json";
-  const batches = extended ? [5, 10, 15, 20, 30, 35] : [0, 25];
+  const file = retest ? "retest.local.json" : extended ? "remaining.local.json" : "pool.local.json";
+  const batches = retest
+    ? [
+        [8, 14, 19, 24],
+        [26, 29, 34, 39],
+      ]
+    : (extended ? [5, 10, 15, 20, 30, 35] : [0, 25]).map((offset) =>
+        Array.from({ length: 5 }, (_, j) => offset + j),
+      );
   const result = {
     accounts: clients.length,
     maxSockets: agent.maxSockets,
@@ -94,8 +102,7 @@ try {
     runs,
   };
   const save = () => writeFileSync(file, JSON.stringify(result, null, 2) + "\n");
-  for (const offset of batches) {
-    const batch = Array.from({ length: 5 }, (_, j) => offset + j);
+  for (const batch of batches) {
     await Promise.all(
       batch.map(async (i) => {
         const r = await call(i, "chat/completions", body(i, "auto"), "case" + i);
