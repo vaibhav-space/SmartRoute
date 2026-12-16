@@ -241,7 +241,7 @@ export const scenarios = [
     "UNKNOWN",
   ],
 ];
-const background = [
+export const background = [
   "Facilities sent a seating diagram to the printers.",
   "The county directory includes a list of licensed repair shops.",
   "The public art collection is being photographed for a brochure.",

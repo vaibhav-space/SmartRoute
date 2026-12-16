@@ -67,3 +67,20 @@ test("adaptive replay exercises all strategies and retains distant exceptions", 
   }
   assert.equal(batches, 1);
 });
+
+test("evidence and its prompt control retain all labeled facts on answerable linked cases", async () => {
+  const { experiment } = await import("./paired.mjs");
+  const { covers } = await import("./chains.mjs");
+  const { manifest } = experiment("evidence");
+  const encoder = await localEncoder();
+  const dropped = [];
+  const rows = await manifest(encoder, (i, mode, messages) => {
+    if (mode === "evidence" && covers(i, messages) === false) dropped.push(i);
+  });
+  assert.deepEqual(dropped, []);
+  const shortened = rows.filter((r) => r.mode === "evidence" && r.info.mode === "evidence");
+  assert.ok(shortened.length > 0);
+  assert.ok(shortened.some((r) => r.info.evidence.depth === 3));
+  const control = await manifest(encoder, undefined, true);
+  assert.equal(control.length, shortened.length);
+});

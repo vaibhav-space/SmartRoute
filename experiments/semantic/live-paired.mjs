@@ -4,13 +4,17 @@ import { readFileSync, writeFileSync, renameSync } from "node:fs";
 import assert from "node:assert/strict";
 import { gateway } from "../../lab/gateway.mjs";
 import { providers } from "../../lab/targets.mjs";
-import { history } from "./heldout.mjs";
-import { targets, manifest, frozen, digest, settings } from "./paired.mjs";
+
+import { targets, experiment, digest, settings } from "./paired.mjs";
 import { localEncoder } from "./context.mjs";
-const file = "balanced.local.json";
+const control = process.argv.includes("--control");
+const suite = control || process.argv.includes("--evidence") ? "evidence" : "balanced";
+const { history, manifest, frozen } = experiment(suite);
+const file = (control ? "extract" : suite) + ".local.json";
 const embed = await localEncoder(),
-  rows = await manifest(embed);
-const prior = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], "utf8")) : null;
+  rows = await manifest(embed, undefined, control);
+const resume = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
+const prior = resume ? JSON.parse(readFileSync(resume, "utf8")) : null;
 if (prior) assert.deepEqual(prior.rows, rows);
 const runs = prior?.runs ?? [],
   previous = runs.reduce((s, r) => s + r.debit, 0);
@@ -18,7 +22,7 @@ const token = (process.env.COMPARE_CLIENT = randomUUID());
 const config = await frozen();
 const cfg = providers({
   targets,
-  context: { targets: targets.map((t) => t.id), embed, keepTurns: 1 },
+  context: { targets: targets.map((t) => t.id), embed, keepTurns: 1, grounding: !control },
   clients: [
     {
       keyEnv: "COMPARE_CLIENT",
@@ -52,7 +56,11 @@ async function request(path, body) {
 function save(budget) {
   writeFileSync(
     file + ".tmp",
-    JSON.stringify({ recorded: new Date().toISOString(), settings, rows, runs, budget }, null, 2) + "\n",
+    JSON.stringify(
+      { suite, control, recorded: new Date().toISOString(), settings, rows, runs, budget },
+      null,
+      2,
+    ) + "\n",
   );
   renameSync(file + ".tmp", file);
 }

@@ -160,3 +160,28 @@ test("rollout gate requires evidence on baseline successes and measured savings"
   rows[0].candidate.micros = -1;
   assert.throws(() => contextGate(rows));
 });
+
+test("unseen linked tasks have complete gold chains and a separate unanswerable stratum", async () => {
+  const { experiment } = await import("../experiments/semantic/paired.mjs");
+  const { covers } = await import("../experiments/semantic/chains.mjs");
+  const { history, scenarios, frozen } = experiment("evidence");
+  await frozen();
+  assert.equal(scenarios.length, 40);
+  for (const [i, [text, q, answer]] of scenarios.entries()) {
+    const messages = history(i);
+    const contents = messages.map((m) => m.content);
+    assert.equal(contents.at(-1), q);
+    for (const fact of text.split("|")) assert.equal(contents.filter((c) => c === fact).length, 1);
+    assert.equal(answer === "UNKNOWN", i >= 20 && i < 30);
+    if (answer === "UNKNOWN") {
+      assert.equal(covers(i, messages), null);
+      continue;
+    }
+    assert.equal(covers(i, messages), true);
+    assert.equal(covers(i, []), false);
+    const withoutAnswer = messages.filter(
+      (m) => !m.content.toLowerCase().includes(answer.toLowerCase()),
+    );
+    assert.equal(covers(i, withoutAnswer), false);
+  }
+});
