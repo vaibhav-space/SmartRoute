@@ -74,3 +74,13 @@ test("semantic comparison accounts for all three modes, model assignments and fa
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["experiments/semantic/report.mjs"]);
 });
+
+test("adaptive comparison reconciles all four modes and records each selected strategy", async () => {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["experiments/semantic/report.mjs", "reports/adaptive.json"]);
+  const { rows } = JSON.parse(readFileSync("reports/adaptive.json", "utf8"));
+  const selected = rows
+    .filter((r) => r.mode === "adaptive" && r.status === 200)
+    .map((r) => r.context.mode);
+  assert.deepEqual([...new Set(selected)].sort(), ["full", "local", "semantic"]);
+});

@@ -88,3 +88,39 @@ The exact-match grader ignores case and one trailing period. It scored “Rail�
 - On case 20 semantic mode retained the delegation from Kavya to Noor. Gemini still answered Kavya. Both other modes got Noor. On case 34 all modes used full history and returned the wrong identifier.
 
 These examples show why retaining evidence and generating the right answer need separate checks. The audit replays the selector locally. It cannot attribute every difference in generated answers to retrieval.
+
+## Adaptive context comparison
+
+[Adaptive context](../../GATEWAY.md#choose-context-automatically) chooses among full history, lightweight matching and semantic retrieval. It makes no additional generation calls. The older `auto` option still pays for a summary when its estimated cost justifies one.
+
+The [hard suite](hard.mjs) contains 40 synthetic English conversations of 24 exchanges. Four facts or distractors appear at separated positions and alternate between user and assistant messages. The remaining turns use operations notes. Cases 0–9 contain similar references, 10–19 use paraphrases, 20–29 test corrections and exceptions, 30–35 require linking three facts, and the last four have no supported answer. Each question runs through four context modes with the same pinned answer model. Even IDs use Gemini 3.1 Flash-Lite and odd IDs use Gemini 3.5 Flash-Lite. Each mode gets the same final question and one retained user turn. There are no generated summaries or manual hints. This tests context selection independently from choosing a model.
+
+After installing the optional encoder as above, run these commands from the repository root. Only the live command needs `GEMINI_API_KEY`. The report reads committed receipts without loading the encoder.
+
+```sh
+npm run adaptive:report
+OFFLINE=1 node experiments/semantic/evidence.mjs
+OFFLINE=1 node --test experiments/semantic/check-context.mjs
+OFFLINE=1 npm run adaptive:live
+```
+
+For a partial run, resume with `OFFLINE=1 node experiments/semantic/compare.mjs --hard adaptive.local.json`. The runner attempts each unanswered request up to three times per invocation. It stops a model worker after five consecutive failures. Successful HTTP answers are retained even when the grader rejects them. Inspect your own run with `node experiments/semantic/report.mjs adaptive.local.json` and replay selection locally with `OFFLINE=1 node experiments/semantic/audit.mjs adaptive.local.json`.
+
+The [evidence check](evidence.mjs) replays selection locally and tests whether the original statements marked as necessary were kept. The annotations are used exclusively by the evaluator. The four unanswerable cases are excluded from that check. The audit separately lists any omitted scenario statements, including irrelevant distractors, and checks that replayed modes and estimated lengths match the recorded decisions. Neither check measures whether Gemini interpreted the retained information correctly.
+
+### Adaptive results
+
+**Semantic mode produced the most exact matches and used the fewest input tokens in this run.** Adaptive chose lightweight retrieval 9 times, semantic retrieval 14 times and full history 17 times. It used 29.7% fewer input tokens than full history but answered two fewer questions correctly. It remains opt-in.
+
+| Requested mode | Exact matches | Shortened | Input tokens | Median latency | Successful calls USD | All debits USD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | 29/40 | 0 | 30,972 | 5.25 s | 0.008647 | 0.014073 |
+| Lightweight | 30/40 | 29 | 18,681 | 5.56 s | 0.005316 | 0.021269 |
+| Semantic | 31/40 | 35 | 16,816 | 4.01 s | 0.004792 | 0.018746 |
+| Adaptive | 27/40 | 23 | 21,767 | 4.97 s | 0.006104 | 0.017334 |
+
+The [160 answers and 26 failed calls](../../reports/adaptive.json) include 19 upstream 503s, one 429 and six timeouts. One case required resuming after exhausting three attempts. The final budget snapshot records the earlier debit in `previous`. All debits include conservative holds when usage was unavailable. Failed calls were unevenly distributed across full (3), lightweight (9), semantic (8) and adaptive (6). Adaptive consumed more budget than full after those holds. Costs use configured rates, exclude local CPU time and do not represent invoices. Input and median latency describe completed calls and exclude waits between retries. Exact matching ignores case and a trailing period.
+
+**Evidence and generation differed.** In a separate offline replay of the 36 answerable cases, full and adaptive both kept every annotated supporting statement in 36 cases, semantic in 35 and lightweight in 32. Case 28 illustrates why this matters. The manager delegates upgrades to Priya when on leave. Both fixed selectors omitted the statement that the manager was currently on leave, yet Gemini returned Priya. Adaptive detected the delegation and retained the complete transcript.
+
+Keeping every fact did not guarantee the answer. On case 20, adaptive and full both returned an outdated room. On case 36 every mode confused a receipt number with an invoice number. The replay found identical message arrays for adaptive and full on 17 cases. Three of these received different grades (23, 27 and 33). Adaptive and semantic had identical reconstructed inputs on 28 cases, with different grades on four. The small score differences combine retrieval behavior and generation variability. A single run per mode cannot establish a consistent winner.

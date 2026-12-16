@@ -1,0 +1,4205 @@
+{
+  "suite": "hard",
+  "recorded": "2026-12-16T15:47:32.298Z",
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "rows": [
+    {
+      "i": 0,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Tuesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 772,
+        "outputTokens": 1,
+        "costMicros": 195
+      },
+      "ms": 1654,
+      "debit": 195
+    },
+    {
+      "i": 0,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Tuesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 419,
+        "outputTokens": 1,
+        "costMicros": 107
+      },
+      "context": {
+        "mode": "local",
+        "before": 1454,
+        "after": 784,
+        "retainedTurns": 13,
+        "olderTurns": 24
+      },
+      "ms": 938,
+      "debit": 107
+    },
+    {
+      "i": 0,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Tuesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 419,
+        "outputTokens": 1,
+        "costMicros": 107
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 111,
+        "semanticMatches": 1,
+        "before": 1454,
+        "after": 784,
+        "retainedTurns": 13,
+        "olderTurns": 24
+      },
+      "ms": 1597,
+      "debit": 107
+    },
+    {
+      "i": 0,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Tuesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 419,
+        "outputTokens": 1,
+        "costMicros": 107
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1454,
+        "after": 784,
+        "retainedTurns": 13,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 1300,
+      "debit": 107
+    },
+    {
+      "i": 2,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "CAD",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 363,
+        "outputTokens": 1,
+        "costMicros": 93
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 104,
+        "semanticMatches": 2,
+        "before": 1452,
+        "after": 682,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 1118,
+      "debit": 93
+    },
+    {
+      "i": 1,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Nine",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 388,
+        "outputTokens": 1,
+        "costMicros": 119
+      },
+      "context": {
+        "mode": "local",
+        "before": 1460,
+        "after": 691,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 7188,
+      "debit": 119
+    },
+    {
+      "i": 2,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "CAD",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 363,
+        "outputTokens": 1,
+        "costMicros": 93
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1452,
+        "after": 682,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 844,
+      "debit": 93
+    },
+    {
+      "i": 1,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Nine",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 388,
+        "outputTokens": 1,
+        "costMicros": 119
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 108,
+        "semanticMatches": 3,
+        "before": 1460,
+        "after": 691,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 1277,
+      "debit": 119
+    },
+    {
+      "i": 2,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "CAD",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 778,
+        "outputTokens": 1,
+        "costMicros": 196
+      },
+      "ms": 3000,
+      "debit": 196
+    },
+    {
+      "i": 1,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1935
+      },
+      "context": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "retrievalMs": 76,
+        "requested": "adaptive"
+      },
+      "ms": 3179,
+      "debit": 1935
+    },
+    {
+      "i": 2,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "CAD",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 363,
+        "outputTokens": 1,
+        "costMicros": 93
+      },
+      "context": {
+        "mode": "local",
+        "before": 1452,
+        "after": 682,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 2515,
+      "debit": 93
+    },
+    {
+      "i": 4,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Milan",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 775,
+        "outputTokens": 1,
+        "costMicros": 196
+      },
+      "ms": 1344,
+      "debit": 196
+    },
+    {
+      "i": 4,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Milan",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 211,
+        "outputTokens": 1,
+        "costMicros": 55
+      },
+      "context": {
+        "mode": "local",
+        "before": 1459,
+        "after": 408,
+        "retainedTurns": 7,
+        "olderTurns": 24
+      },
+      "ms": 998,
+      "debit": 55
+    },
+    {
+      "i": 4,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Milan",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 211,
+        "outputTokens": 1,
+        "costMicros": 55
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 78,
+        "semanticMatches": 3,
+        "before": 1459,
+        "after": 408,
+        "retainedTurns": 7,
+        "olderTurns": 24
+      },
+      "ms": 3031,
+      "debit": 55
+    },
+    {
+      "i": 4,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Milan",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 211,
+        "outputTokens": 1,
+        "costMicros": 55
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1459,
+        "after": 408,
+        "retainedTurns": 7,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 1055,
+      "debit": 55
+    },
+    {
+      "i": 6,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Ethanol",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 287,
+        "outputTokens": 2,
+        "costMicros": 75
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 111,
+        "semanticMatches": 2,
+        "before": 1455,
+        "after": 538,
+        "retainedTurns": 9,
+        "olderTurns": 24
+      },
+      "ms": 3893,
+      "debit": 75
+    },
+    {
+      "i": 1,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Nine",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 806,
+        "outputTokens": 1,
+        "costMicros": 245
+      },
+      "context": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "retrievalMs": 106,
+        "requested": "adaptive"
+      },
+      "ms": 3096,
+      "debit": 245
+    },
+    {
+      "i": 6,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Ethanol",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 287,
+        "outputTokens": 2,
+        "costMicros": 75
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1455,
+        "after": 538,
+        "retainedTurns": 9,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 3188,
+      "debit": 75
+    },
+    {
+      "i": 1,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Nine",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 806,
+        "outputTokens": 1,
+        "costMicros": 245
+      },
+      "ms": 2683,
+      "debit": 245
+    },
+    {
+      "i": 6,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Ethanol",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 778,
+        "outputTokens": 2,
+        "costMicros": 198
+      },
+      "ms": 2013,
+      "debit": 198
+    },
+    {
+      "i": 3,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1930
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1456,
+        "after": 686,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 8323,
+      "debit": 1930
+    },
+    {
+      "i": 6,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "http_429",
+        "costMicros": 1570
+      },
+      "context": {
+        "mode": "local",
+        "before": 1455,
+        "after": 538,
+        "retainedTurns": 9,
+        "olderTurns": 24
+      },
+      "ms": 7421,
+      "debit": 1570
+    },
+    {
+      "i": 3,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Oakley",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 361,
+        "outputTokens": 2,
+        "costMicros": 114
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1456,
+        "after": 686,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 7106,
+      "debit": 114
+    },
+    {
+      "i": 3,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Oakley",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 779,
+        "outputTokens": 2,
+        "costMicros": 239
+      },
+      "ms": 1316,
+      "debit": 239
+    },
+    {
+      "i": 3,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Oakley",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 361,
+        "outputTokens": 2,
+        "costMicros": 114
+      },
+      "context": {
+        "mode": "local",
+        "before": 1456,
+        "after": 686,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 4184,
+      "debit": 114
+    },
+    {
+      "i": 3,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Oakley",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 361,
+        "outputTokens": 2,
+        "costMicros": 114
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 106,
+        "semanticMatches": 2,
+        "before": 1456,
+        "after": 686,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 2000,
+      "debit": 114
+    },
+    {
+      "i": 5,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Hala",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 368,
+        "outputTokens": 2,
+        "costMicros": 116
+      },
+      "context": {
+        "mode": "local",
+        "before": 1451,
+        "after": 688,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 7704,
+      "debit": 116
+    },
+    {
+      "i": 5,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1924
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 105,
+        "semanticMatches": 2,
+        "before": 1451,
+        "after": 688,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 1792,
+      "debit": 1924
+    },
+    {
+      "i": 5,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Hala",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 368,
+        "outputTokens": 2,
+        "costMicros": 116
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 104,
+        "semanticMatches": 2,
+        "before": 1451,
+        "after": 688,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 2394,
+      "debit": 116
+    },
+    {
+      "i": 5,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Hala",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 368,
+        "outputTokens": 2,
+        "costMicros": 116
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1451,
+        "after": 688,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 10113,
+      "debit": 116
+    },
+    {
+      "i": 5,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Hala",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 773,
+        "outputTokens": 2,
+        "costMicros": 237
+      },
+      "ms": 1126,
+      "debit": 237
+    },
+    {
+      "i": 7,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "west",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 566,
+        "outputTokens": 1,
+        "costMicros": 173
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1472,
+        "after": 1091,
+        "retainedTurns": 18,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 6961,
+      "debit": 173
+    },
+    {
+      "i": 6,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Ethanol",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 287,
+        "outputTokens": 2,
+        "costMicros": 75
+      },
+      "context": {
+        "mode": "local",
+        "before": 1455,
+        "after": 538,
+        "retainedTurns": 9,
+        "olderTurns": 24
+      },
+      "ms": 5769,
+      "debit": 75
+    },
+    {
+      "i": 7,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "west",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 1,
+        "costMicros": 234
+      },
+      "ms": 10576,
+      "debit": 234
+    },
+    {
+      "i": 8,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Violin",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 787,
+        "outputTokens": 2,
+        "costMicros": 200
+      },
+      "ms": 14307,
+      "debit": 200
+    },
+    {
+      "i": 7,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "west",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 566,
+        "outputTokens": 1,
+        "costMicros": 173
+      },
+      "context": {
+        "mode": "local",
+        "before": 1472,
+        "after": 1091,
+        "retainedTurns": 18,
+        "olderTurns": 24
+      },
+      "ms": 5743,
+      "debit": 173
+    },
+    {
+      "i": 8,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Violin",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 348,
+        "outputTokens": 2,
+        "costMicros": 90
+      },
+      "context": {
+        "mode": "local",
+        "before": 1444,
+        "after": 626,
+        "retainedTurns": 11,
+        "olderTurns": 24
+      },
+      "ms": 1878,
+      "debit": 90
+    },
+    {
+      "i": 7,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "west",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 566,
+        "outputTokens": 1,
+        "costMicros": 173
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 108,
+        "semanticMatches": 2,
+        "before": 1472,
+        "after": 1091,
+        "retainedTurns": 18,
+        "olderTurns": 24
+      },
+      "ms": 8375,
+      "debit": 173
+    },
+    {
+      "i": 8,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Violin",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 348,
+        "outputTokens": 2,
+        "costMicros": 90
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 99,
+        "semanticMatches": 2,
+        "before": 1444,
+        "after": 626,
+        "retainedTurns": 11,
+        "olderTurns": 24
+      },
+      "ms": 8265,
+      "debit": 90
+    },
+    {
+      "i": 9,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Devika",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 365,
+        "outputTokens": 2,
+        "costMicros": 115
+      },
+      "context": {
+        "mode": "local",
+        "before": 1462,
+        "after": 698,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 2485,
+      "debit": 115
+    },
+    {
+      "i": 8,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Violin",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 348,
+        "outputTokens": 2,
+        "costMicros": 90
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1444,
+        "after": 626,
+        "retainedTurns": 11,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 4625,
+      "debit": 90
+    },
+    {
+      "i": 9,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Devika",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 365,
+        "outputTokens": 2,
+        "costMicros": 115
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 101,
+        "semanticMatches": 1,
+        "before": 1462,
+        "after": 698,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 4118,
+      "debit": 115
+    },
+    {
+      "i": 10,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Cloakroom",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 658,
+        "outputTokens": 3,
+        "costMicros": 169
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 103,
+        "semanticMatches": 8,
+        "before": 1448,
+        "after": 1261,
+        "retainedTurns": 21,
+        "olderTurns": 24
+      },
+      "ms": 2037,
+      "debit": 169
+    },
+    {
+      "i": 9,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Devika",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 365,
+        "outputTokens": 2,
+        "costMicros": 115
+      },
+      "context": {
+        "mode": "local",
+        "reason": "lexical_match",
+        "before": 1462,
+        "after": 698,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 2151,
+      "debit": 115
+    },
+    {
+      "i": 10,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Cloakroom",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 760,
+        "outputTokens": 3,
+        "costMicros": 195
+      },
+      "context": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "retrievalMs": 106,
+        "requested": "adaptive"
+      },
+      "ms": 18842,
+      "debit": 195
+    },
+    {
+      "i": 9,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Devika",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 773,
+        "outputTokens": 2,
+        "costMicros": 237
+      },
+      "ms": 19558,
+      "debit": 237
+    },
+    {
+      "i": 10,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Cloakroom",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 760,
+        "outputTokens": 3,
+        "costMicros": 195
+      },
+      "ms": 6530,
+      "debit": 195
+    },
+    {
+      "i": 11,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 276,
+        "outputTokens": 1,
+        "costMicros": 86
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 107,
+        "semanticMatches": 3,
+        "before": 1449,
+        "after": 523,
+        "retainedTurns": 9,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 12921,
+      "debit": 86
+    },
+    {
+      "i": 10,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Cloakroom",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 760,
+        "outputTokens": 3,
+        "costMicros": 195
+      },
+      "context": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      },
+      "ms": 40259,
+      "debit": 195
+    },
+    {
+      "i": 11,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 770,
+        "outputTokens": 1,
+        "costMicros": 234
+      },
+      "ms": 41445,
+      "debit": 234
+    },
+    {
+      "i": 12,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Ferry",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 2,
+        "costMicros": 195
+      },
+      "ms": 13509,
+      "debit": 195
+    },
+    {
+      "i": 11,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 770,
+        "outputTokens": 1,
+        "costMicros": 234
+      },
+      "context": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      },
+      "ms": 5689,
+      "debit": 234
+    },
+    {
+      "i": 12,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 440,
+        "outputTokens": 1,
+        "costMicros": 112
+      },
+      "context": {
+        "mode": "local",
+        "before": 1449,
+        "after": 821,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 3479,
+      "debit": 112
+    },
+    {
+      "i": 11,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "rye",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 276,
+        "outputTokens": 2,
+        "costMicros": 88
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 106,
+        "semanticMatches": 3,
+        "before": 1449,
+        "after": 523,
+        "retainedTurns": 9,
+        "olderTurns": 24
+      },
+      "ms": 10065,
+      "debit": 88
+    },
+    {
+      "i": 12,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Ferry",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 505,
+        "outputTokens": 2,
+        "costMicros": 130
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 106,
+        "semanticMatches": 1,
+        "before": 1449,
+        "after": 949,
+        "retainedTurns": 15,
+        "olderTurns": 24
+      },
+      "ms": 10433,
+      "debit": 130
+    },
+    {
+      "i": 13,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1924
+      },
+      "context": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      },
+      "ms": 7247,
+      "debit": 1924
+    },
+    {
+      "i": 12,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Ferry",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 505,
+        "outputTokens": 2,
+        "costMicros": 130
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 106,
+        "semanticMatches": 1,
+        "before": 1449,
+        "after": 949,
+        "retainedTurns": 15,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 7366,
+      "debit": 130
+    },
+    {
+      "i": 14,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Nursery",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 524,
+        "outputTokens": 2,
+        "costMicros": 134
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 106,
+        "semanticMatches": 2,
+        "before": 1453,
+        "after": 998,
+        "retainedTurns": 17,
+        "olderTurns": 24
+      },
+      "ms": 3267,
+      "debit": 134
+    },
+    {
+      "i": 14,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Nursery",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 524,
+        "outputTokens": 2,
+        "costMicros": 134
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 102,
+        "semanticMatches": 2,
+        "before": 1453,
+        "after": 998,
+        "retainedTurns": 17,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 1130,
+      "debit": 134
+    },
+    {
+      "i": 14,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Nursery",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 767,
+        "outputTokens": 2,
+        "costMicros": 195
+      },
+      "ms": 1354,
+      "debit": 195
+    },
+    {
+      "i": 14,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Nursery",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 441,
+        "outputTokens": 2,
+        "costMicros": 114
+      },
+      "context": {
+        "mode": "local",
+        "before": 1453,
+        "after": 841,
+        "retainedTurns": 14,
+        "olderTurns": 24
+      },
+      "ms": 1705,
+      "debit": 114
+    },
+    {
+      "i": 16,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Coral",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 780,
+        "outputTokens": 1,
+        "costMicros": 197
+      },
+      "ms": 3167,
+      "debit": 197
+    },
+    {
+      "i": 13,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 768,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "context": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      },
+      "ms": 3837,
+      "debit": 233
+    },
+    {
+      "i": 16,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Coral",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 780,
+        "outputTokens": 1,
+        "costMicros": 197
+      },
+      "context": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      },
+      "ms": 3580,
+      "debit": 197
+    },
+    {
+      "i": 13,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1924
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 105,
+        "semanticMatches": 3,
+        "before": 1451,
+        "after": 686,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 15820,
+      "debit": 1924
+    },
+    {
+      "i": 16,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Coral",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 256,
+        "outputTokens": 1,
+        "costMicros": 66
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 109,
+        "semanticMatches": 2,
+        "before": 1470,
+        "after": 479,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 17088,
+      "debit": 66
+    },
+    {
+      "i": 16,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Coral",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 256,
+        "outputTokens": 1,
+        "costMicros": 66
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 106,
+        "semanticMatches": 2,
+        "before": 1470,
+        "after": 479,
+        "retainedTurns": 8,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 2661,
+      "debit": 66
+    },
+    {
+      "i": 18,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Canoe",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 283,
+        "outputTokens": 3,
+        "costMicros": 76
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 101,
+        "semanticMatches": 3,
+        "before": 1452,
+        "after": 527,
+        "retainedTurns": 9,
+        "olderTurns": 24
+      },
+      "ms": 2454,
+      "debit": 76
+    },
+    {
+      "i": 18,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Canoe",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 775,
+        "outputTokens": 3,
+        "costMicros": 199
+      },
+      "context": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "retrievalMs": 102,
+        "requested": "adaptive"
+      },
+      "ms": 2655,
+      "debit": 199
+    },
+    {
+      "i": 13,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 363,
+        "outputTokens": 1,
+        "costMicros": 112
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 106,
+        "semanticMatches": 3,
+        "before": 1451,
+        "after": 686,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 3567,
+      "debit": 112
+    },
+    {
+      "i": 18,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Canoe",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 775,
+        "outputTokens": 3,
+        "costMicros": 199
+      },
+      "ms": 21697,
+      "debit": 199
+    },
+    {
+      "i": 13,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 363,
+        "outputTokens": 1,
+        "costMicros": 112
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 105,
+        "semanticMatches": 3,
+        "before": 1451,
+        "after": 686,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 28956,
+      "debit": 112
+    },
+    {
+      "i": 18,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Canoe",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 775,
+        "outputTokens": 3,
+        "costMicros": 199
+      },
+      "context": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      },
+      "ms": 17610,
+      "debit": 199
+    },
+    {
+      "i": 13,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 768,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "ms": 13104,
+      "debit": 233
+    },
+    {
+      "i": 20,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Elm",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 776,
+        "outputTokens": 2,
+        "costMicros": 197
+      },
+      "ms": 8698,
+      "debit": 197
+    },
+    {
+      "i": 15,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Batteries",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 2,
+        "costMicros": 235
+      },
+      "context": {
+        "mode": "full",
+        "reason": "low_reduction",
+        "requested": "adaptive"
+      },
+      "ms": 7983,
+      "debit": 235
+    },
+    {
+      "i": 20,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Pine",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 250,
+        "outputTokens": 1,
+        "costMicros": 64
+      },
+      "context": {
+        "mode": "local",
+        "before": 1449,
+        "after": 462,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 7612,
+      "debit": 64
+    },
+    {
+      "i": 15,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Batteries",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 2,
+        "costMicros": 235
+      },
+      "ms": 10952,
+      "debit": 235
+    },
+    {
+      "i": 20,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Pine",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 250,
+        "outputTokens": 1,
+        "costMicros": 64
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 102,
+        "semanticMatches": 1,
+        "before": 1449,
+        "after": 462,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 11192,
+      "debit": 64
+    },
+    {
+      "i": 15,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Batteries",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 2,
+        "costMicros": 235
+      },
+      "context": {
+        "mode": "full",
+        "reason": "low_reduction"
+      },
+      "ms": 5422,
+      "debit": 235
+    },
+    {
+      "i": 20,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Elm",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 776,
+        "outputTokens": 2,
+        "costMicros": 197
+      },
+      "context": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      },
+      "ms": 5862,
+      "debit": 197
+    },
+    {
+      "i": 15,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "context": {
+        "mode": "full",
+        "reason": "low_reduction"
+      },
+      "ms": 18835,
+      "debit": 233
+    },
+    {
+      "i": 22,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Swan",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 361,
+        "outputTokens": 1,
+        "costMicros": 92
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 102,
+        "semanticMatches": 3,
+        "before": 1462,
+        "after": 696,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 19039,
+      "debit": 92
+    },
+    {
+      "i": 17,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "conservatory",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 2,
+        "costMicros": 237
+      },
+      "context": {
+        "mode": "full",
+        "reason": "insufficient_evidence"
+      },
+      "ms": 13098,
+      "debit": 237
+    },
+    {
+      "i": 22,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Swan",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 1,
+        "costMicros": 195
+      },
+      "context": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      },
+      "ms": 9452,
+      "debit": 195
+    },
+    {
+      "i": 17,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1934
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 102,
+        "semanticMatches": 2,
+        "before": 1459,
+        "after": 544,
+        "retainedTurns": 9,
+        "olderTurns": 24
+      },
+      "ms": 2250,
+      "debit": 1934
+    },
+    {
+      "i": 22,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Swan",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 1,
+        "costMicros": 195
+      },
+      "ms": 2313,
+      "debit": 195
+    },
+    {
+      "i": 22,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1578
+      },
+      "context": {
+        "mode": "local",
+        "before": 1462,
+        "after": 696,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 4646,
+      "debit": 1578
+    },
+    {
+      "i": 17,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 285,
+        "outputTokens": 1,
+        "costMicros": 88
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 104,
+        "semanticMatches": 2,
+        "before": 1459,
+        "after": 544,
+        "retainedTurns": 9,
+        "olderTurns": 24
+      },
+      "ms": 2178,
+      "debit": 88
+    },
+    {
+      "i": 17,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1934
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 106,
+        "semanticMatches": 2,
+        "before": 1459,
+        "after": 544,
+        "retainedTurns": 9,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 1426,
+      "debit": 1934
+    },
+    {
+      "i": 22,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "timeout",
+        "costMicros": 1578
+      },
+      "context": {
+        "mode": "local",
+        "before": 1462,
+        "after": 696,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 45009,
+      "debit": 1578
+    },
+    {
+      "i": 17,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 285,
+        "outputTokens": 1,
+        "costMicros": 88
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 105,
+        "semanticMatches": 2,
+        "before": 1459,
+        "after": 544,
+        "retainedTurns": 9,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 43320,
+      "debit": 88
+    },
+    {
+      "i": 17,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "conservatory",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 2,
+        "costMicros": 237
+      },
+      "ms": 1348,
+      "debit": 237
+    },
+    {
+      "i": 19,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 318,
+        "outputTokens": 1,
+        "costMicros": 98
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 77,
+        "semanticMatches": 1,
+        "before": 1458,
+        "after": 597,
+        "retainedTurns": 10,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 1618,
+      "debit": 98
+    },
+    {
+      "i": 19,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 777,
+        "outputTokens": 1,
+        "costMicros": 236
+      },
+      "ms": 15263,
+      "debit": 236
+    },
+    {
+      "i": 22,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Swan",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 361,
+        "outputTokens": 1,
+        "costMicros": 92
+      },
+      "context": {
+        "mode": "local",
+        "before": 1462,
+        "after": 696,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 7049,
+      "debit": 92
+    },
+    {
+      "i": 19,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1933
+      },
+      "context": {
+        "mode": "local",
+        "before": 1458,
+        "after": 508,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 4515,
+      "debit": 1933
+    },
+    {
+      "i": 24,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1564
+      },
+      "ms": 3772,
+      "debit": 1564
+    },
+    {
+      "i": 19,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1933
+      },
+      "context": {
+        "mode": "local",
+        "before": 1458,
+        "after": 508,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 6817,
+      "debit": 1933
+    },
+    {
+      "i": 24,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Pearl",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 1,
+        "costMicros": 195
+      },
+      "ms": 5825,
+      "debit": 195
+    },
+    {
+      "i": 24,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Pearl",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 164,
+        "outputTokens": 1,
+        "costMicros": 43
+      },
+      "context": {
+        "mode": "local",
+        "before": 1449,
+        "after": 310,
+        "retainedTurns": 5,
+        "olderTurns": 24
+      },
+      "ms": 10599,
+      "debit": 43
+    },
+    {
+      "i": 24,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Pearl",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 164,
+        "outputTokens": 1,
+        "costMicros": 43
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 105,
+        "semanticMatches": 2,
+        "before": 1449,
+        "after": 310,
+        "retainedTurns": 5,
+        "olderTurns": 24
+      },
+      "ms": 2548,
+      "debit": 43
+    },
+    {
+      "i": 24,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Pearl",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 1,
+        "costMicros": 195
+      },
+      "context": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      },
+      "ms": 42281,
+      "debit": 195
+    },
+    {
+      "i": 19,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 273,
+        "outputTokens": 1,
+        "costMicros": 85
+      },
+      "context": {
+        "mode": "local",
+        "before": 1458,
+        "after": 508,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 40267,
+      "debit": 85
+    },
+    {
+      "i": 26,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "ZK-92",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 785,
+        "outputTokens": 4,
+        "costMicros": 203
+      },
+      "context": {
+        "mode": "full",
+        "reason": "exact_context"
+      },
+      "ms": 7926,
+      "debit": 203
+    },
+    {
+      "i": 19,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 318,
+        "outputTokens": 1,
+        "costMicros": 98
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 109,
+        "semanticMatches": 1,
+        "before": 1458,
+        "after": 597,
+        "retainedTurns": 10,
+        "olderTurns": 24
+      },
+      "ms": 7980,
+      "debit": 98
+    },
+    {
+      "i": 26,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "ZK-92",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 785,
+        "outputTokens": 4,
+        "costMicros": 203
+      },
+      "context": {
+        "mode": "full",
+        "reason": "exact_context",
+        "requested": "adaptive"
+      },
+      "ms": 6666,
+      "debit": 203
+    },
+    {
+      "i": 21,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "EAST",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 367,
+        "outputTokens": 1,
+        "costMicros": 113
+      },
+      "context": {
+        "mode": "local",
+        "before": 1457,
+        "after": 685,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 7490,
+      "debit": 113
+    },
+    {
+      "i": 26,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "ZK-92",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 785,
+        "outputTokens": 4,
+        "costMicros": 203
+      },
+      "ms": 7206,
+      "debit": 203
+    },
+    {
+      "i": 21,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "east",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 367,
+        "outputTokens": 1,
+        "costMicros": 113
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 101,
+        "semanticMatches": 3,
+        "before": 1457,
+        "after": 685,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 3351,
+      "debit": 113
+    },
+    {
+      "i": 26,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "timeout",
+        "costMicros": 1567
+      },
+      "context": {
+        "mode": "full",
+        "reason": "exact_context"
+      },
+      "ms": 45002,
+      "debit": 1567
+    },
+    {
+      "i": 21,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "timeout",
+        "costMicros": 1931
+      },
+      "context": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      },
+      "ms": 45003,
+      "debit": 1931
+    },
+    {
+      "i": 26,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "ZK-92",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 785,
+        "outputTokens": 4,
+        "costMicros": 203
+      },
+      "context": {
+        "mode": "full",
+        "reason": "exact_context"
+      },
+      "ms": 1611,
+      "debit": 203
+    },
+    {
+      "i": 21,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1931
+      },
+      "context": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      },
+      "ms": 10620,
+      "debit": 1931
+    },
+    {
+      "i": 28,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Priya",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 763,
+        "outputTokens": 2,
+        "costMicros": 194
+      },
+      "ms": 10767,
+      "debit": 194
+    },
+    {
+      "i": 28,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Priya",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 244,
+        "outputTokens": 2,
+        "costMicros": 64
+      },
+      "context": {
+        "mode": "local",
+        "before": 1449,
+        "after": 475,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 2122,
+      "debit": 64
+    },
+    {
+      "i": 28,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Priya",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 244,
+        "outputTokens": 2,
+        "costMicros": 64
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 110,
+        "semanticMatches": 1,
+        "before": 1449,
+        "after": 475,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 9517,
+      "debit": 64
+    },
+    {
+      "i": 28,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Priya",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 763,
+        "outputTokens": 2,
+        "costMicros": 194
+      },
+      "context": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      },
+      "ms": 1633,
+      "debit": 194
+    },
+    {
+      "i": 30,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Oslo",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 453,
+        "outputTokens": 2,
+        "costMicros": 117
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 103,
+        "semanticMatches": 2,
+        "before": 1446,
+        "after": 865,
+        "retainedTurns": 15,
+        "olderTurns": 24
+      },
+      "ms": 1121,
+      "debit": 117
+    },
+    {
+      "i": 30,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Echo",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 765,
+        "outputTokens": 1,
+        "costMicros": 193
+      },
+      "context": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "retrievalMs": 105,
+        "requested": "adaptive"
+      },
+      "ms": 3474,
+      "debit": 193
+    },
+    {
+      "i": 30,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Echo",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 765,
+        "outputTokens": 1,
+        "costMicros": 193
+      },
+      "ms": 973,
+      "debit": 193
+    },
+    {
+      "i": 30,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Oslo",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 453,
+        "outputTokens": 2,
+        "costMicros": 117
+      },
+      "context": {
+        "mode": "local",
+        "before": 1446,
+        "after": 865,
+        "retainedTurns": 15,
+        "olderTurns": 24
+      },
+      "ms": 2392,
+      "debit": 117
+    },
+    {
+      "i": 21,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "EAST",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 778,
+        "outputTokens": 1,
+        "costMicros": 236
+      },
+      "context": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      },
+      "ms": 6924,
+      "debit": 236
+    },
+    {
+      "i": 32,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Wednesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 772,
+        "outputTokens": 1,
+        "costMicros": 195
+      },
+      "ms": 5625,
+      "debit": 195
+    },
+    {
+      "i": 21,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1931
+      },
+      "ms": 3291,
+      "debit": 1931
+    },
+    {
+      "i": 32,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Wednesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 331,
+        "outputTokens": 1,
+        "costMicros": 85
+      },
+      "context": {
+        "mode": "local",
+        "before": 1450,
+        "after": 616,
+        "retainedTurns": 11,
+        "olderTurns": 24
+      },
+      "ms": 5109,
+      "debit": 85
+    },
+    {
+      "i": 32,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Wednesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 541,
+        "outputTokens": 1,
+        "costMicros": 137
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 107,
+        "semanticMatches": 6,
+        "before": 1450,
+        "after": 1006,
+        "retainedTurns": 17,
+        "olderTurns": 24
+      },
+      "ms": 854,
+      "debit": 137
+    },
+    {
+      "i": 32,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Wednesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 541,
+        "outputTokens": 1,
+        "costMicros": 137
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 106,
+        "semanticMatches": 6,
+        "before": 1450,
+        "after": 1006,
+        "retainedTurns": 17,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 1188,
+      "debit": 137
+    },
+    {
+      "i": 34,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "timeout",
+        "costMicros": 1563
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 106,
+        "semanticMatches": 2,
+        "before": 1447,
+        "after": 806,
+        "retainedTurns": 14,
+        "olderTurns": 24
+      },
+      "ms": 45004,
+      "debit": 1563
+    },
+    {
+      "i": 21,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1931
+      },
+      "ms": 40916,
+      "debit": 1931
+    },
+    {
+      "i": 34,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1563
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 107,
+        "semanticMatches": 2,
+        "before": 1447,
+        "after": 806,
+        "retainedTurns": 14,
+        "olderTurns": 24
+      },
+      "ms": 4781,
+      "debit": 1563
+    },
+    {
+      "i": 21,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "east",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 778,
+        "outputTokens": 1,
+        "costMicros": 236
+      },
+      "ms": 4883,
+      "debit": 236
+    },
+    {
+      "i": 23,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Lina",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 768,
+        "outputTokens": 2,
+        "costMicros": 236
+      },
+      "context": {
+        "mode": "full",
+        "reason": "history_risk",
+        "requested": "adaptive"
+      },
+      "ms": 3709,
+      "debit": 236
+    },
+    {
+      "i": 23,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Mira",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 768,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "ms": 3794,
+      "debit": 233
+    },
+    {
+      "i": 23,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Lina",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 456,
+        "outputTokens": 2,
+        "costMicros": 142
+      },
+      "context": {
+        "mode": "local",
+        "before": 1441,
+        "after": 866,
+        "retainedTurns": 15,
+        "olderTurns": 24
+      },
+      "ms": 9621,
+      "debit": 142
+    },
+    {
+      "i": 34,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1563
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 108,
+        "semanticMatches": 2,
+        "before": 1447,
+        "after": 806,
+        "retainedTurns": 14,
+        "olderTurns": 24
+      },
+      "ms": 11529,
+      "debit": 1563
+    },
+    {
+      "i": 23,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Lina",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 456,
+        "outputTokens": 2,
+        "costMicros": 142
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 104,
+        "semanticMatches": 1,
+        "before": 1441,
+        "after": 866,
+        "retainedTurns": 15,
+        "olderTurns": 24
+      },
+      "ms": 9483,
+      "debit": 142
+    },
+    {
+      "i": 25,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "No",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 367,
+        "outputTokens": 1,
+        "costMicros": 113
+      },
+      "context": {
+        "mode": "local",
+        "before": 1458,
+        "after": 694,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 1049,
+      "debit": 113
+    },
+    {
+      "i": 25,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "NO",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 367,
+        "outputTokens": 1,
+        "costMicros": 113
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 109,
+        "semanticMatches": 2,
+        "before": 1458,
+        "after": 694,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 1324,
+      "debit": 113
+    },
+    {
+      "i": 25,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 367,
+        "outputTokens": 1,
+        "costMicros": 113
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 107,
+        "semanticMatches": 2,
+        "before": 1458,
+        "after": 694,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 3478,
+      "debit": 113
+    },
+    {
+      "i": 25,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "No",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 777,
+        "outputTokens": 1,
+        "costMicros": 236
+      },
+      "ms": 1325,
+      "debit": 236
+    },
+    {
+      "i": 27,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "context": {
+        "mode": "full",
+        "reason": "explicit_constraint",
+        "requested": "adaptive"
+      },
+      "ms": 1024,
+      "debit": 233
+    },
+    {
+      "i": 27,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Truck",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "ms": 1414,
+      "debit": 233
+    },
+    {
+      "i": 27,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1935
+      },
+      "context": {
+        "mode": "full",
+        "reason": "explicit_constraint"
+      },
+      "ms": 15251,
+      "debit": 1935
+    },
+    {
+      "i": 34,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Silver",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 434,
+        "outputTokens": 1,
+        "costMicros": 110
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 107,
+        "semanticMatches": 2,
+        "before": 1447,
+        "after": 806,
+        "retainedTurns": 14,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 43700,
+      "debit": 110
+    },
+    {
+      "i": 27,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Truck",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "context": {
+        "mode": "full",
+        "reason": "explicit_constraint"
+      },
+      "ms": 39446,
+      "debit": 233
+    },
+    {
+      "i": 34,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Silver",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 1,
+        "costMicros": 195
+      },
+      "ms": 11792,
+      "debit": 195
+    },
+    {
+      "i": 27,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Truck",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "context": {
+        "mode": "full",
+        "reason": "explicit_constraint"
+      },
+      "ms": 6373,
+      "debit": 233
+    },
+    {
+      "i": 34,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Silver",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 434,
+        "outputTokens": 1,
+        "costMicros": 110
+      },
+      "context": {
+        "mode": "local",
+        "before": 1447,
+        "after": 806,
+        "retainedTurns": 14,
+        "olderTurns": 24
+      },
+      "ms": 4190,
+      "debit": 110
+    },
+    {
+      "i": 29,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Lin",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 761,
+        "outputTokens": 1,
+        "costMicros": 231
+      },
+      "context": {
+        "mode": "full",
+        "reason": "explicit_constraint"
+      },
+      "ms": 5085,
+      "debit": 231
+    },
+    {
+      "i": 36,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Asha",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 787,
+        "outputTokens": 2,
+        "costMicros": 200
+      },
+      "ms": 10466,
+      "debit": 200
+    },
+    {
+      "i": 29,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Lin",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 761,
+        "outputTokens": 1,
+        "costMicros": 231
+      },
+      "context": {
+        "mode": "full",
+        "reason": "explicit_constraint"
+      },
+      "ms": 8820,
+      "debit": 231
+    },
+    {
+      "i": 36,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Asha",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 265,
+        "outputTokens": 2,
+        "costMicros": 70
+      },
+      "context": {
+        "mode": "local",
+        "before": 1448,
+        "after": 469,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 2322,
+      "debit": 70
+    },
+    {
+      "i": 29,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Lin",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 761,
+        "outputTokens": 1,
+        "costMicros": 231
+      },
+      "context": {
+        "mode": "full",
+        "reason": "explicit_constraint",
+        "requested": "adaptive"
+      },
+      "ms": 4841,
+      "debit": 231
+    },
+    {
+      "i": 36,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1563
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 103,
+        "semanticMatches": 2,
+        "before": 1448,
+        "after": 469,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 5113,
+      "debit": 1563
+    },
+    {
+      "i": 29,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Lin",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 761,
+        "outputTokens": 1,
+        "costMicros": 231
+      },
+      "ms": 8340,
+      "debit": 231
+    },
+    {
+      "i": 31,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 360,
+        "outputTokens": 1,
+        "costMicros": 111
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 101,
+        "semanticMatches": 3,
+        "before": 1440,
+        "after": 675,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 1028,
+      "debit": 111
+    },
+    {
+      "i": 31,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 771,
+        "outputTokens": 1,
+        "costMicros": 234
+      },
+      "ms": 4048,
+      "debit": 234
+    },
+    {
+      "i": 36,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Asha",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 265,
+        "outputTokens": 2,
+        "costMicros": 70
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 104,
+        "semanticMatches": 2,
+        "before": 1448,
+        "after": 469,
+        "retainedTurns": 8,
+        "olderTurns": 24
+      },
+      "ms": 6692,
+      "debit": 70
+    },
+    {
+      "i": 31,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 201,
+        "outputTokens": 1,
+        "costMicros": 63
+      },
+      "context": {
+        "mode": "local",
+        "before": 1440,
+        "after": 370,
+        "retainedTurns": 6,
+        "olderTurns": 24
+      },
+      "ms": 10173,
+      "debit": 63
+    },
+    {
+      "i": 36,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Asha",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 787,
+        "outputTokens": 2,
+        "costMicros": 200
+      },
+      "context": {
+        "mode": "full",
+        "reason": "competing_matches",
+        "requested": "adaptive"
+      },
+      "ms": 6822,
+      "debit": 200
+    },
+    {
+      "i": 31,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 360,
+        "outputTokens": 1,
+        "costMicros": 111
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 104,
+        "semanticMatches": 3,
+        "before": 1440,
+        "after": 675,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 2626,
+      "debit": 111
+    },
+    {
+      "i": 38,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Wednesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 367,
+        "outputTokens": 1,
+        "costMicros": 94
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 106,
+        "semanticMatches": 2,
+        "before": 1454,
+        "after": 685,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 1875,
+      "debit": 94
+    },
+    {
+      "i": 33,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Ruby",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "context": {
+        "mode": "full",
+        "reason": "low_reduction"
+      },
+      "ms": 2884,
+      "debit": 233
+    },
+    {
+      "i": 38,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "timeout",
+        "costMicros": 1569
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 104,
+        "semanticMatches": 2,
+        "before": 1454,
+        "after": 685,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 45004,
+      "debit": 1569
+    },
+    {
+      "i": 33,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "timeout",
+        "costMicros": 1920
+      },
+      "context": {
+        "mode": "full",
+        "reason": "low_reduction"
+      },
+      "ms": 45003,
+      "debit": 1920
+    },
+    {
+      "i": 38,
+      "mode": "adaptive",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Wednesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 367,
+        "outputTokens": 1,
+        "costMicros": 94
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 106,
+        "semanticMatches": 2,
+        "before": 1454,
+        "after": 685,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 5903,
+      "debit": 94
+    },
+    {
+      "i": 33,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Fox",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "context": {
+        "mode": "full",
+        "reason": "low_reduction"
+      },
+      "ms": 13113,
+      "debit": 233
+    },
+    {
+      "i": 38,
+      "mode": "full",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Wednesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 779,
+        "outputTokens": 1,
+        "costMicros": 197
+      },
+      "ms": 14617,
+      "debit": 197
+    },
+    {
+      "i": 33,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Fox",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "context": {
+        "mode": "full",
+        "reason": "competing_matches",
+        "requested": "adaptive"
+      },
+      "ms": 10302,
+      "debit": 233
+    },
+    {
+      "i": 38,
+      "mode": "local",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Wednesday",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 367,
+        "outputTokens": 1,
+        "costMicros": 94
+      },
+      "context": {
+        "mode": "local",
+        "before": 1454,
+        "after": 685,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 9338,
+      "debit": 94
+    },
+    {
+      "i": 33,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "Ruby",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 766,
+        "outputTokens": 1,
+        "costMicros": 233
+      },
+      "ms": 10264,
+      "debit": 233
+    },
+    {
+      "i": 35,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Weston",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 369,
+        "outputTokens": 2,
+        "costMicros": 116
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 105,
+        "semanticMatches": 1,
+        "before": 1463,
+        "after": 692,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 5093,
+      "debit": 116
+    },
+    {
+      "i": 35,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": false,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 785,
+        "outputTokens": 1,
+        "costMicros": 238
+      },
+      "ms": 2309,
+      "debit": 238
+    },
+    {
+      "i": 35,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Weston",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 369,
+        "outputTokens": 2,
+        "costMicros": 116
+      },
+      "context": {
+        "mode": "local",
+        "before": 1463,
+        "after": 692,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 9490,
+      "debit": 116
+    },
+    {
+      "i": 35,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Weston",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 369,
+        "outputTokens": 2,
+        "costMicros": 116
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 104,
+        "semanticMatches": 1,
+        "before": 1463,
+        "after": 692,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 5178,
+      "debit": 116
+    },
+    {
+      "i": 37,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 366,
+        "outputTokens": 1,
+        "costMicros": 113
+      },
+      "context": {
+        "mode": "local",
+        "before": 1452,
+        "after": 682,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 10221,
+      "debit": 113
+    },
+    {
+      "i": 37,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 366,
+        "outputTokens": 1,
+        "costMicros": 113
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 107,
+        "semanticMatches": 4,
+        "before": 1452,
+        "after": 682,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 5708,
+      "debit": 113
+    },
+    {
+      "i": 37,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 366,
+        "outputTokens": 1,
+        "costMicros": 113
+      },
+      "context": {
+        "mode": "semantic",
+        "reason": "semantic_match",
+        "retrievalMs": 107,
+        "semanticMatches": 4,
+        "before": 1452,
+        "after": 682,
+        "retainedTurns": 12,
+        "olderTurns": 24,
+        "requested": "adaptive"
+      },
+      "ms": 8099,
+      "debit": 113
+    },
+    {
+      "i": 37,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 784,
+        "outputTokens": 1,
+        "costMicros": 238
+      },
+      "ms": 1077,
+      "debit": 238
+    },
+    {
+      "i": 39,
+      "mode": "adaptive",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 784,
+        "outputTokens": 1,
+        "costMicros": 238
+      },
+      "context": {
+        "mode": "full",
+        "reason": "semantic_uncertain",
+        "retrievalMs": 106,
+        "requested": "adaptive"
+      },
+      "ms": 1801,
+      "debit": 238
+    },
+    {
+      "i": 39,
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 784,
+        "outputTokens": 1,
+        "costMicros": 238
+      },
+      "ms": 3132,
+      "debit": 238
+    },
+    {
+      "i": 39,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 503,
+      "passed": false,
+      "answer": "",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "http_503",
+        "costMicros": 1935
+      },
+      "context": {
+        "mode": "local",
+        "before": 1460,
+        "after": 730,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 4052,
+      "debit": 1935
+    },
+    {
+      "i": 39,
+      "mode": "local",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 388,
+        "outputTokens": 1,
+        "costMicros": 119
+      },
+      "context": {
+        "mode": "local",
+        "before": 1460,
+        "after": 730,
+        "retainedTurns": 12,
+        "olderTurns": 24
+      },
+      "ms": 6669,
+      "debit": 119
+    },
+    {
+      "i": 39,
+      "mode": "semantic",
+      "model": "gemini-3.5-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "UNKNOWN",
+      "attempt": {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "success",
+        "inputTokens": 464,
+        "outputTokens": 1,
+        "costMicros": 142
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 104,
+        "semanticMatches": 2,
+        "before": 1460,
+        "after": 877,
+        "retainedTurns": 15,
+        "olderTurns": 24
+      },
+      "ms": 6528,
+      "debit": 142
+    },
+    {
+      "i": 34,
+      "mode": "semantic",
+      "model": "gemini-3.1-flash-lite",
+      "status": 200,
+      "passed": true,
+      "answer": "Silver",
+      "attempt": {
+        "model": "gemini-3.1-flash-lite",
+        "outcome": "success",
+        "inputTokens": 434,
+        "outputTokens": 1,
+        "costMicros": 110
+      },
+      "context": {
+        "mode": "semantic",
+        "retrievalMs": 78,
+        "semanticMatches": 2,
+        "before": 1447,
+        "after": 806,
+        "retainedTurns": 14,
+        "olderTurns": 24
+      },
+      "ms": 1047,
+      "debit": 110
+    }
+  ],
+  "budget": {
+    "limitMicros": 928688,
+    "spentMicros": 110,
+    "reservedMicros": 0,
+    "remainingMicros": 928578,
+    "attempts": 1,
+    "unknownUsage": 0,
+    "overruns": 0,
+    "previous": 71312
+  }
+}
