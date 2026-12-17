@@ -4,31 +4,32 @@
 [![Release](https://img.shields.io/github/v/release/vaibhav-space/SmartRoute)](https://github.com/vaibhav-space/SmartRoute/releases)
 [![MIT](https://img.shields.io/badge/license-MIT-185443)](LICENSE)
 
-**An OpenAI-compatible gateway for applications that can check a model's work.** Start with the lowest estimated cost, validate the answer in your own code, and try a second eligible model if needed. Inspect every attempt through one request receipt.
+**Pick the model. Check its work.** SmartRoute is an open-source, OpenAI-compatible LLM gateway. It can choose a model for each task, check the answer against your application’s rules, and retry within budget. Every attempt appears in one receipt.
 
-[Explore the interactive gateway](https://vaibhav-space.github.io/SmartRoute/) · [Download the latest release demo](https://github.com/vaibhav-space/SmartRoute/releases/latest/download/SmartRoute.html) · [Watch the SQL walkthrough](showcase/smartroute.mp4) · [Gateway guide](GATEWAY.md) · [TypeScript API](LIBRARY.md)
+[Interactive walkthrough](https://vaibhav-space.github.io/SmartRoute/) · [Quickstart](#quickstart) · [Inspect 40 requests](https://vaibhav-space.github.io/SmartRoute/#results) · [Gateway guide](GATEWAY.md) · [TypeScript API](LIBRARY.md)
 
-[![Explore the SmartRoute gateway and replay verified requests](assets/home.png)](https://vaibhav-space.github.io/SmartRoute/)
+[![SmartRoute’s glass gateway. Open the interactive walkthrough to follow a request through routing, verification and delivery.](assets/home.png)](https://vaibhav-space.github.io/SmartRoute/)
 
-[Live routing and load tests](experiments/launch/README.md) · [Context retrieval evaluation](experiments/semantic/README.md#linked-evidence-results)
+## Which order did the customer mean?
 
-In a checked run on 40 synthetic support requests with two real Gemini models, SmartRoute delivered 28 verified answers on the first call and recovered four through fallback. It withheld eight. The application supplied an exact answer key. Run `npm run launch:report` from a checkout to inspect the separate first-choice comparison and costs without a provider key.
+> It was either QR-780 or Zm-410. Which one should I track? Ask me for the ID.
 
-## Follow a real request
+An order ID can be valid and still be the wrong one. For this support test, the application required the model to ask for clarification and leave the ID empty.
 
-Open the [request replay](https://vaibhav-space.github.io/SmartRoute/#demo) or run **SmartRoute.html** locally. The three tabs show [one recorded run](reports/live.json) with two Gemini Flash-Lite models. No hosting, browser API key or account required.
+| Decision | What happened |
+| --- | --- |
+| Route | SmartRoute chose Gemini 3.1 Flash-Lite. The same routing policy sent a refund eligibility question straight to 3.5 Flash-Lite. |
+| Check | The first answer failed the application’s exact JSON check. SmartRoute held it back. |
+| Retry | The budget allowed a second attempt. Gemini 3.5 Flash-Lite passed the same check. |
+| Return | The application received `{"action":"clarify","value":""}`. The two attempts took 2.60 seconds and cost an estimated $0.000118 in total. |
 
-| Request | First attempt · 3.1 | Second attempt · 3.5 | Application received |
-|---|---|---|---|
-| Refund eligibility | Provider HTTP 503 | Passed | Ask for clarification |
-| Order lookup | Passed | Skipped | AB-100 |
-| Discount calculation | Wrong result | Wrong result | HTTP 503, no verified answer |
+[Inspect the recorded attempts](reports/launch/pool.json) (entry `i: 2`) · [Read the test cases](experiments/launch/cases.mjs) · [See what happens when both models fail](https://vaibhav-space.github.io/SmartRoute/#demo)
 
-The refund request took 13.66 seconds. The gateway accounted for 627 microdollars across all five attempts, including a 429-microdollar reservation for the provider error with missing usage. These are estimates. The [demo checker](examples/live.mjs) knows the expected JSON for each fixed task. Your application supplies its own independent check.
+**Your application defines correctness.** Use an independent check such as an order lookup, policy rule, or test suite. Without one, a plausible but incorrect answer can pass through. [Write an answer check](GATEWAY.md#validate-answers-before-returning-them)
 
-## Run it
+## Quickstart
 
-Use Node 22.13+ for the full demo. The core library and gateway support Node 20.19+ with zero runtime npm dependencies.
+Run two gateways, a shared SQLite coordinator and an MCP client with Node.js 22.13+. The demo replays 30 recorded Gemini answers offline after installation. No provider key required.
 
 ```sh
 git clone https://github.com/vaibhav-space/SmartRoute.git
@@ -37,19 +38,49 @@ npm ci
 npm run fleet
 ```
 
-The offline replay sends 30 recorded answers through two gateways and the official MCP client. See how shared outcome history changes the math route in active mode while shadow mode keeps the original choice. [How the experiment works](FLEET.md)
+Watch the second gateway use checks from the first. In **shadow mode**, it keeps Gemini 3.5 first and suggests 3.1. In **active mode**, it sends the math task to 3.1 first. Gemini 3.1 passed one of three math checks and 3.5 passed none. That small sample illustrates the switch. Both still need verification. [Explore the two-gateway demo](FLEET.md)
 
-For a fresh run, set GEMINI_API_KEY in your shell and run `npm run live`. This sends three fixed prompts with up to six paid attempts under a $0.006 estimated allocation. Open **run.local.json** in the downloaded demo to inspect your results. Provider availability, latency and answers vary.
+## What changes a routing decision?
+
+| Question | How SmartRoute handles it |
+| --- | --- |
+| Should a harder task go straight to a stronger model? | [Adaptive routing](GATEWAY.md#choose-a-model-before-the-first-request) considers task difficulty and your model ranking. With retry estimates configured, it can account for the cost of resending the conversation. |
+| How much chat history should travel with the request? | [Context selection](GATEWAY.md#control-history-when-switching-models) can follow related facts across messages, retrieve by meaning locally, or keep the full conversation when evidence is uncertain. |
+| Can another gateway use the same budget? | A [shared ledger](FLEET.md#share-a-budget) reserves funds before dispatch. The coordinator also lets gateways share [verified outcomes](FLEET.md#learn-from-application-checks) without storing prompts in the ledger. |
+| Why did a request fail or cost more than expected? | [Request receipts](GATEWAY.md#inspect-a-failure-or-an-unexpected-bill) show the route, attempts, check results and estimated spend. [MCP tools](FLEET.md#connect-an-mcp-client) expose previews, budgets and receipts to agents. |
+
+Adaptive routing and outcome learning are opt-in. By default the gateway keeps your configured model order and sends the full conversation. A rejected answer never becomes part of the next prompt.
+
+## What the tests showed
+
+**32 verified answers, 8 withheld.** On 40 synthetic support requests sent to two Gemini models, 28 passed on the first attempt and four more passed after fallback. Seven failed the application checks and one hit a provider outage. Six of the eight withheld requests involved math. [Inspect every request](https://vaibhav-space.github.io/SmartRoute/#results)
+
+Three separate experiments isolate the tradeoffs.
+
+| Experiment | Result | Limitation |
+| --- | --- | --- |
+| [First model choice](experiments/launch/README.md#first-choice-routing) | Adaptive routing got 27/40 correct on the first attempt. Each fixed model got 25/40. | The difference was inconclusive. Rules drove these choices. The test does not establish a gain from learning. |
+| [Long conversations](experiments/semantic/README.md#linked-evidence-results) | Selecting evidence used 12,718 input tokens versus 23,067 with full history. Scores were 31/40 and 29/40 respectively. | Both approaches missed three of ten questions with missing information. |
+| [SQL verification](SQL_REPLAY.md) | The verified cascade got 16/18 correct at 39% lower estimated cost than always using 3.5, which got 15/18. | Always using 3.1 was cheaper. The cascade was slower and accepted one wrong answer. |
+
+Results are specific to these workloads. Costs use configured prices and can include reservations when usage is unknown. Provider invoices may differ.
+
+```sh
+npm run launch:report  # Recompute the paired first-choice comparison
+npm run sql            # Replay the SQL evaluation with Python 3.11+
+```
+
+For fresh provider calls, set `GEMINI_API_KEY` in your shell and run `npm run live`. This separate three-request demo can make up to six paid attempts under a $0.006 estimated allocation. Import `run.local.json` under **Run totals and local import** in the [interactive demo](https://vaibhav-space.github.io/SmartRoute/#demo).
 
 ## Connect an application
 
-Start an existing local OpenAI-compatible model server first. This example uses the Ollama endpoint on port 11434.
+With Ollama running and a model installed, start the gateway and discover local models.
 
 ```sh
 node bin/smartroute.mjs serve --discover http://127.0.0.1:11434/v1
 ```
 
-Preview a decision from another terminal without running inference.
+Preview a route from a second terminal without running inference.
 
 ```sh
 curl -s http://127.0.0.1:8787/v1/route \
@@ -57,44 +88,27 @@ curl -s http://127.0.0.1:8787/v1/route \
   -d '{"model":"auto","messages":[{"role":"user","content":"Review this diff."}]}'
 ```
 
-For inference, set your OpenAI client's base URL to `http://127.0.0.1:8787/v1`. Use `auto`, `eco`, `local` or an explicit target ID. Review discovered capabilities and prices before enabling budgets. Discovery defaults prices to zero.
+For inference, point your OpenAI client at `http://127.0.0.1:8787/v1`. Choose `auto`, `eco`, `local` or an explicit model ID. Discovery defaults prices to zero. Set prices and check capabilities before enforcing budgets.
 
-[JavaScript](examples/chat.mjs) · [Python](examples/chat.py) · [Provider configuration](examples/providers.json) · [Custom answer checks](GATEWAY.md) · [MCP tools](FLEET.md#connect-an-mcp-client)
+[JavaScript example](examples/chat.mjs) · [Python example](examples/chat.py) · [Provider configuration](examples/providers.json) · [Model discovery](FLEET.md#connect-your-models)
 
-## When does verification pay off?
+## Operating limits
 
-We replayed 36 recorded Gemini responses to 18 SQL questions about this repository. The cascade checked query results against a Python reference and counted rejected attempts in spend.
+- **Streaming** — Application checks require buffered answers. Fallback stops once output is committed.
+- **Shared budgets** — The SQLite coordinator is a single point of failure. An outage blocks new paid work. A hard crash can leave funds reserved. Receipts stay on the originating gateway.
+- **Load** — In a [duplicate-request test](experiments/launch/README.md#concurrency-and-installation), 200 concurrent requests across four tenants shared four Gemini calls. The largest live batch of independent calls was five. See [concurrency limits and graceful shutdown](GATEWAY.md#deployment-checks-and-shutdown).
+- **Privacy** — Keep provider keys server-side. A local endpoint may forward prompts to an external service.
 
-| Strategy | Correct | Wrong | Withheld | Estimated total | Median provider time |
-|---|---:|---:|---:|---:|---:|
-| Always 3.1 Flash-Lite | 15 | 3 | 0 | $0.001817 | 2.04 s |
-| Always 3.5 Flash-Lite | 15 | 3 | 0 | $0.003683 | 1.69 s |
-| Verified cascade | 16 | 1 | 1 | $0.002251 | 2.29 s |
+## Development
 
-The cascade cost 39% less than always using 3.5 on this small workload. Always using 3.1 was cheaper and both individual models had lower median latency. [Question 14](SQL_REPLAY.md#three-decisions-worth-inspecting) shows a false acceptance when two incorrect queries produced empty results. This sample cannot establish general savings.
-
-Reproduce with `npm run sql` (Python 3.11+) and open [reports/sql.html](reports/sql.html) locally. For a separate routing experiment, see the [paired evaluation](reports/paired.md), [dataset](fixtures/gemini.jsonl) and [methodology](EVALUATION.md).
-
-## Operating boundaries
-
-| Concern | Behavior |
-|---|---|
-| Overload and restarts | Configurable concurrency, 503 with Retry-After, health and readiness probes, graceful shutdown. [Operational guide](GATEWAY.md#deployment-checks-and-shutdown) |
-| Shared spend | A single SQLite coordinator reserves funds across replicas. Outages block new paid work. A hard crash can leave funds held. No automatic failover. [Deployment](FLEET.md#share-a-budget) |
-| Outcome learning | Only authenticated, completed receipts qualify. Shadow mode previews changes. Scores depend on representative feedback. [Scoring](FLEET.md#learn-from-application-checks) |
-| Streaming | Fallback stops once output is committed. Application checks require buffered answers. Receipts stay on the originating gateway. |
-| Privacy | Keep provider keys server-side. Loopback endpoints may relay requests externally. Review provider settings before sending sensitive data. |
-
-## Verify the build
+The core library and gateway support Node.js 20.19+ with zero runtime npm dependencies. Use Node.js 22.13+ for the full demo.
 
 ```sh
-npm run check       # type checks, unit tests, build and HTTP integration
-npm run test:home   # offline Chrome interactions at four viewport widths
-node tests/package.mjs  # install a packed archive offline and test imports and CLI
+npm run check          # Type checks, tests, build and HTTP integration
+npm run test:home      # Homepage interactions in Chrome
+node tests/package.mjs # Install and test a packed archive offline
 ```
 
-[Gateway implementation](lab/gateway.mjs) · [Concurrency and restart tests](tests/cluster.mjs) · [Core router](src/portfolio.ts) · [Release files](https://github.com/vaibhav-space/SmartRoute/releases)
+[Core router](src/portfolio.ts) · [Gateway](lab/gateway.mjs) · [Concurrency tests](tests/cluster.mjs) · [Evaluation methodology](EVALUATION.md) · [Releases](https://github.com/vaibhav-space/SmartRoute/releases)
 
-## License and scope
-
-SmartRoute is maintained by [Vaibhav](https://github.com/vaibhav-space/SmartRoute) under the [MIT License](LICENSE). It includes a local classifier, token estimator, portfolio design, model catalog, eligibility diagnostics, a multi-provider gateway, application checks, evaluation tools, shared budgets and outcome-based routing.
+Maintained by [Vaibhav](https://github.com/vaibhav-space). Licensed under [MIT](LICENSE).
