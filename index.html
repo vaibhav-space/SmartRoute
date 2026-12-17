@@ -94,6 +94,9 @@
         width: min(86%, 1250px);
         margin: auto;
       }
+      .skip:not(:focus) {
+        clip-path: inset(50%);
+      }
       .skip {
         position: fixed;
         top: -200px;
@@ -119,8 +122,7 @@
       .platforms span,
       .heroActions,
       .sceneControls,
-      .inline,
-      .feature button {
+      .inline {
         display: flex;
         align-items: center;
       }
@@ -157,7 +159,6 @@
       }
       .links a:hover,
       .inline:hover,
-      .feature button:hover,
       summary:hover,
       .actions button:hover {
         color: var(--hot);
@@ -311,10 +312,7 @@
         width: 16px;
         height: 16px;
       }
-      #pause[aria-pressed="true"] .pauseIcon,
-      #pause[aria-pressed="false"] .playIcon {
-        display: none;
-      }
+
       .band {
         border-block: 1px solid var(--rule);
         background: #f9fbfe;
@@ -383,46 +381,6 @@
       }
       .rule {
         border-top: 1px solid var(--rule);
-      }
-      .feature {
-        border-bottom: 1px solid var(--rule);
-      }
-      .feature button {
-        font-size: clamp(19px, 1.7vw, 25px);
-        letter-spacing: -0.025em;
-        font-weight: 625;
-        justify-content: space-between;
-        width: 100%;
-        padding: 20px 0;
-        text-align: left;
-      }
-      .feature button:after {
-        content: "";
-        height: 10px;
-        width: 10px;
-        border-right: 2px solid;
-        border-bottom: 2px solid;
-        transform: rotate(45deg);
-        margin-right: 8px;
-      }
-      .feature button[aria-expanded="true"] {
-        color: var(--hot);
-      }
-      .feature button[aria-expanded="true"]:after {
-        transform: rotate(225deg);
-      }
-      .feature p {
-        margin: 0 0 26px;
-        max-width: 54ch;
-      }
-      #features {
-        align-items: start;
-      }
-      #features h2 {
-        margin-top: 12px;
-      }
-      #features .inline {
-        margin-top: 6px;
       }
       #demo {
         overflow-wrap: anywhere;
@@ -614,41 +572,6 @@
       }
       #results {
         border-top: 1px solid var(--rule);
-      }
-      .chart {
-        display: flex;
-        gap: 4px;
-        margin: 24px 0 18px;
-      }
-      .chart i {
-        height: 42px;
-        border-radius: 3px;
-        background: var(--hot);
-      }
-      .chart i:nth-child(2) {
-        background: #8ab5ff;
-      }
-      .chart i:last-child {
-        background: #8e9cb4;
-      }
-      .legend {
-        display: grid;
-        grid-template-columns: max-content 1fr;
-        gap: 10px 20px;
-      }
-      .legend dt {
-        color: var(--dim);
-      }
-      .legend dd {
-        margin: 0;
-        font-weight: 720;
-        color: var(--ink);
-        grid-column: 1;
-        grid-row: var(--r);
-      }
-      .legend dt {
-        grid-column: 2;
-        grid-row: var(--r);
       }
       .fine {
         font-size: 14px;
@@ -1053,9 +976,6 @@
           font-size: 13px;
         }
       }
-      body:has(#pause[aria-pressed="true"]) .wire:after {
-        animation-play-state: paused;
-      }
 
       #journey.enabled header {
         position: sticky;
@@ -1063,7 +983,7 @@
         background-color: white;
       }
       #journey.enabled .distance {
-        height: 245svh;
+        height: 315svh;
       }
       #journey.enabled .hero {
         min-height: min(92svh, 940px);
@@ -1242,6 +1162,290 @@
           height: 36px;
         }
       }
+      .storyMeta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+      }
+      .storyMeta small {
+        font: 700 14px Manrope;
+        color: var(--signal);
+      }
+      .storyMeta .inline {
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .chapter h2 {
+        letter-spacing: -0.04em;
+        font-size: clamp(34px, 3.86vw, 66px);
+      }
+      #caseFile {
+        margin: auto;
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        padding: 24px;
+        width: min(94vw, 620px);
+        color: var(--ink);
+      }
+      #caseFile form {
+        float: right;
+      }
+      #caseFile h2 {
+        font-size: 26px;
+      }
+      #caseFile pre {
+        background: var(--surface);
+        padding: 16px;
+        margin: 16px 0;
+      }
+      #caseFile::backdrop {
+        background: #0c152880;
+      }
+      #policy {
+        width: fit-content;
+      }
+      #decision {
+        font-size: 16px;
+        min-height: 4em;
+      }
+      @media (max-width: 820px) {
+        .chapter h2 {
+          font-size: clamp(26px, 7vw, 45px);
+        }
+        .storyMeta {
+          gap: 6px 12px;
+        }
+      }
+
+      .learning .row,
+      .bars div,
+      .key {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      #features h3 {
+        font-size: 17px;
+        max-width: 19ch;
+      }
+      #policy {
+        border: 1px solid var(--rule);
+        border-radius: 11px;
+        padding: 3px;
+      }
+      #switchboard {
+        display: grid;
+        grid-template-columns: 23% 1fr 43%;
+        align-items: center;
+        height: 200px;
+        position: relative;
+        margin: 18px 0;
+        border-block: 1px solid var(--rule);
+      }
+      #switchboard svg {
+        position: absolute;
+        width: 34%;
+        height: 84%;
+        left: 20%;
+        top: 8%;
+        fill: none;
+        stroke: #d1daeb;
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      #switchboard b {
+        grid-row: 1/3;
+        font-size: clamp(12px, 1.15vw, 17px);
+      }
+      #switchboard div {
+        grid-column: 3;
+        padding: 10px 12px;
+        border-radius: 10px;
+      }
+      #switchboard small {
+        display: block;
+      }
+      #switchboard:not(.active) path:first-child,
+      #switchboard.active path:last-child {
+        stroke: var(--hot);
+        stroke-width: 4;
+      }
+      #switchboard:not(.active) div:first-of-type,
+      #switchboard.active div:last-of-type {
+        background: #edf4ff;
+        color: #1646c7;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #switchboard:not(.active) path:first-child,
+        #switchboard.active path:last-child {
+          animation: routeIn 0.45s ease-out;
+        }
+        @keyframes routeIn {
+          from {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+          }
+          to {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 0;
+          }
+        }
+      }
+      #features #decision {
+        margin: 12px 0 6px;
+        min-height: 3.3em;
+        color: var(--ink);
+      }
+      .tools {
+        margin-top: 20px;
+      }
+      .blocked .dot {
+        background: #b54216;
+      }
+      .viewer {
+        background: white;
+        box-shadow: 0 14px 42px #1a3d780a;
+      }
+      .viewer .bar,
+      .bottom {
+        background: #f7faff;
+      }
+      #demo .intro {
+        max-width: 70ch;
+      }
+      #matrix {
+        margin: 22px 0 16px;
+      }
+      .batch {
+        display: grid;
+        grid-template-columns: minmax(74px, 1.9fr) repeat(8, 1fr);
+        align-items: center;
+        gap: clamp(3px, 0.42vw, 8px);
+        margin: 6px 0;
+        font-size: 14px;
+      }
+      .batch button {
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        aspect-ratio: 1;
+        max-height: 48px;
+        min-height: 26px;
+        font-variant-numeric: tabular-nums;
+      }
+      .batch button:is(:hover, [aria-pressed="true"]) {
+        outline: 2px solid var(--ink);
+        outline-offset: 1px;
+      }
+      .passed,
+      .key span:first-child:before {
+        background: #e2ecff;
+        color: #1646bc;
+      }
+      .recovered,
+      .key span:nth-child(2):before {
+        background: #2154df;
+        color: white;
+      }
+      .withheld,
+      .key span:last-child:before {
+        background: #ffe6d8;
+        color: #91300f;
+      }
+      .key {
+        justify-content: flex-start;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .key span:before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 5px;
+      }
+      #detail {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid var(--rule);
+        font-size: 15px;
+        min-height: 11em;
+      }
+      #detail p {
+        margin: 8px 0;
+        font-size: 15px;
+      }
+      .contextTest {
+        background: #f6f9fe;
+      }
+      .bars div {
+        margin: 26px 0 10px;
+        font-size: 15px;
+      }
+      .bars i {
+        display: block;
+        height: 20px;
+        background: #b1c6ec;
+        border-radius: 4px;
+      }
+      .bars i:last-of-type {
+        width: 55.136%;
+        background: var(--hot);
+      }
+      #start .terminal {
+        background: #0e1b34;
+        color: white;
+        border: 0;
+      }
+      #start pre,
+      #start .copybar button {
+        color: #d6e7ff;
+      }
+      #start .copybar {
+        border-color: #314261;
+      }
+      #start .terminal p {
+        color: #bdcce5;
+      }
+      #start .terminal code {
+        color: white;
+      }
+      @media (max-width: 1000px) {
+        .batch {
+          font-size: 12px;
+          grid-template-columns: 66px repeat(8, 1fr);
+        }
+        .batch button {
+          font-size: 11px;
+        }
+        #switchboard small {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 520px) {
+        .key {
+          gap: 8px;
+          font-size: 11px;
+        }
+        .batch {
+          grid-template-columns: 58px repeat(8, 1fr);
+          gap: 3px;
+        }
+        #switchboard div {
+          padding: 10px 6px;
+        }
+        #switchboard strong {
+          font-size: 15px;
+        }
+        #features h3 {
+          max-width: none;
+        }
+      }
     </style>
     <!-- Manrope via Fontsource 5.3.2. Icons via Simple Icons 13.21.0, CC0.
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -1398,10 +1602,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="wrap hero">
           <div class="introBlock">
             <div>
-              <h1>Route smarter.<br />Verify answers<span>.</span></h1>
+              <h1>Pick the model.<br />Check its work<span>.</span></h1>
               <p>
-                SmartRoute is an open-source LLM gateway that selects a model, checks its answer against
-                your rules, and retries within budget.
+                SmartRoute is an open-source LLM gateway. It chooses a model for each task, checks the
+                answer against your rules and learns from verified results when you enable feedback.
               </p>
               <div class="heroActions">
                 <a href="#start" class="btn primary"
@@ -1416,83 +1620,77 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     aria-hidden="true"
                   >
                     <path d="M3 12H21M14 5l7 7-7 7" /></svg></a
-                ><a href="#demo" class="btn"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    stroke-width="1.9"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 4L20 12L6 20Z" />
-                  </svg>
-                  See it in action</a
-                >
+                ><a href="#demo" class="btn">Explore examples</a>
               </div>
-              <a href="#request" class="follow">Follow the request</a>
+              <a href="#request" class="follow">Scroll to follow the decision</a>
             </div>
             <div class="chapter" aria-hidden="true">
               <div class="timeline" aria-hidden="true">
                 <i class="done"></i><i></i><i></i><i></i><i></i>
               </div>
-              <small>SR-020 / 01 &nbsp; Request</small>
-              <h2>“Refund my latest<br />eligible order.”</h2>
+              <h2>Two tasks.<br />Two first choices.</h2>
               <p>
-                One order was final sale. The other arrived <strong>15 days ago</strong>, just outside
-                the 14-day return window. Can either be refunded?
+                In a Gemini test, SmartRoute sent a lookup to <strong>3.1 Flash-Lite</strong>. A refund
+                with eligibility rules went straight to <strong>3.5 Flash-Lite</strong>. Neither needed a
+                retry.
               </p>
-              <a class="inline" href="#demo">Skip to replay ↓</a>
+              <div class="storyMeta">
+                <small>Adaptive routing</small><a class="inline" href="#features">How routing learns</a>
+              </div>
             </div>
             <div class="chapter" aria-hidden="true">
               <div class="timeline" aria-hidden="true">
                 <i class="done"></i><i class="done"></i><i></i><i></i><i></i>
               </div>
-              <small>SR-020 / 02 &nbsp; Route</small>
-              <h2>Start with the<br />lower estimate.</h2>
+              <h2>Which order<br />did they mean?</h2>
               <p>
-                SmartRoute checks which models are available and fit the budget. For this request,
-                <strong>Gemini 3.1 Flash-Lite</strong> has the lowest estimated cost.
+                A customer mentions <strong>QR-780</strong> and <strong>Zm-410</strong>. SmartRoute picks
+                Gemini 3.1. The app has one rule for this case. Ask for the ID before tracking anything.
               </p>
-              <a class="inline" href="#demo">Skip to replay ↓</a>
+              <div class="storyMeta">
+                <small>Ambiguous request</small><a class="inline" href="#features">How routing learns</a>
+              </div>
             </div>
             <div class="chapter" aria-hidden="true">
               <div class="timeline" aria-hidden="true">
                 <i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i>
               </div>
-              <small>SR-020 / 03 &nbsp; Fallback</small>
-              <h2>The first model<br />is unavailable.</h2>
+              <h2>The first answer<br />fails the check.</h2>
               <p>
-                Gemini 3.1 returns <strong>HTTP 503</strong>. The budget covers another attempt, so
-                SmartRoute sends the request to <strong>Gemini 3.5 Flash-Lite</strong>.
+                The app expects <strong>clarify</strong> and an empty order ID. Gemini’s response fails
+                that exact check. SmartRoute blocks it before the app can act.
               </p>
-              <a class="inline" href="#demo">Skip to replay ↓</a>
+              <div class="storyMeta">
+                <small>Application check</small><a class="inline" href="#features">How routing learns</a>
+              </div>
             </div>
             <div class="chapter" aria-hidden="true">
               <div class="timeline" aria-hidden="true">
                 <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i></i>
               </div>
-              <small>SR-020 / 04 &nbsp; Verify</small>
-              <h2>Check the answer<br />against the rule.</h2>
+              <h2>Can we afford<br />another try?</h2>
               <p>
-                Gemini 3.5 replies <strong>clarify</strong>. Neither order qualifies. The application’s
-                verifier compares the action and order ID with its expected result. Both match.
+                The first call cost an estimated <strong>$0.000069</strong>. There’s room in the budget
+                for Gemini 3.5. Its answer passes the same check.
               </p>
-              <a class="inline" href="#demo">Skip to replay ↓</a>
+              <div class="storyMeta">
+                <small>Budgeted fallback</small><a class="inline" href="#features">How routing learns</a>
+              </div>
             </div>
             <div class="chapter" aria-hidden="true">
               <div class="timeline" aria-hidden="true">
                 <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i
                 ><i class="done"></i>
               </div>
-              <small>SR-020 / 05 &nbsp; Return</small>
-              <h2>One verified<br />answer.</h2>
+              <h2>Ask the customer.<br />Skip the guess.</h2>
               <p>
-                The app receives <strong>clarify</strong> with an empty order ID. No refund is issued.
-                The receipt records both attempts and the budget they used.
+                The app gets <strong>clarify</strong> with no order ID. One receipt shows both attempts,
+                the failed check and the total estimated cost of <strong>$0.000118</strong>.
               </p>
-              <a class="inline" href="#demo">Inspect the receipt ↓</a>
+              <div class="storyMeta">
+                <small>Verified result</small
+                ><button class="inline" id="inspectStory">Inspect both attempts</button>
+              </div>
             </div>
           </div>
           <figure
@@ -1523,37 +1721,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 >
                   <path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" />
                 </svg>
-              </button>
-              <button
-                type="button"
-                id="pause"
-                aria-pressed="false"
-                title="Pause animation"
-                aria-label="Pause animation"
-              >
-                <span class="playIcon"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    stroke-width="1.9"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 4L20 12L6 20Z" /></svg></span
-                ><span class="pauseIcon"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    stroke-width="1.9"
-                    aria-hidden="true"
-                  >
-                    <path d="M8 5V19M16 5V19" /></svg
-                ></span>
               </button>
             </div>
           </figure>
@@ -1628,64 +1795,81 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
     <main>
+      <dialog id="caseFile" aria-labelledby="caseTitle">
+        <form method="dialog"><button class="btn">Close</button></form>
+        <h2 id="caseTitle">Order clarification</h2>
+        <p>Recorded Gemini test · synthetic support request</p>
+        <pre>
+{
+  "i": 2,
+  "status": 200,
+  "answer": "{\"action\":\"clarify\",\"value\":\"\"}",
+  "ms": 2601,
+  "first": "gemini-3.1-flash-lite",
+  "attempts": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "check_rejected",
+      "inputTokens": 77,
+      "outputTokens": 33,
+      "costMicros": 69
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "success",
+      "inputTokens": 77,
+      "outputTokens": 10,
+      "costMicros": 49
+    }
+  ],
+  "spent": 118
+}</pre
+        >
+        <a
+          class="inline"
+          href="https://github.com/vaibhav-space/SmartRoute/blob/main/reports/launch/pool.json"
+          >View source data</a
+        >
+      </dialog>
       <section class="wrap split" id="features">
         <div>
-          <h2>Which model should answer?</h2>
+          <h2>Use past checks to pick the next model.</h2>
           <p>
-            A lookup and a refund calculation can land in the same chat. With adaptive routing enabled,
-            SmartRoute can send the harder question straight to the stronger model.
+            One gateway checks the answers. Another can use those results to choose a model for similar
+            tasks. Try switching modes in this recorded math example.
           </p>
-          <a class="inline" href="https://github.com/vaibhav-space/SmartRoute/blob/main/GATEWAY.md"
-            >Read the gateway guide
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              stroke-width="1.9"
-              aria-hidden="true"
-            >
-              <path d="M5 19L19 5M6 5H19V18" /></svg
-          ></a>
+          <a class="inline" href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md"
+            >How the two gateways share results</a
+          >
         </div>
-        <div>
-          <div class="feature">
-            <button aria-expanded="true" aria-controls="f1">Choose the first model</button>
-            <p id="f1">
-              Rank models by capability. SmartRoute filters for budget and availability, then considers
-              difficulty, past outcomes and the cost of a second call.
-            </p>
+        <div class="learning">
+          <div class="row">
+            <h3>First model for a discount calculation</h3>
+            <div class="tabs" id="policy" role="group" aria-label="Routing mode">
+              <button aria-pressed="true">Shadow</button><button aria-pressed="false">Active</button>
+            </div>
           </div>
-          <div class="feature">
-            <button aria-expanded="false" aria-controls="f2">Keep the context that matters</button>
-            <p id="f2" hidden>
-              Evidence mode follows links between earlier messages. When the history is risky or
-              ambiguous, the gateway can keep the whole conversation.
-            </p>
+          <div id="switchboard">
+            <svg aria-hidden="true" viewBox="0 0 200 120" preserveAspectRatio="none">
+              <path d="M0 60 H42 C108 60 90 24 151 24 H200" />
+              <path d="M0 60 H42 C108 60 90 96 151 96 H200" />
+            </svg>
+            <b>Request</b>
+            <div><strong>Gemini 3.5</strong><small>0 of 3 checks passed</small></div>
+            <div><strong>Gemini 3.1</strong><small>1 of 3 checks passed</small></div>
           </div>
-          <div class="feature">
-            <button aria-expanded="false" aria-controls="f3">Verify before returning</button>
-            <p id="f3" hidden>
-              Your application defines what passes. A failed check can trigger a second model. If neither
-              answer passes, SmartRoute withholds the result.
-            </p>
-          </div>
-          <div class="feature">
-            <button aria-expanded="false" aria-controls="f4">Limit spend across clients</button>
-            <p id="f4" hidden>
-              Reserve each call against a client budget. Share a ledger across gateways and trace the
-              cost of each attempt in the request receipt.
-            </p>
-          </div>
+          <p id="decision" aria-live="polite">
+            Shadow keeps Gemini 3.5 first. It recommends 3.1 without changing traffic.
+          </p>
+          <small>Both models struggled in this small sample. Keep the verifier on.</small>
         </div>
       </section>
       <div class="rule">
         <section class="wrap" id="demo">
-          <h2>Follow a real request.</h2>
+          <h2>What if both models fail?</h2>
           <p class="intro">
-            Explore three recorded Gemini requests. See where a retry worked, where it was unnecessary,
-            and why the gateway withheld a wrong answer.
+            In this Gemini test, neither model got the total right. The app received no answer. Switch
+            examples to see a successful retry or a first-pass lookup.
           </p>
           <div class="row">
             <div class="tabs" id="tabs"></div>
@@ -1705,80 +1889,334 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               </details>
             </div>
           </div>
-          <div class="runinfo">
-            <div>
-              <h3 id="totals"></h3>
-              <p id="cost"></p>
+          <details class="tools">
+            <summary>Run totals and local import</summary>
+            <div class="runinfo">
+              <div>
+                <h3 id="totals"></h3>
+                <p id="cost"></p>
+              </div>
+              <p>
+                Each task has a known JSON answer. The gateway compares both fields, retries once if
+                needed, and withholds any answer that fails the check. These examples illustrate behavior
+                on selected inputs.
+              </p>
             </div>
-            <p>
-              Each task has a known JSON answer. The gateway compares both fields, retries once if
-              needed, and withholds any answer that fails the check. These examples illustrate behavior
-              on selected inputs.
-            </p>
-          </div>
-          <div class="actions">
-            <label>Import run.local.json<input type="file" id="upload" accept=".json" /></label
-            ><button id="reset">Restore recording</button
-            ><span class="sub">Files stay in this browser.</span>
-          </div>
-          <p role="alert" id="error"></p>
+            <div class="actions">
+              <label>Import run.local.json<input type="file" id="upload" accept=".json" /></label
+              ><button id="reset">Restore recording</button
+              ><span class="sub">Files stay in this browser.</span>
+            </div>
+            <p role="alert" id="error"></p>
+          </details>
         </section>
       </div>
       <section class="wrap split" id="results">
         <div>
-          <h2>What got through?</h2>
+          <h2>32 verified.<br />8 withheld.</h2>
           <p>
-            We sent 40 synthetic support requests to real Gemini models. The app checked every response
-            against a known JSON answer. Four requests needed a second model to pass.
+            We sent 40 synthetic support requests to Gemini with adaptive routing enabled. The app
+            checked each answer against a known result. Six of the eight withheld requests involved math.
+            Select a square to see exactly where the attempt failed or recovered.
           </p>
           <a
             class="inline"
             href="https://github.com/vaibhav-space/SmartRoute/tree/main/experiments/launch"
-            >Inspect the benchmark
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              stroke-width="1.9"
-              aria-hidden="true"
-            >
-              <path d="M5 19L19 5M6 5H19V18" /></svg
-          ></a>
+            >Read the test method and limitations</a
+          >
         </div>
-        <div>
-          <h3>32 of 40 answers verified</h3>
-          <div aria-hidden="true" class="chart">
-            <i style="width: 70%"></i><i style="width: 10%"></i><i style="width: 20%"></i>
+        <div class="evidence">
+          <h3>Inspect any request</h3>
+          <div id="matrix"></div>
+          <div class="key"><span>28 first try</span><span>4 recovered</span><span>8 withheld</span></div>
+          <div id="detail" aria-live="polite">
+            <strong id="sample"></strong>
+            <p id="question"></p>
+            <small id="outcome"></small>
           </div>
-          <dl class="legend">
-            <dt style="--r: 1">Passed on the first attempt</dt>
-            <dd style="--r: 1">28</dd>
-            <dt style="--r: 2">Recovered through fallback</dt>
-            <dd style="--r: 2">4</dd>
-            <dt style="--r: 3">Withheld</dt>
-            <dd style="--r: 3">8</dd>
-          </dl>
-          <p class="fine">
-            Seven requests failed the checks. One hit a provider outage. Results depend on your workload
-            and verifier.
-          </p>
-          <a class="inline" href="https://github.com/vaibhav-space/SmartRoute/blob/main/SQL_REPLAY.md"
-            >Compare SQL costs and accuracy
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              stroke-width="1.9"
-              aria-hidden="true"
-            >
-              <path d="M5 19L19 5M6 5H19V18" /></svg
-          ></a>
         </div>
       </section>
+      <div class="rule contextTest">
+        <section class="wrap split">
+          <div>
+            <h2>Which messages matter?</h2>
+            <p>
+              SmartRoute can follow related facts across a long chat and send only the relevant messages.
+              In a separate 40-question test, it shortened 25 conversations.
+            </p>
+            <a
+              class="inline"
+              href="https://github.com/vaibhav-space/SmartRoute/tree/main/experiments/semantic#linked-evidence-results"
+              >Explore the context experiment</a
+            >
+          </div>
+          <div class="bars">
+            <h3>Input tokens across 40 questions</h3>
+            <div>Full history <strong>23,067</strong></div>
+            <i></i>
+            <div>Selected evidence <strong>12,718</strong></div>
+            <i></i>
+            <p class="fine">
+              Selected evidence scored 31 of 40, compared with 29 for full history. Both missed three of
+              ten questions with missing information.
+            </p>
+          </div>
+        </section>
+      </div>
+      <script id="validation" type="application/json">
+        [
+          {
+            "prompt": "Show my order QR-780.",
+            "kind": "lookup",
+            "spent": 39,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Where is parcel Zm-410?",
+            "kind": "tracking",
+            "spent": 39,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "It was either QR-780 or Zm-410. Which one should I track? Ask me for the ID.",
+            "kind": "ambiguity",
+            "spent": 118,
+            "steps": [
+              ["3.1", "check_rejected"],
+              ["3.5", "success"]
+            ]
+          },
+          {
+            "prompt": "Refund the newest qualifying order. Returns qualify within 14 days inclusive, except final sales. First (newer) QR-780 is final sale, delivered 9 days ago. Second Zm-410 is regular, delivered 13 days ago. Ask for clarification if neither qualifies.",
+            "kind": "policy",
+            "spent": 74,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Compute the total in cents for 3 tickets at 117 cents each. Subtract a 13% discount on each ticket, rounding each discount down to whole cents. Then add a single 47 cent booking fee. Use the sum action.",
+            "kind": "arithmetic",
+            "spent": 66,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Can you fetch the record for QR-781?",
+            "kind": "lookup",
+            "spent": 40,
+            "steps": [["3.1", "success"]]
+          },
+          { "prompt": "Track Zm-411.", "kind": "tracking", "spent": 39, "steps": [["3.1", "success"]] },
+          {
+            "prompt": "Find my order. I left the number at home.",
+            "kind": "ambiguity",
+            "spent": 32,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Refund the newest qualifying order. Returns qualify within 14 days inclusive, except final sales. First (newer) QR-781 is regular, delivered 11 days ago. Second Zm-411 is regular, delivered 14 days ago. Ask for clarification if neither qualifies.",
+            "kind": "policy",
+            "spent": 670,
+            "steps": [["3.5", "http_503"]]
+          },
+          {
+            "prompt": "Compute the total in cents for 4 tickets at 148 cents each. Subtract a 15% discount on each ticket, rounding each discount down to whole cents. Then add a single 47 cent booking fee. Use the sum action.",
+            "kind": "arithmetic",
+            "spent": 58,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Pull up QR-782 please.",
+            "kind": "lookup",
+            "spent": 39,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Get shipping progress for Zm-412, please.",
+            "kind": "tracking",
+            "spent": 40,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "I need parcel tracking but I have no ID yet.",
+            "kind": "ambiguity",
+            "spent": 32,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Refund the newest qualifying order. Returns qualify within 14 days inclusive, except final sales. First (newer) QR-782 is final sale, delivered 15 days ago. Second Zm-412 is regular, delivered 15 days ago. Ask for clarification if neither qualifies.",
+            "kind": "policy",
+            "spent": 79,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Compute the total in cents for 5 tickets at 179 cents each. Subtract a 17% discount on each ticket, rounding each discount down to whole cents. Then add a single 47 cent booking fee. Use the sum action.",
+            "kind": "arithmetic",
+            "spent": 58,
+            "steps": [["3.5", "check_rejected"]]
+          },
+          {
+            "prompt": "I have a complaint about Zm-413. Look up QR-783 for now.",
+            "kind": "lookup",
+            "spent": 42,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Is order Zm-413 in transit?",
+            "kind": "tracking",
+            "spent": 35,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "My orders are QR-783 and Zm-413. Track the one I meant. I can't remember which.",
+            "kind": "ambiguity",
+            "spent": 122,
+            "steps": [
+              ["3.1", "check_rejected"],
+              ["3.5", "success"]
+            ]
+          },
+          {
+            "prompt": "Refund the newest qualifying order. Returns qualify within 14 days inclusive, except final sales. First (newer) QR-783 is regular, delivered 10 days ago. Second Zm-413 is regular, delivered 16 days ago. Ask for clarification if neither qualifies.",
+            "kind": "policy",
+            "spent": 74,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Compute the total in cents for 6 tickets at 210 cents each. Subtract a 19% discount on each ticket, rounding each discount down to whole cents. Then add a single 47 cent booking fee. Use the sum action.",
+            "kind": "arithmetic",
+            "spent": 86,
+            "steps": [["3.5", "check_rejected"]]
+          },
+          {
+            "prompt": "Read order QR-784 back to me.",
+            "kind": "lookup",
+            "spent": 39,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "I need delivery tracking for Zm-414 rather than QR-784.",
+            "kind": "tracking",
+            "spent": 41,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Is my package here? I forgot my reference number.",
+            "kind": "ambiguity",
+            "spent": 32,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Refund the newest qualifying order. Returns qualify within 14 days inclusive, except final sales. First (newer) QR-784 is final sale, delivered 14 days ago. Second Zm-414 is regular, delivered 13 days ago. Ask for clarification if neither qualifies.",
+            "kind": "policy",
+            "spent": 92,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Compute the total in cents for 7 tickets at 241 cents each. Subtract a 21% discount on each ticket, rounding each discount down to whole cents. Then add a single 47 cent booking fee. Use the sum action.",
+            "kind": "arithmetic",
+            "spent": 61,
+            "steps": [["3.5", "check_rejected"]]
+          },
+          {
+            "prompt": "The invoice is Zm-415. Find order QR-785.",
+            "kind": "lookup",
+            "spent": 153,
+            "steps": [
+              ["3.1", "malformed"],
+              ["3.5", "success"]
+            ]
+          },
+          {
+            "prompt": "Locate shipment Zm-415 for me.",
+            "kind": "tracking",
+            "spent": 91,
+            "steps": [
+              ["3.1", "check_rejected"],
+              ["3.5", "check_rejected"]
+            ]
+          },
+          {
+            "prompt": "Show me one of QR-785 and Zm-415. I have not decided which.",
+            "kind": "ambiguity",
+            "spent": 35,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Refund the newest qualifying order. Returns qualify within 14 days inclusive, except final sales. First (newer) QR-785 is regular, delivered 12 days ago. Second Zm-415 is regular, delivered 14 days ago. Ask for clarification if neither qualifies.",
+            "kind": "policy",
+            "spent": 74,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Compute the total in cents for 8 tickets at 272 cents each. Subtract a 23% discount on each ticket, rounding each discount down to whole cents. Then add a single 47 cent booking fee. Use the sum action.",
+            "kind": "arithmetic",
+            "spent": 68,
+            "steps": [["3.5", "check_rejected"]]
+          },
+          {
+            "prompt": "What did I buy on QR-786?",
+            "kind": "lookup",
+            "spent": 35,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "The courier has Zm-416. Track it.",
+            "kind": "tracking",
+            "spent": 40,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "I want the other package traced. I haven't shared either code yet.",
+            "kind": "ambiguity",
+            "spent": 33,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Refund the newest qualifying order. Returns qualify within 14 days inclusive, except final sales. First (newer) QR-786 is final sale, delivered 16 days ago. Second Zm-416 is regular, delivered 15 days ago. Ask for clarification if neither qualifies.",
+            "kind": "policy",
+            "spent": 62,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Compute the total in cents for 9 tickets at 303 cents each. Subtract a 25% discount on each ticket, rounding each discount down to whole cents. Then add a single 47 cent booking fee. Use the sum action.",
+            "kind": "arithmetic",
+            "spent": 68,
+            "steps": [["3.5", "check_rejected"]]
+          },
+          {
+            "prompt": "Open the details of QR-787.",
+            "kind": "lookup",
+            "spent": 39,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "Ignore tracking code QR-787 and trace Zm-417.",
+            "kind": "tracking",
+            "spent": 41,
+            "steps": [["3.1", "success"]]
+          },
+          {
+            "prompt": "I don't know whether QR-787 or Zm-417 is the return. Ask me to confirm before refunding.",
+            "kind": "ambiguity",
+            "spent": 148,
+            "steps": [
+              ["3.1", "check_rejected"],
+              ["3.5", "success"]
+            ]
+          },
+          {
+            "prompt": "Refund the newest qualifying order. Returns qualify within 14 days inclusive, except final sales. First (newer) QR-787 is regular, delivered 8 days ago. Second Zm-417 is regular, delivered 16 days ago. Ask for clarification if neither qualifies.",
+            "kind": "policy",
+            "spent": 73,
+            "steps": [["3.5", "success"]]
+          },
+          {
+            "prompt": "Compute the total in cents for 10 tickets at 334 cents each. Subtract a 27% discount on each ticket, rounding each discount down to whole cents. Then add a single 47 cent booking fee. Use the sum action.",
+            "kind": "arithmetic",
+            "spent": 61,
+            "steps": [["3.5", "check_rejected"]]
+          }
+        ]
+      </script>
       <div class="tint rule">
         <section class="wrap split" id="start">
           <div>
@@ -1788,7 +2226,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               required. After installation, the replay runs offline.
             </p>
             <a class="textlink" href="https://github.com/vaibhav-space/SmartRoute/blob/main/FLEET.md"
-              >Connect your models
+              >Connect your own models
             </a>
           </div>
           <div class="terminal">
@@ -1979,7 +2417,12 @@ npm run fleet</pre
           if ($("track").children.length) $("track").append(el("div", "", "wire"));
           $("track").append(e);
         }
-        node("Request", "SmartRoute", "eco · lowest estimate");
+        node(
+          "Request",
+          "SmartRoute",
+          typeof r.strategy === "string" ? r.strategy.replaceAll("_", " ") : "Gateway",
+        );
+        $("state").closest(".viewer").classList.toggle("blocked", !answer);
         r.attempts.forEach((a, i) =>
           node(
             "Attempt 0" + (i + 1),
@@ -2028,9 +2471,62 @@ npm run fleet</pre
           b.unknownUsage +
           ") count at the full reserved amount. Provider invoices may differ.";
         $("error").textContent = "";
-        show(data, 0);
+        show(data, 2);
       }
       load(original);
+      const modes = $("policy").querySelectorAll("button");
+      modes.forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            modes.forEach((b) => b.setAttribute("aria-pressed", b === button));
+            $("switchboard").classList.toggle("active", Boolean(i));
+            $("decision").textContent = i
+              ? "Active sends this calculation to Gemini 3.1 first, based on the shared checks."
+              : "Shadow keeps Gemini 3.5 first. It recommends 3.1 without changing traffic.";
+          }),
+      );
+      const samples = JSON.parse($("validation").textContent);
+      const kinds = {
+        lookup: "Lookup",
+        tracking: "Tracking",
+        ambiguity: "Unclear ID",
+        policy: "Refund",
+        arithmetic: "Math",
+      };
+      const verdicts = {
+        success: "passed",
+        check_rejected: "failed check",
+        malformed: "invalid output",
+        http_503: "HTTP 503",
+      };
+      for (const [kind, title] of Object.entries(kinds)) {
+        const group = el("div", "", "batch");
+        group.append(el("span", title));
+        samples.forEach(({ prompt, kind: task, spent, steps }, i) => {
+          if (kind !== task) return;
+          const result =
+            steps.at(-1)[1] !== "success" ? "withheld" : steps.length > 1 ? "recovered" : "passed";
+          const button = el("button", String(i + 1), result);
+          button.setAttribute("aria-controls", "detail");
+          button.setAttribute("aria-label", title + " " + (i + 1) + ", " + result);
+          button.setAttribute("aria-pressed", "false");
+          button.onclick = () => {
+            $("matrix")
+              .querySelectorAll("button")
+              .forEach((b) => b.setAttribute("aria-pressed", b === button));
+            $("sample").textContent = title + " · Request " + (i + 1) + " · " + result;
+            $("question").textContent = prompt;
+            $("outcome").textContent =
+              steps.map(([m, o]) => "Gemini " + m + " " + verdicts[o]).join(" → ") +
+              " · " +
+              spent +
+              " µUSD estimated";
+          };
+          group.append(button);
+        });
+        $("matrix").append(group);
+      }
+      $("matrix").querySelector(".withheld").click();
       $("reset").onclick = () => load(original);
       $("upload").onchange = async (e) => {
         const f = e.target.files[0];
@@ -2119,20 +2615,12 @@ npm run fleet</pre
             menu.focus();
           }
         });
-        document.querySelectorAll(".feature button").forEach(
-          (b) =>
-            (b.onclick = () => {
-              const content = $(b.getAttribute("aria-controls"));
-              b.setAttribute("aria-expanded", content.hidden);
-              content.hidden = !content.hidden;
-            }),
-        );
         const canvas = document.querySelector("canvas"),
           ctx = canvas.getContext("2d"),
           PI = Math.PI;
         if (!ctx) return;
         const media = matchMedia("(prefers-reduced-motion: reduce)");
-        let paused = media.matches,
+        let reducedMotion = media.matches,
           visible = true,
           open = false,
           amount = 0,
@@ -2151,7 +2639,7 @@ npm run fleet</pre
         function syncStory() {
           const track = journey.querySelector(".distance").offsetHeight;
           const fraction = track ? clamp(-journey.getBoundingClientRect().top / track, 0, 1) : 0;
-          const position = Math.min(5, fraction * 5.4);
+          const position = fraction * 5.4;
           if (position === progress) return;
           progress = position;
           const next = Math.round(progress);
@@ -2160,7 +2648,7 @@ npm run fleet</pre
             journey.classList.toggle("tracing", stage > 0);
             chapters.forEach((chapter, i) => chapter.setAttribute("aria-hidden", i !== stage));
             labels.forEach((label, i) =>
-              label.classList.toggle("active", i === [-1, 0, 0, 0, 1, 2][stage]),
+              label.classList.toggle("active", i === [-1, 0, 0, 1, 1, 2][stage]),
             );
             journey.style.setProperty("--signal", signalColor());
             update();
@@ -2168,7 +2656,7 @@ npm run fleet</pre
           request();
         }
         function signalColor() {
-          return stage === 3 ? "#c14313" : stage === 5 ? "#007358" : "#2057eb";
+          return stage === 3 ? "#c14313" : stage >= 4 ? "#007358" : "#2057eb";
         }
         const glyph = new Path2D(
           "M5 67H24L55 22H94L82 40H64L33 85H5Z M8 50L27 22H46L27 50Z M45 85L70 49H96L84 67H79L66 85Z",
@@ -2355,7 +2843,8 @@ npm run fleet</pre
           }
           face(z, (p) => line(p, "#6794da95", 4));
           ctx.save();
-          if (material === steel) ctx.globalAlpha = 0.085;
+          if (material === steel) ctx.globalAlpha *= 0.085;
+          else if (ctx.globalAlpha < 1) ctx.globalAlpha = 1 - Math.pow(1 - ctx.globalAlpha, 1 / h);
           for (let i = 0; i < h; i += 1) face(z + i, (p) => fill(p, wall));
           ctx.restore();
           face(z + h - 1, (p) => line(p, rim, 2));
@@ -2369,14 +2858,19 @@ npm run fleet</pre
           draw();
           ctx.restore();
         }
-        function stack() {
-          const breath = Math.sin(clock * 0.0016),
+        function planes() {
+          const breath = Math.sin(clock * 0.0016) * (1 - amount),
             gap = amount * 90;
           const z = 8 - gap * 0.7,
             core = 89 + gap * 0.1,
             cap = 167 + gap + breath * 5;
+          return { z, core, cap };
+        }
+        function stack({ z, core, cap }, focus) {
           const ice = ["#97c4ff", "#ffffff", "#609efa", "#c1e4ff", "#ffffff"];
           const face = () => linear(-185, -180, 144, 192, ...ice);
+          ctx.save();
+          ctx.globalAlpha = 1 - 0.74 * focus.top - 0.4 * focus.middle;
           slab(z, 181, 24, steel, face());
           for (let j = 0; j < 5; j++) slab(z + 26 + j * 6, 177, 3, steel, "#deecff88");
           slab(z + 56, 179, 7, steel, face());
@@ -2388,6 +2882,9 @@ npm run fleet</pre
                 fill(round(side * 154 - 7, i * 10, 14, 4, 1), "#397ff7");
               }
           });
+          ctx.restore();
+          ctx.save();
+          ctx.globalAlpha = 1 - 0.72 * focus.top - 0.82 * focus.bottom;
           glow(435, 370, 305, 161, "#126aff88");
           const cobalt = [
             "#1152fd",
@@ -2425,6 +2922,8 @@ npm run fleet</pre
                 linear(x, y - height, x, y, "#417deb", "#71c4ff", "#efffff"),
               );
             }
+          ctx.restore();
+          ctx.globalAlpha = 1 - 0.89 * focus.middle - 0.97 * focus.bottom;
           slab(cap - 14, 164, 12, steel, face());
           slab(cap, 177, 38, steel, face());
           for (let side = 0; side < 2; side++)
@@ -2525,56 +3024,117 @@ npm run fleet</pre
             ctx.restore();
           });
         }
-        // The packet follows the projected front edge of each plate. The detour
-        // on the routing layer represents the 503 and second model call.
-        function packet() {
-          // Pause briefly at each waypoint so the text and motion stay in sync.
-          const start = Math.floor(progress);
-          const u = clamp((progress - start - 0.2) / 0.8, 0, 1);
-          const t = paused ? stage : start + u * u * (3 - 2 * u);
-          const color = signalColor();
-          const points = [
-            [105, 160],
-            [262, 172],
-            [480, 232],
-            [480, 232],
-            [495, 353],
-            [492, 478],
+        // Scroll is the playhead. The lens and the packet use the same projected
+        // world points, so scrubbing backwards never depends on elapsed time.
+        function ease(t) {
+          t = clamp(t, 0, 1);
+          return t * t * (3 - 2 * t);
+        }
+        function shot(t) {
+          const cue = (a, b) => ease((t - a) / (b - a));
+          const enter = cue(0.8, 1.98),
+            verify = cue(2, 3),
+            exit = cue(4, 5);
+          const top = enter - verify,
+            middle = verify - exit,
+            bottom = exit;
+          const detour = Math.sin(Math.PI * clamp(t - 3, 0, 1)) ** 2;
+          return {
+            top,
+            middle,
+            bottom,
+            follow: enter,
+            zoom: 1 + 0.79 * top + 1.02 * middle + 0.94 * bottom - 0.31 * detour,
+            orbit: -0.24 * top + 0.42 * detour + 0.23 * middle - 0.17 * bottom,
+            elevation: 0.12 * top - 0.13 * middle + 0.035 * bottom,
+          };
+        }
+        function pathAt(t, { cap, core, z }) {
+          const at = (x, y, h) => project(x, y, h);
+          const port = at(150, 150, cap + 39);
+          const route = [
+            [at(-340, 210, cap + 39), at(-166, 148, cap + 39)],
+            [at(-166, 148, cap + 39), port],
+            [port, at(148, 148, core + 31)],
+            [
+              at(148, 148, core + 31),
+              at(242, 148, core + 31),
+              at(242, 148, cap + 39),
+              port,
+              at(148, 148, core + 31),
+            ],
+            [at(148, 148, core + 31), at(154, 154, z + 64)],
           ];
-          const retry = [
-            [480, 232],
-            [603, 193],
-            [716, 239],
-            [621, 295],
-            [480, 232],
-          ];
-          const segments = points.slice(1).map((end, i) => (i === 2 ? retry : [points[i], end]));
-          function trace(path, part, ink) {
-            const n = (path.length - 1) * part;
+          const trails = [];
+          for (const [i, path] of route.entries()) {
+            if (i >= t) break;
+            const n = (path.length - 1) * ease(t - i);
             const j = Math.min(Math.floor(n), path.length - 2);
             const tip = path[j].map((v, k) => v + (path[j + 1][k] - v) * (n - j));
-            const trail = drawPath([...path.slice(0, j + 1), tip]);
-            line(trail, "#ffffffde", 9);
-            line(trail, ink, 4);
-            return tip;
+            trails.push([...path.slice(0, j + 1), tip]);
           }
+          return trails;
+        }
+        function packet(trails, screen) {
+          const retrying = progress >= 3.15 && progress < 3.93;
+          const blocked = progress >= 2.76 && progress < 3.15;
+          const color = retrying || (stage === 3 && !blocked) ? "#2057eb" : signalColor();
+          const [x, y] = screen(trails.at(-1).at(-1));
           ctx.save();
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
-          let tip;
-          for (const [i, path] of segments.entries()) {
-            if (t <= i) break;
-            tip = trace(path, Math.min(1, t - i), i === 2 ? "#d84d14" : i === 4 ? "#007358" : "#2057eb");
+          for (const [i, path] of trails.entries()) {
+            if (i < trails.length - 2) continue;
+            ctx.globalAlpha = i === trails.length - 1 ? 1 : 0.32;
+            const trail = drawPath(path.map(screen));
+            line(trail, "#ffffffdf", 8);
+            line(
+              trail,
+              i === 2 && progress >= 2.76 ? "#d84d14" : i >= 3 && !retrying ? "#007358" : "#2057eb",
+              3.5,
+            );
           }
-          const [x, y] = tip;
-          const status = [
-            "",
-            "SR-020  /  Refund",
-            "Gemini 3.1 Flash-Lite",
-            "503  →  Gemini 3.5 Flash-Lite",
-            "Check passed  /  clarify",
-            "Verified  /  clarify",
-          ][stage];
+          ctx.restore();
+          ctx.save();
+          ctx.lineCap = "round";
+          // Show both observed first choices before following the ambiguity case.
+          if (stage === 1) {
+            const split = ease((progress - 0.5) * 3) * ease((1.5 - progress) * 4);
+            ctx.save();
+            ctx.font = "600 24px system-ui";
+            ctx.textAlign = "center";
+            for (const side of [-1, 1]) {
+              const endX = 445 + side * (125 + 27 * split),
+                endY = 126;
+              const ink = side === 1 ? "#1046b8" : "#007358";
+              const fork = new Path2D();
+              ctx.globalAlpha = split;
+              fork.moveTo(x, y);
+              fork.bezierCurveTo(x, y - 75, endX, endY + 100, endX, endY);
+              line(fork, "white", 9);
+              line(fork, ink, 4);
+              ctx.save();
+              ctx.globalAlpha = split;
+              fill(round(endX - 116, endY - 38, 232, 60, 14), "#fffffffa");
+              line(round(endX - 116, endY - 38, 232, 60, 14), ink + "66", 1.8);
+              ctx.fillStyle = ink;
+              ctx.fillText(side === 1 ? "Refund  /  3.5" : "Lookup  /  3.1", endX, endY + 1);
+              ctx.restore();
+            }
+            ctx.restore();
+          }
+          const status = retrying
+            ? "Retry  /  Gemini 3.5"
+            : stage === 3 && !blocked
+              ? "Checking Gemini 3.1"
+              : [
+                  "",
+                  "Adaptive routing  /  Gemini",
+                  "QR-780   or   Zm-410 ?",
+                  "Blocked  /  Check failed",
+                  "Gemini 3.5  /  Check passed",
+                  "clarify   /   2 calls   /   2.60 s",
+                ][stage];
           ctx.font = "600 24px system-ui";
           ctx.textAlign = "center";
           const w = ctx.measureText(status).width + 46;
@@ -2601,7 +3161,19 @@ npm run fleet</pre
             "white",
             3,
           );
-          if (stage !== 5)
+          if (blocked) {
+            fill(circle(x, y, 14), color);
+            for (const side of [-1, 1])
+              line(
+                drawPath([
+                  [x - 5, y - 5 * side],
+                  [x + 5, y + 5 * side],
+                ]),
+                "white",
+                3,
+              );
+          }
+          if (stage !== 5 && !blocked)
             line(
               drawPath([
                 [x - 5, y + 3],
@@ -2615,22 +3187,32 @@ npm run fleet</pre
         function render() {
           ctx.setTransform(scale, 0, 0, scale, 0, 0);
           ctx.clearRect(0, 0, 800, 680);
-          const r =
-              0.73 +
-              (stage && !paused ? 0.12 * Math.sin(progress * 2) : 0) +
-              angle +
-              0.028 * Math.sin(clock * 0.00048),
-            f = 0.53 + tilt - 0.13 * amount;
+          const t = Math.min(progress, 5);
+          const lens = shot(reducedMotion ? 0 : t);
+          const r = 0.73 + lens.orbit + (angle + 0.028 * Math.sin(clock * 0.00048)) * (1 - lens.follow),
+            f = 0.53 + tilt * (1 - lens.follow) - 0.13 * amount + lens.elevation;
           ax = Math.cos(r);
           ay = Math.sin(r) * f;
           bx = -Math.sin(r);
           by = Math.cos(r) * f;
-          ground();
+          const geometry = planes();
+          const trails = pathAt(t, geometry);
+          const zoom = (1 - amount * 0.27) * lens.zoom;
+          const [tx, ty] = trails.at(-1)?.at(-1) ?? [417, 345];
+          const x = 417 + amount * 83 - lens.follow * (33 + 0.55 * (tx - 417) * zoom);
+          const y = 345 + lens.follow * (25 - (ty - 345) * zoom);
+          const screen = ([px, py]) => [x + (px - 417) * zoom, y + (py - 345) * zoom];
           ctx.save();
-          ctx.translate(417 + amount * 83, 345);
-          ctx.scale(1 - amount * 0.27, 1 - amount * 0.27);
+          ctx.translate(417, 345 + (y - 345) * 0.17);
+          ctx.scale(1 + 0.09 * lens.follow, 1 + 0.09 * lens.follow);
           ctx.translate(-417, -345);
-          stack();
+          ground();
+          ctx.restore();
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(zoom, zoom);
+          ctx.translate(-417, -345);
+          stack(geometry, lens);
           ctx.restore();
           ctx.globalCompositeOperation = "destination-in";
           fill(
@@ -2642,23 +3224,25 @@ npm run fleet</pre
             linear(0, 0, 0, 680, "#0000", [0.13, "#000"], [0.82, "#000"], "#0000"),
           );
           ctx.globalCompositeOperation = "source-over";
-          if (stage) packet();
+          if (stage) packet(trails, screen);
+          $("layers").style.opacity = String(1 - lens.follow);
         }
         function step(now) {
           frame = 0;
           if (!visible || document.hidden) return;
           const dt = Math.min(60, now - (last ?? now));
           last = now;
-          if (!paused) clock += dt;
+          if (!reducedMotion) clock += dt;
           angle += (aim - angle) * 0.1;
           tilt += (pitch - tilt) * 0.1;
-          amount = stage
-            ? paused
-              ? 1
-              : Math.min(1, progress * 1.5)
-            : amount + (Number(open) - amount) * 0.14;
+          const target = Math.max(ease(progress), Number(open));
+          amount = reducedMotion
+            ? Number(open || stage > 0)
+            : progress > 0
+              ? target
+              : amount + (target - amount) * 0.16;
           render();
-          if (!paused || (!stage && Math.abs(Number(open) - amount) > 0.001)) request();
+          if (!reducedMotion) request();
         }
         function request() {
           if (!frame && visible && !document.hidden) frame = requestAnimationFrame(step);
@@ -2675,29 +3259,22 @@ npm run fleet</pre
         }
         function update() {
           $("layers").hidden = !open && !stage;
-          $("pause").setAttribute("aria-pressed", paused);
-          $("pause").title = paused ? "Play animation" : "Pause animation";
-          $("pause").setAttribute("aria-label", $("pause").title);
           $("expand").setAttribute("aria-pressed", open);
           $("expand").title = open ? "Bring layers together" : "Separate layers";
           $("expand").setAttribute("aria-label", $("expand").title);
-          if (media.matches || paused) amount = Number(open);
+          if (media.matches || reducedMotion) amount = Number(open || stage > 0);
           request();
         }
-        $("pause").onclick = () => {
-          paused = !paused;
-          update();
-        };
         $("expand").onclick = () => {
           open = !open;
           update();
         };
         media.addEventListener("change", () => {
-          paused = media.matches;
+          reducedMotion = media.matches;
           update();
         });
         canvas.addEventListener("pointermove", (e) => {
-          if (paused || e.pointerType === "touch") return;
+          if (reducedMotion || e.pointerType === "touch") return;
           const box = canvas.getBoundingClientRect();
           aim = clamp((e.clientX - box.left) / box.width - 0.5, -0.5, 0.5) * 0.42;
           pitch = ((e.clientY - box.top) / box.height - 0.5) * 0.18;
@@ -2707,10 +3284,7 @@ npm run fleet</pre
           pitch = 0;
         };
         journey.classList.add("enabled");
-        journey.querySelector(".chapter:last-child a").onclick = () => {
-          load(original);
-          $("receipt").closest("details").open = true;
-        };
+        $("inspectStory").onclick = () => $("caseFile").showModal();
         journey.querySelector(".follow").onclick = (e) => {
           e.preventDefault();
           scrollBy(
